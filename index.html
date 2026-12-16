@@ -817,7 +817,7 @@ function M(color,o){const k=color+JSON.stringify(o||{}); return mats[k]||(mats[k
 const site=new THREE.Group(); scene.add(site);
 function zone(x1,y1,x2,y2,color,h){const [a,b]=P(x1,y1),[c,d]=P(x2,y2); h=h||0.04; const m=new THREE.Mesh(new THREE.BoxGeometry(c-a,h,d-b),M(color)); m.position.set((a+c)/2,h/2,(b+d)/2); m.receiveShadow=true; site.add(m);}
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(320,150),M('#1b2d20')); ground.rotation.x=-Math.PI/2; ground.position.set(0,-0.02,(65-CY)*S-18+75); ground.receiveShadow=true; scene.add(ground);
-zone(15,65,700,500,'#7c725f',0.02); zone(15,102,298,320,'#9d927b',0.03); zone(15,325,250,487,'#4a7f3c',0.05); zone(250,325,360,487,'#968b76',0.04);
+zone(15,65,700,500,'#7c725f',0.02); zone(15,102,298,320,'#9d927b',0.03); zone(15,325,250,487,'#d6c28f',0.05); zone(250,325,360,487,'#d6c28f',0.04);
 zone(362,327,587,497,'#4f8a42',0.06); zone(488,110,685,242,'#cfcabd',0.22);
 zone(362,260,500,283,'#f7f6f2',0.07); zone(476,260,500,326,'#f7f6f2',0.07); zone(500,304,565,326,'#f7f6f2',0.07);
 zone(20,100,298,104,'#9aa1aa',0.9); zone(297,104,300,245,'#b7bcc3',1.0);
@@ -1227,7 +1227,7 @@ let selT=null, selS=null, formStatus='reserved', dirty=false, loadedStamp=null;
 const svgMap=$('map');
 (function backdrop(){
   const g=el('g',{},svgMap); const R=(x,y,w,h,f,rx)=>el('rect',{x,y,width:w,height:h,fill:f,rx:rx||0},g);
-  R(15,65,685,435,'var(--map-bg)',6); R(15,102,283,218,'var(--map-zone)'); R(15,325,235,162,'var(--map-cream)'); R(362,327,225,170,'var(--lawn)'); R(488,110,197,132,'var(--deck)',4);
+  R(15,65,685,435,'var(--map-bg)',6); R(15,102,283,218,'var(--map-zone)'); R(15,325,235,162,'var(--map-cream)'); R(250,325,110,162,'var(--map-cream)'); R(362,327,225,170,'var(--lawn)'); R(488,110,197,132,'var(--deck)',4);
   R(362,260,138,23,'var(--panel)'); R(476,260,24,66,'var(--panel)'); R(500,304,65,22,'var(--panel)');
   el('path',{d:'M88 205 C86 180 115 172 140 178 C160 184 175 172 200 174 C228 176 240 190 236 208 C232 228 210 236 188 232 C170 229 160 238 138 236 C110 234 90 228 88 205Z',fill:'var(--pool)'},g);
   const t=el('text',{x:160,y:206,class:'zlabel'},g); t.textContent='POOL';
