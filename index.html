@@ -507,6 +507,9 @@ input[type=range]{width:100%;accent-color:var(--accent)}
               <div class="field"><label for="fRoom">Room No.</label><input id="fRoom" maxlength="20"></div>
               <div class="field"><label for="fBookBy">Book by</label><input id="fBookBy" maxlength="60"></div>
             </div>
+            <div class="row">
+              <div class="field"><label for="fNat">Nationality (สัญชาติ)</label><input id="fNat" maxlength="40" placeholder="เช่น Thai, Russian, Chinese"></div>
+            </div>
             <div class="field"><label>Status</label>
               <div class="sseg" id="fStatus">
                 <button type="button" data-s="reserved"><i style="background:var(--res)"></i>ยังไม่ชำระ</button>
@@ -1312,10 +1315,10 @@ async function loadForm(){
   $('formCard').hidden=false;
   const s=seats.get(seatKey(t.id,selS));
   $('fTitle').textContent=`โต๊ะ ${t.label} · ที่นั่ง ${selS}`;
-  $('fName').value=s?.name||''; $('fType').value=s?typeOf(s):'Adult'; $('fTicket').value=s?.ticketNo||''; $('fRoom').value=roomOf(s); $('fBookBy').value=s?.bookBy||''; $('fNote').value=s?.note||'';
+  $('fName').value=s?.name||''; $('fType').value=s?typeOf(s):'Adult'; $('fTicket').value=s?.ticketNo||''; $('fRoom').value=roomOf(s); $('fBookBy').value=s?.bookBy||''; $('fNat').value=s?.nationality||''; $('fNote').value=s?.note||'';
   setStatus(isPaid(s)?'paid':'reserved'); $('billPicker').hidden=true; $('billQ').value=''; loadedStamp=s?.updatedAt||null; $('clearBtn').hidden=!s;
   formDrinks=(s?.drinks||[]).map(d=>({id:d.id,name:d.name,price:+d.price||0,qty:+d.qty||1})); formPkg=s&&s.drinkPkg?{id:s.drinkPkg.id,name:s.drinkPkg.name,price:+s.drinkPkg.price||0}:null; renderPkgSelect(); $('fPkgD').disabled=!canWrite; $('dPicker').hidden=true; renderDrinkLines(); $('dAddBtn').disabled=!canWrite;
-  ['fName','fType','fTicket','fRoom','fBookBy','fNote','saveBtn','clearBtn'].forEach(id=>$(id).disabled=!canWrite);
+  ['fName','fType','fTicket','fRoom','fBookBy','fNat','fNote','saveBtn','clearBtn'].forEach(id=>$(id).disabled=!canWrite);
   renderBill(); $('letterBtn').hidden=!s;
   document.querySelectorAll('#fStatus button').forEach(b=>b.disabled=!canWrite);
   if(!s){$('fMeta').textContent=canWrite?'ที่นั่งว่าง กรอกชื่อแขกแล้วกดบันทึก':'ที่นั่งว่าง'; return;}
@@ -1323,14 +1326,14 @@ async function loadForm(){
   const when=s.updatedAt?new Date(s.updatedAt).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}):'';
   $('fMeta').textContent=`แก้ไขล่าสุด ${when}${who?' โดย '+who:''}`;
 }
-['fName','fType','fRoom','fBookBy','fNote'].forEach(id=>$(id).addEventListener('input',()=>dirty=true));
+['fName','fType','fRoom','fBookBy','fNat','fNote'].forEach(id=>$(id).addEventListener('input',()=>dirty=true));
 $('reloadSeat').onclick=()=>loadForm();
 let saving=false;
 $('form').addEventListener('submit',async e=>{
   e.preventDefault(); const t=tableById(selT); if(!db||!canWrite||saving||!t) return;
   const name=$('fName').value.trim(); if(!name){$('fName').focus(); toast('กรุณากรอกชื่อแขก'); return;}
   const prev=seats.get(seatKey(t.id,selS));
-  const body={tableId:t.id,tableLabel:t.label,seat:selS,name,type:$('fType').value,ticketNo:(prev&&prev.ticketNo)||'',roomNo:$('fRoom').value.trim(),bookBy:$('fBookBy').value.trim(),note:$('fNote').value.trim(),status:formStatus,billTo:(prev&&prev.billTo)||null,drinkPkg:formPkg?{id:formPkg.id,name:formPkg.name,price:formPkg.price}:null,drinks:formDrinks.map(d=>({id:d.id,name:d.name,price:d.price,qty:d.qty})),drinkTotal:formSpend(),updatedAt:Date.now()};
+  const body={tableId:t.id,tableLabel:t.label,seat:selS,name,type:$('fType').value,ticketNo:(prev&&prev.ticketNo)||'',roomNo:$('fRoom').value.trim(),bookBy:$('fBookBy').value.trim(),nationality:$('fNat').value.trim(),note:$('fNote').value.trim(),status:formStatus,billTo:(prev&&prev.billTo)||null,drinkPkg:formPkg?{id:formPkg.id,name:formPkg.name,price:formPkg.price}:null,drinks:formDrinks.map(d=>({id:d.id,name:d.name,price:d.price,qty:d.qty})),drinkTotal:formSpend(),updatedAt:Date.now()};
   if(meId) body.updatedBy=meId;
   saving=true; $('saveBtn').disabled=true;
   try{ if(!body.ticketNo){ const [n]=await allocTickets(1); body.ticketNo=ticketFmt(n); $('fTicket').value=body.ticketNo; }
@@ -1352,7 +1355,7 @@ $('bulkBtn').onclick=async()=>{
   const free=[]; for(let i=1;i<=(t.seats||10);i++) if(!seats.has(seatKey(t.id,i))) free.push(i);
   if(!free.length){toast('โต๊ะนี้ไม่มีที่ว่าง'); return;}
   $('bulkBtn').disabled=true;
-  try{ const nums=await allocTickets(free.length); const mainK=seatKey(t.id,free[0]); for(const [ix,i] of free.entries()){ const k=seatKey(t.id,i); const body={tableId:t.id,tableLabel:t.label,seat:i,name:`${group} (${i})`,type:'Adult',ticketNo:ticketFmt(nums[ix]),roomNo:'',bookBy:group,note:'',status:'reserved',billTo:k===mainK?null:mainK,drinkPkg:null,drinks:[],drinkTotal:0,updatedAt:Date.now()}; if(meId) body.updatedBy=meId; await db.doc('seats/'+k).set(body);} toast(`จอง ${free.length} ที่ให้ ${group} แล้ว · รวมบิลที่ ${t.label}-${free[0]}`); $('bulkName').value=''; }
+  try{ const nums=await allocTickets(free.length); const mainK=seatKey(t.id,free[0]); for(const [ix,i] of free.entries()){ const k=seatKey(t.id,i); const body={tableId:t.id,tableLabel:t.label,seat:i,name:`${group} (${i})`,type:'Adult',ticketNo:ticketFmt(nums[ix]),roomNo:'',bookBy:group,nationality:'',note:'',status:'reserved',billTo:k===mainK?null:mainK,drinkPkg:null,drinks:[],drinkTotal:0,updatedAt:Date.now()}; if(meId) body.updatedBy=meId; await db.doc('seats/'+k).set(body);} toast(`จอง ${free.length} ที่ให้ ${group} แล้ว · รวมบิลที่ ${t.label}-${free[0]}`); $('bulkName').value=''; }
   catch(err){writeError(err);} finally{$('bulkBtn').disabled=false;}
 };
 $('to3dBtn').onclick=()=>{const t=tableById(selT); if(!t) return; showTab('plan'); selectItem(t.id); focusOn(t);};
@@ -1373,8 +1376,8 @@ function renderResults(){
   R.hidden=false;
 }
 async function exportCsv(downloads){
-  const rows=[['Zone','Table','Seat','Guest','Type','Ticket No.','Room No.','Book by','Status','Bill to (main booking)','Drink Package','Drink Package (THB)','Wine','Wine (THB)','Total Bill (main, THB)','Note']];
-  for(const t of tablesOf().sort((a,b)=>a.label.localeCompare(b.label,undefined,{numeric:true}))) for(let i=1;i<=(t.seats||10);i++){const k=seatKey(t.id,i), s=seats.get(k); if(!s){rows.push([zoneOf(t),t.label,i,'','','','','','ว่าง','','','','','','','']); continue;} const mo=mainOf(s); rows.push([zoneOf(t),t.label,i,s.name||'',typeOf(s),s.ticketNo||'',roomOf(s),s.bookBy||'',stOf(s).t,mo?seatLabel(mo):'',s.drinkPkg?s.drinkPkg.name:'',pkgPrice(s)||'',(s.drinks||[]).map(d=>`${d.name} x${d.qty}`).join('; '),drinkTotal(s.drinks)||'',mo?'':billOf(k),s.note||'']);}
+  const rows=[['Zone','Table','Seat','Guest','Type','Ticket No.','Room No.','Nationality','Book by','Status','Bill to (main booking)','Drink Package','Drink Package (THB)','Wine','Wine (THB)','Total Bill (main, THB)','Note']];
+  for(const t of tablesOf().sort((a,b)=>a.label.localeCompare(b.label,undefined,{numeric:true}))) for(let i=1;i<=(t.seats||10);i++){const k=seatKey(t.id,i), s=seats.get(k); if(!s){rows.push([zoneOf(t),t.label,i,'','','','','','','ว่าง','','','','','','','']); continue;} const mo=mainOf(s); rows.push([zoneOf(t),t.label,i,s.name||'',typeOf(s),s.ticketNo||'',roomOf(s),s.nationality||'',s.bookBy||'',stOf(s).t,mo?seatLabel(mo):'',s.drinkPkg?s.drinkPkg.name:'',pkgPrice(s)||'',(s.drinks||[]).map(d=>`${d.name} x${d.qty}`).join('; '),drinkTotal(s.drinks)||'',mo?'':billOf(k),s.note||'']);}
   const csv='﻿'+rows.map(r=>r.map(v=>{v=String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',')).join('\r\n');
   try{await downloads.save({filename:'NYE2027-seating.csv',data:new Blob([csv],{type:'text/csv;charset=utf-8'})});}
   catch(e){ if(e&&e.code==='unavailable') $('csvBtn').hidden=true; }
@@ -1636,14 +1639,14 @@ function renderReport(){
     const sec=mk('section','acard zsec'); const h=mk('h3','','โซน '+z.zone); h.appendChild(mk('small','',`${z.tables} โต๊ะ · จองแล้ว ${z.rows.length}/${z.seats} ที่ · Adult ${z.Adult} · Child ${z.Child} · Infant ${z.Infant} · ชำระแล้ว ${z.paid} · ยังไม่ชำระ ${z.unpaid} · Drink Package ${fmt(z.pkgAmt)} ฿ · Wine ${fmt(z.wAmt)} ฿`)); sec.appendChild(h);
     sec.appendChild(mk('h2','','รายชื่อการจอง'));
     const w1=mk('div','scroll'); const t1=mk('table','tbl2'); const th=mk('thead'); const hr=mk('tr');
-    ['โต๊ะ-ที่นั่ง','ชื่อแขก','Type','Ticket No.','Room No.','Book by','Status','Drink Package','Wine','ยอด (฿)','Group billing'].forEach((x,i)=>hr.appendChild(mk('th',i===9?'n':'',x))); th.appendChild(hr); t1.appendChild(th);
+    ['โต๊ะ-ที่นั่ง','ชื่อแขก','Type','Ticket No.','Room No.','Nationality','Book by','Status','Drink Package','Wine','ยอด (฿)','Group billing'].forEach((x,i)=>hr.appendChild(mk('th',i===10?'n':'',x))); th.appendChild(hr); t1.appendChild(th);
     const tb=mk('tbody');
-    if(!z.rows.length){const r=mk('tr'); const c=td('ยังไม่มีการจองในโซนนี้','dnone'); c.colSpan=11; r.appendChild(c); tb.appendChild(r);}
+    if(!z.rows.length){const r=mk('tr'); const c=td('ยังไม่มีการจองในโซนนี้','dnone'); c.colSpan=12; r.appendChild(c); tb.appendChild(r);}
     for(const {k,t,s} of z.rows){
       const r=mk('tr'); const st=mk('td'); st.appendChild(mk('span','pillx '+(isPaid(s)?'paid':'unpaid'),stOf(s).t));
       const mo=mainOf(s), mc=membersOf(k).length;
       const c0=mk('td'); const bl=mk('button','lnk',seatLabel(k)); bl.onclick=()=>{showTab('seat'); selectTable(t.id,s.seat);}; c0.appendChild(bl);
-      r.append(c0,td(s.name),td(typeOf(s)),td(s.ticketNo||''),td(roomOf(s)),td(s.bookBy||''),st,td(s.drinkPkg?s.drinkPkg.name:'','wrap'),td(wineText(s),'wrap'),td(spendOf(s)?fmt(spendOf(s)):'','n'),td(mo?`→ ${seatLabel(mo)}`:mc?`Main · ${mc+1} ที่ · Total ${fmt(billOf(k))} ฿`:''));
+      r.append(c0,td(s.name),td(typeOf(s)),td(s.ticketNo||''),td(roomOf(s)),td(s.nationality||''),td(s.bookBy||''),st,td(s.drinkPkg?s.drinkPkg.name:'','wrap'),td(wineText(s),'wrap'),td(spendOf(s)?fmt(spendOf(s)):'','n'),td(mo?`→ ${seatLabel(mo)}`:mc?`Main · ${mc+1} ที่ · Total ${fmt(billOf(k))} ฿`:''));
       tb.appendChild(r);
     }
     t1.appendChild(tb); w1.appendChild(t1); sec.appendChild(w1);
@@ -1660,8 +1663,8 @@ function reportSheets(){
   sum.push(['Total',...tot]);
   const sheets=[{name:'Summary',aoa:sum,cols:[14,8,8,8,10,8,8,8,8,8,14,14,12,12,12]}];
   for(const z of Z){
-    const a=[['Zone '+z.zone+' · Bookings'],['Generated',stamp],[],['Table-Seat','Guest','Type','Ticket No.','Room No.','Book by','Status','Drink Package','Drink Package (THB)','Wine','Wine (THB)','Bill to','Total Bill (main, THB)','Note']];
-    for(const {k,s} of z.rows){const mo=mainOf(s); a.push([seatLabel(k),s.name,typeOf(s),s.ticketNo||'',roomOf(s),s.bookBy||'',stOf(s).t,s.drinkPkg?s.drinkPkg.name:'',pkgPrice(s)||'',(s.drinks||[]).map(d=>`${d.name} x${d.qty}`).join('; '),drinkTotal(s.drinks)||'',mo?seatLabel(mo):'',mo?'':billOf(k),s.note||'']);}
+    const a=[['Zone '+z.zone+' · Bookings'],['Generated',stamp],[],['Table-Seat','Guest','Type','Ticket No.','Room No.','Nationality','Book by','Status','Drink Package','Drink Package (THB)','Wine','Wine (THB)','Bill to','Total Bill (main, THB)','Note']];
+    for(const {k,s} of z.rows){const mo=mainOf(s); a.push([seatLabel(k),s.name,typeOf(s),s.ticketNo||'',roomOf(s),s.nationality||'',s.bookBy||'',stOf(s).t,s.drinkPkg?s.drinkPkg.name:'',pkgPrice(s)||'',(s.drinks||[]).map(d=>`${d.name} x${d.qty}`).join('; '),drinkTotal(s.drinks)||'',mo?seatLabel(mo):'',mo?'':billOf(k),s.note||'']);}
     if(!z.rows.length) a.push(['ยังไม่มีการจอง']);
     a.push([],['Drink Package summary'],['Package','Price (THB/person)','Persons','Amount (THB)']);
     for(const d of drinkRowsSorted(z.pkgs)) a.push([d.name,d.price,d.qty,d.qty*d.price]);
@@ -1669,7 +1672,7 @@ function reportSheets(){
     a.push([],['Wine List summary'],['Wine','Price (THB/bottle)','Bottles','Amount (THB)']);
     for(const d of drinkRowsSorted(z.wines)) a.push([d.name,d.price,d.qty,d.qty*d.price]);
     a.push(['Total','',z.wQty,z.wAmt]);
-    sheets.push({name:'Zone '+z.zone,aoa:a,cols:[12,24,8,14,10,16,12,40,12,40,10,10,14,30]});
+    sheets.push({name:'Zone '+z.zone,aoa:a,cols:[12,24,8,14,10,14,16,12,40,12,40,10,10,14,30]});
   }
   return {Z,sheets,stamp};
 }
@@ -1733,7 +1736,7 @@ function letterBody(main,list){
     return `<tr><td class="mono">${esc(s.ticketNo||'—')}</td><td>${esc(s.name)}</td><td>${esc(typeOf(s))}</td><td class="mono">${esc(seatLabel(k))}</td><td>${esc(s.drinkPkg?s.drinkPkg.name:'—')}</td><td class="n">${p?fmt(p):'—'}</td></tr>`; }).join('');
   const wrows=[...wines.values()].map(w=>`<tr><td>${esc(w.name)}</td><td class="n">${fmt(w.price)}</td><td class="n">${w.qty}</td><td class="n">${fmt(w.qty*w.price)}</td></tr>`).join('');
   const paidAll=list.every(([,s])=>isPaid(s)); const paidNone=list.every(([,s])=>!isPaid(s));
-  const status=paidAll?'PAID / ชำระแล้ว':paidNone?'UNPAID / ยังไม่ชำระ':'PARTIALLY PAID / ชำระบางส่วน';
+  const status=paidAll?'PAID':paidNone?'UNPAID':'PARTIALLY PAID';
   const stubs=list.map(([k,s])=>`<div class="stub"><div class="sh">NEW YEAR'S EVE 2026–2027</div><div class="tn">${esc(s.ticketNo||'—')}</div><div class="sn">${esc(s.name)}</div><div class="sd">Table-Seat <b>${esc(seatLabel(k))}</b> · ${esc(typeOf(s))}</div><div class="sd">${esc(s.drinkPkg?s.drinkPkg.name:'No drink package')}</div></div>`).join('');
   return `<section class="page">
   <header><div class="brand">THAVORN BEACH VILLAGE<br><span>RESORT &amp; SPA · PHUKET</span></div><div class="doc">BOOKING CONFIRMATION<br><span>New Year's Eve Celebration 2026–2027</span></div></header>
@@ -1753,7 +1756,7 @@ function letterBody(main,list){
 ${(function(){ const per=5, out=[]; for(let p=0;p<list.length;p+=per) out.push(list.slice(p,p+per)); const nPg=out.length;
   return out.map((chunk,pi)=>`<section class="page tpage">
   <header><div class="brand">THAVORN BEACH VILLAGE<br><span>RESORT &amp; SPA · PHUKET</span></div><div class="doc">ADMISSION TICKETS<br><span>Confirmation No. ${esc(m.ticketNo||'—')} · ${list.length} guest${list.length>1?'s':''}${nPg>1?` · page ${pi+1}/${nPg}`:''}</span></div></header>
-  <div class="cut">✂ ตัดตามเส้นประเพื่อแจกบัตรให้แขกแต่ละท่าน</div>
+  <div class="cut">✂ Cut along the dotted line to hand each guest their ticket</div>
   ${chunk.map(([k,s])=>`<div class="tk">
     <div class="tk-l"><div class="tk-ev">NEW YEAR'S EVE<br>CELEBRATION</div><b>2026–2027</b><div class="tk-dt">31 Dec 2026<br>from 7:00 PM</div></div>
     <div class="tk-r">
