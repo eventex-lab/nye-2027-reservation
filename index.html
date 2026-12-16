@@ -1,0 +1,2113 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYE 2027 Reservation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+html,body{margin:0}
+:root{
+  --bg:#eef1f4; --panel:#ffffff; --ink:#15202c; --muted:#5b6878; --line:#d9dfe6; --field:#f6f8fa;
+  --accent:#b8892c; --accent-ink:#fff; --accent-soft:#f5ecd9; --danger:#c0392b;
+  --empty:#cfd6de; --empty-ink:#4a5563;
+  --res:#d9912b; --paid:#2f9e5b; --in:#2f7fd1;
+  --map-bg:#e4e1d8; --map-zone:#d7d3c8; --map-cream:#eadcae; --lawn:#8fbf78; --pool:#43c4e0; --wood:#9a6538; --deck:#e6e0ef; --tent:#8b9097; --green:#4f9a53;
+  --cloth:#ffffff; --cloth-line:#9aa3ad; --scene:#0e1624;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0b111a; --panel:#131c28; --ink:#e7ecf2; --muted:#93a0b0; --line:#243142; --field:#0f1722;
+    --accent:#e0bd66; --accent-ink:#1a1407; --accent-soft:#2b2516; --danger:#e36a5c;
+    --empty:#3a4656; --empty-ink:#c9d2dc;
+    --res:#e9a441; --paid:#3fbf74; --in:#4b9bef;
+    --map-bg:#1a2432; --map-zone:#202c3c; --map-cream:#3a3524; --lawn:#2f5a31; --pool:#1b8fac; --wood:#7a4f2c; --deck:#2b2838; --tent:#5d6570; --green:#2f6b35;
+    --cloth:#dfe5ec; --cloth-line:#5d6b7c;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b111a; --panel:#131c28; --ink:#e7ecf2; --muted:#93a0b0; --line:#243142; --field:#0f1722;
+  --accent:#e0bd66; --accent-ink:#1a1407; --accent-soft:#2b2516; --danger:#e36a5c;
+  --empty:#3a4656; --empty-ink:#c9d2dc;
+  --res:#e9a441; --paid:#3fbf74; --in:#4b9bef;
+  --map-bg:#1a2432; --map-zone:#202c3c; --map-cream:#3a3524; --lawn:#2f5a31; --pool:#1b8fac; --wood:#7a4f2c; --deck:#2b2838; --tent:#5d6570; --green:#2f6b35;
+  --cloth:#dfe5ec; --cloth-line:#5d6b7c;
+}
+[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Thai",system-ui,sans-serif;font-size:14px;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-direction:column;line-height:1.15}
+.brand b{font-family:"Chakra Petch",sans-serif;font-size:18px;letter-spacing:.02em}
+.brand span{font-size:12px;color:var(--muted)}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-right:auto}
+.tabs button{border:0;background:var(--field);padding:7px 16px;cursor:pointer;font-weight:500}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);background:var(--field);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--empty)}
+.live.on i{background:var(--paid);box-shadow:0 0 0 3px color-mix(in srgb,var(--paid) 25%,transparent)}
+.live.ro i{background:var(--res)}
+.btn{border:1px solid var(--line);background:var(--field);border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.btn.danger{color:var(--danger)}
+.btn.warn{background:var(--danger);border-color:var(--danger);color:#fff}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--field);padding:6px 12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+h2{font-family:"Chakra Petch",sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;font-weight:600}
+.empty{color:var(--muted);font-size:13px;background:var(--field);border:1px dashed var(--line);border-radius:10px;padding:12px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.field label{font-size:12px;color:var(--muted)}
+.field input,.field select,.field textarea,select.inp{background:var(--field);border:1px solid var(--line);border-radius:8px;padding:6px 9px;width:100%}
+.field textarea{min-height:56px;resize:vertical}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:7px 14px;border-radius:999px;font-size:13px;z-index:20}
+.viewport{flex:1;min-height:0}
+
+/* ---------- 3D plan ---------- */
+#planView{display:grid;grid-template-columns:1fr 320px}
+#view{position:relative;min-width:0;min-height:0;background:var(--scene)}
+#view canvas{display:block;width:100%;height:100%;touch-action:none}
+.ptools{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.ptools>*{pointer-events:auto}
+.ptools .btn,.ptools .seg{background:rgba(19,28,40,.82);color:#e7ecf2;border-color:rgba(255,255,255,.14)}
+.ptools .seg button{background:transparent;color:#e7ecf2}
+.ptools .seg button[aria-pressed="true"]{background:#e0bd66;color:#1a1407}
+.ptools .btn.danger{color:#ff9c90}
+.ptools .btn.warn{background:#c0392b;color:#fff}
+.hint{position:absolute;left:12px;bottom:12px;right:12px;pointer-events:none;display:flex;flex-wrap:wrap;gap:6px}
+.hint span{background:rgba(10,16,26,.72);color:#dfe6ee;font-size:12px;padding:4px 9px;border-radius:999px}
+.hint .key{display:inline-flex;align-items:center;gap:5px}
+.hint i{width:8px;height:8px;border-radius:50%;display:inline-block}
+#planView aside{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:18px}
+.pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pstat{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.pstat b{display:block;font-family:"Chakra Petch",sans-serif;font-size:22px;font-variant-numeric:tabular-nums}
+.pstat small{color:var(--muted);font-size:11.5px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.swatches{display:flex;gap:6px;flex-wrap:wrap}
+.sw{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.selhead{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.chip{font-size:11.5px;background:var(--accent-soft);color:var(--ink);border-radius:999px;padding:2px 9px}
+.selhead b{font-family:"Chakra Petch",sans-serif;font-size:17px}
+.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.tlist button{border:1px solid var(--line);background:var(--field);border-radius:8px;padding:5px 4px;cursor:pointer;font-size:12.5px;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.tlist button small{color:var(--muted);font-size:10.5px;font-variant-numeric:tabular-nums}
+.tlist button[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.check{display:flex;align-items:center;gap:8px;margin-bottom:6px;cursor:pointer}
+.check input{accent-color:var(--accent);width:16px;height:16px}
+.modal{position:fixed;inset:0;background:rgba(5,9,15,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal .box{background:var(--panel);border-radius:14px;padding:16px;width:min(640px,100%);max-height:90%;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line)}
+.modal textarea{width:100%;min-height:220px;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:12px/1.4 ui-monospace,monospace;padding:8px;resize:vertical}
+.modal img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+.modal h3{margin:0;font-family:"Chakra Petch",sans-serif}
+.modal p{margin:0;color:var(--muted);font-size:13px}
+.mplist{max-height:170px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px;border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--field)}
+.mplist label{display:flex;gap:7px;align-items:center;padding:4px 6px;border-radius:6px;cursor:pointer;font-size:12.5px;min-width:0}
+.mplist label:hover{background:var(--accent-soft)}
+.mplist label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mplist label small{color:var(--muted)}
+.mplist input{accent-color:var(--accent);width:16px;height:16px;flex:0 0 auto}
+
+/* ---------- seating ---------- */
+#seatView{overflow:auto}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px 16px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-right:auto}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 12px;display:flex;align-items:baseline;gap:8px}
+.stat b{font-family:"Chakra Petch",sans-serif;font-size:20px;font-variant-numeric:tabular-nums}
+.stat small{color:var(--muted);font-size:12px}
+.stat .dot{width:9px;height:9px;border-radius:50%;display:inline-block;align-self:center}
+.search{position:relative;flex:0 1 300px;min-width:200px}
+.search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.results{position:absolute;top:100%;left:0;right:0;margin-top:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:300px;overflow:auto;z-index:5}
+.results button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;background:none;padding:8px 12px;cursor:pointer;border-bottom:1px solid var(--line)}
+.results button:hover{background:var(--field)}
+.results small{color:var(--muted)}
+.smain{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:12px;padding:0 16px 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.mapwrap{overflow:auto;padding:8px}
+.mapwrap svg{display:block;width:100%;min-width:680px;height:auto}
+.legend{display:flex;gap:12px;flex-wrap:wrap;padding:8px 12px 0;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tbl{cursor:pointer}
+.tbl:hover .cloth{stroke:var(--accent);stroke-width:1.4}
+.tbl.sel .cloth{stroke:var(--accent);stroke-width:2.2}
+.tbl.dim{opacity:.25}
+.tlabel{font-family:"Chakra Petch",sans-serif;font-size:6px;font-weight:600;fill:#1c2530;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.zlabel{font-family:"Chakra Petch",sans-serif;font-size:6.5px;fill:var(--muted);letter-spacing:.06em;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.saside{display:flex;flex-direction:column;gap:12px;min-width:0}
+.pane{padding:14px 16px}
+.thead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.thead b{font-family:"Chakra Petch",sans-serif;font-size:26px}
+.thead small{color:var(--muted)}
+.thead .btn{margin-left:auto;font-size:12.5px;padding:4px 10px}
+.tview{display:flex;justify-content:center}
+.tview svg{width:100%;max-width:300px;height:auto}
+.seat{cursor:pointer}
+.seat:hover circle{stroke:var(--accent);stroke-width:3}
+.seat.sel circle{stroke:var(--ink);stroke-width:3}
+.seat text{font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:15px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.seat .nm{font-family:"IBM Plex Sans Thai",sans-serif;font-size:9.5px;font-weight:500;fill:var(--muted)}
+.tactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tactions input{flex:1;min-width:120px;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+.sseg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.sseg button{flex:1;border:0;background:var(--field);padding:7px 6px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.sseg button i{width:9px;height:9px;border-radius:50%}
+.sseg button[aria-pressed="true"]{background:var(--accent-soft);font-weight:600;box-shadow:inset 0 -2px 0 var(--accent)}
+.meta{font-size:12px;color:var(--muted);margin:2px 0 10px}
+.banner{background:var(--accent-soft);border:1px solid var(--accent);border-radius:8px;padding:8px 10px;font-size:13px;display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.slist{display:flex;flex-direction:column;margin-top:10px;border-top:1px solid var(--line)}
+.slist button{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:6px 2px;cursor:pointer}
+.slist button:hover{background:var(--field)}
+.slist .n{font-family:"Chakra Petch",sans-serif;font-weight:600;text-align:center}
+.slist .who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slist .who small{color:var(--muted)}
+.pill{font-size:11px;border-radius:999px;padding:1px 8px;color:#fff;white-space:nowrap}
+
+/* ---------- availability ---------- */
+#availView{overflow:auto;padding:14px 16px 24px}
+.awrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.ahero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.acard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.acard small{color:var(--muted);font-size:12.5px;display:block}
+.acard b{font-family:"Chakra Petch",sans-serif;font-size:30px;font-variant-numeric:tabular-nums;line-height:1.15}
+.acard .legend b{font-family:inherit;font-size:13px;line-height:inherit}
+.acard.key{border-color:var(--accent);background:var(--accent-soft)}
+.meter{height:8px;border-radius:999px;background:var(--empty);overflow:hidden;display:flex}
+.meter i{display:block;height:100%}
+.zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.zone .zh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.zone .zh b{font-family:"Chakra Petch",sans-serif;font-size:16px}
+.zone .zh span{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12.5px}
+.zone .zr{font-family:"Chakra Petch",sans-serif;font-size:22px;font-variant-numeric:tabular-nums;margin-top:6px}
+.zone .zr small{display:inline;font-family:"IBM Plex Sans Thai",sans-serif;font-size:12px;color:var(--muted)}
+.afilter{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.afilter label{display:flex;align-items:center;gap:8px;font-size:13px}
+.afilter input[type=number]{width:70px;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.afilter select{background:var(--field);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.afilter .count{margin-left:auto;color:var(--muted);font-size:13px}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.atbl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.atbl:hover{border-color:var(--accent)}
+.atbl .top{display:flex;justify-content:space-between;align-items:baseline}
+.atbl .top b{font-family:"Chakra Petch",sans-serif;font-size:18px}
+.atbl .rem{font-family:"Chakra Petch",sans-serif;font-size:24px;font-variant-numeric:tabular-nums}
+.atbl .rem small{font-family:"IBM Plex Sans Thai",sans-serif;font-size:12px;color:var(--muted)}
+.atbl .free{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.4}
+.atbl.full{opacity:.55}
+.tag{font-size:11px;border-radius:999px;padding:1px 8px;background:var(--field);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.ok{background:color-mix(in srgb,var(--paid) 16%,transparent);border-color:var(--paid);color:var(--ink)}
+.tag.low{background:color-mix(in srgb,var(--res) 18%,transparent);border-color:var(--res);color:var(--ink)}
+/* ---------- lucky draw ---------- */
+#drawView{overflow:auto;padding:14px 16px 24px}
+.dwrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:12px;max-width:1280px;margin:0 auto}
+.stage{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(180deg,#06132a 0%,#0b2445 48%,#0d3b56 70%,#0a2a3d 100%);color:#fff;min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px 20px;text-align:center;border:1px solid #1f4a6b}
+.stage>*:not(.bd):not(canvas){position:relative;z-index:1}
+.stage .bd{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.stage canvas{z-index:2}
+.bd .bulb{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.bd .bulb{animation:none}}
+.st-roll{background:rgba(6,19,42,.35);border-radius:14px;padding:4px 18px}
+.stage{padding-top:28px;background:linear-gradient(180deg,rgba(4,10,28,.45) 0%,rgba(4,10,28,.35) 35%,rgba(4,10,28,.6) 70%,rgba(4,10,28,.85) 100%),url(luckybg.jpg) center/cover no-repeat,#06132a}
+.stage .bd{display:none}
+.stage .st-ev{color:#ffe7a8;background:rgba(4,10,28,.6);border-radius:999px;padding:5px 16px;font-weight:600;letter-spacing:.26em}
+.stage .st-prize{color:#ffffff;text-shadow:0 2px 3px rgba(4,10,28,.95),0 0 18px rgba(4,10,28,.9)}
+.stage .st-prize small{display:table;margin-left:auto;margin-right:auto;color:#ffe7a8;background:rgba(4,10,28,.6);border-radius:999px;padding:2px 12px;margin-top:6px;letter-spacing:.08em}
+.stage .st-roll{color:#fff7e0;background:rgba(4,10,28,.62);border:1px solid rgba(255,214,120,.45);text-shadow:0 0 18px rgba(255,190,70,.75),0 0 3px rgba(255,190,70,.9),0 3px 4px rgba(4,10,28,.9)}
+.stage .st-name{color:#ffffff;text-shadow:0 2px 4px rgba(4,10,28,.95),0 0 16px rgba(4,10,28,.9)}
+.stage .st-name:not(:empty){background:rgba(4,10,28,.5);border-radius:12px;padding:0 14px}
+.stage .st-seat{color:#ffe7a8;background:rgba(4,10,28,.7);font-weight:600}
+.stage .st-pool{color:#eef3fa;background:rgba(4,10,28,.7)}
+.stage .st-btns .btn{background:rgba(4,10,28,.72);border-color:rgba(255,231,168,.5);color:#fff}
+.stage .st-btns .btn.go{background:#f4c95d;border-color:#f4c95d;color:#1a1407}
+.st-ev,.st-prize,.st-name,.st-seat,.st-pool{text-shadow:0 2px 10px rgba(3,10,22,.95),0 0 2px rgba(3,10,22,.9)}
+.st-seat,.st-pool{background:rgba(6,19,42,.5);border-radius:999px;padding:2px 14px}
+.st-seat:empty{background:none}
+.stage:fullscreen{border-radius:0;min-height:100vh}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.st-ev{font-family:"Chakra Petch",sans-serif;letter-spacing:.32em;font-size:13px;color:#e0bd66;z-index:1}
+.st-prize{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(22px,3.4vw,44px);letter-spacing:.04em;z-index:1;text-wrap:balance}
+.st-prize small{display:block;font-size:14px;font-weight:500;color:#b9b1d8;letter-spacing:.12em;margin-top:4px}
+.st-roll{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(46px,9vw,120px);letter-spacing:.06em;line-height:1;color:#ffe08a;text-shadow:0 0 28px rgba(255,200,80,.45);z-index:1;font-variant-numeric:tabular-nums;min-height:1.05em}
+.st-roll.spin{filter:blur(.6px);opacity:.85}
+.st-name{font-size:clamp(22px,3.6vw,46px);font-weight:600;z-index:1;min-height:1.3em}
+.st-seat{font-family:"Chakra Petch",sans-serif;font-size:clamp(14px,1.8vw,22px);color:#cfc8ea;letter-spacing:.1em;z-index:1;min-height:1.3em}
+.st-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;z-index:1;margin-top:6px}
+.st-btns .btn{background:rgba(6,19,42,.55);color:#fff;border-color:rgba(255,255,255,.25)}
+.st-btns .btn.go{background:#e0bd66;color:#1a1407;border-color:#e0bd66;font-weight:700;font-size:18px;padding:10px 28px}
+.st-pool{z-index:1;font-size:12.5px;color:#a49cc8}
+.dpanel{display:flex;flex-direction:column;gap:12px;min-width:0}
+.prow{display:grid;grid-template-columns:auto 1fr auto auto auto;gap:8px;align-items:center;padding:7px 4px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:6px}
+.prow[aria-current="true"]{background:var(--accent-soft)}
+.prow input[type=radio]{accent-color:var(--accent)}
+.prow .left{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;white-space:nowrap}
+.ebtn{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer}.ebtn:hover:not(:disabled){border-color:var(--accent)}
+.xbtn.arm{width:auto;padding:0 8px;background:var(--danger);color:#fff;font-size:12px}
+.pedit{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--accent);border-radius:8px;background:var(--accent-soft);margin:4px 0}
+.pedit input{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0;width:100%}
+.pedit-row{display:grid;grid-template-columns:auto 70px 1fr 1fr;gap:6px;align-items:center}
+.padd{display:grid;grid-template-columns:1fr 64px auto;gap:6px;margin-top:8px}
+.padd input{background:var(--field);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
+.wlist{display:flex;flex-direction:column;max-height:420px;overflow:auto}
+.wrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:6px 2px;border-bottom:1px solid var(--line)}
+.wrow b{font-family:"Chakra Petch",sans-serif;letter-spacing:.04em}
+.wrow small{display:block;color:var(--muted);font-size:11.5px}
+@media (max-width:900px){.dwrap{grid-template-columns:1fr}.stage{min-height:420px}}
+/* ---------- drinks ---------- */
+.dbox{border:1px solid var(--line);border-radius:10px;background:var(--field);padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.dline{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;padding:4px 0;border-bottom:1px dashed var(--line)}
+.dline:last-of-type{border-bottom:0}
+.dline .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dline .nm small{display:block;color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums}
+.dline .amt{font-variant-numeric:tabular-nums;font-weight:600;min-width:64px;text-align:right}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.qty button{border:0;background:none;width:28px;height:28px;cursor:pointer;font-size:16px;line-height:1}
+.qty span{min-width:24px;text-align:center;font-variant-numeric:tabular-nums;font-weight:600}
+.xbtn{border:0;background:none;color:var(--danger);cursor:pointer;width:28px;height:28px;border-radius:8px;font-size:15px}
+.xbtn:hover{background:color-mix(in srgb,var(--danger) 12%,transparent)}
+.dsum{display:flex;justify-content:space-between;align-items:baseline;padding-top:4px}
+.dsum b{font-family:"Chakra Petch",sans-serif;font-size:18px;font-variant-numeric:tabular-nums}
+.dnone{color:var(--muted);font-size:12.5px}
+.dpicker{border:1px solid var(--accent);border-radius:10px;background:var(--panel);padding:8px;display:flex;flex-direction:column;gap:8px}
+.dpicker input{background:var(--field);border:1px solid var(--line);border-radius:8px;padding:6px 9px;width:100%}
+.dcats{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.dcats button{border:1px solid var(--line);background:var(--field);border-radius:999px;padding:3px 10px;cursor:pointer;white-space:nowrap;font-size:12px}
+.dcats button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.dmenu{max-height:260px;overflow:auto;display:flex;flex-direction:column}
+.dmenu h4{margin:8px 2px 4px;font-family:"Chakra Petch",sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ditem{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:6px 4px;cursor:pointer}
+.ditem:hover{background:var(--accent-soft)}
+.ditem small{display:block;color:var(--muted);font-size:11.5px}
+.ditem .pr{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.ditem .pr::after{content:" +";color:var(--accent)}
+.dtag{font-size:11px;color:var(--muted)}
+#drinkView{overflow:auto;padding:14px 16px 24px}
+.dgrid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
+.tbl2{width:100%;border-collapse:collapse;font-size:13px}
+.tbl2 th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;border-bottom:1px solid var(--line);padding:6px 8px}
+.tbl2 td{border-bottom:1px solid var(--line);padding:6px 8px;font-variant-numeric:tabular-nums}
+.tbl2 td.n,.tbl2 th.n{text-align:right}
+.tbl2 tr.cat td{background:var(--field);font-family:"Chakra Petch",sans-serif;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tbl2 tr.off td{opacity:.5}
+.tbl2 tfoot td{font-weight:700;border-bottom:0}
+.tbl2 button.lnk{border:0;background:none;color:inherit;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px}
+.scroll{overflow-x:auto}
+@media (max-width:900px){.dgrid2{grid-template-columns:1fr}}
+.bline{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line)}
+.bline .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bline .nm small{display:block;color:var(--muted);font-size:11.5px}
+.bline .amt{font-variant-numeric:tabular-nums;font-weight:600;text-align:right;min-width:70px}
+.bline.main .nm{font-weight:600}
+.btotal{display:flex;justify-content:space-between;align-items:baseline;padding-top:6px}
+.btotal b{font-family:"Chakra Petch",sans-serif;font-size:22px;font-variant-numeric:tabular-nums}
+.binfo{background:var(--accent-soft);border:1px solid var(--accent);border-radius:8px;padding:8px 10px;font-size:13px}
+.bactions{display:flex;gap:8px;flex-wrap:wrap}
+.bactions .btn{flex:1}
+.ditem .cur{font-size:11px;color:var(--muted);white-space:nowrap}
+#reportView{overflow:auto;padding:14px 16px 24px}
+.rhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rhead h2{margin:0;margin-right:auto}
+.zsec{display:flex;flex-direction:column;gap:10px}
+.zsec h3{margin:0;font-family:"Chakra Petch",sans-serif;font-size:20px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.zsec h3 small{font-family:"IBM Plex Sans Thai",sans-serif;font-size:12.5px;color:var(--muted);font-weight:400}
+.pillx{font-size:11px;border-radius:999px;padding:1px 8px;white-space:nowrap;border:1px solid}
+.pillx.paid{border-color:var(--paid);color:var(--paid)}
+.pillx.unpaid{border-color:var(--res);color:var(--res)}
+.tbl2 td.wrap{white-space:normal;min-width:160px}
+.tbl2 td,.tbl2 th{white-space:nowrap}
+@media (max-width:760px){.ahero{grid-template-columns:repeat(2,minmax(0,1fr))} #availView,#drinkView,#reportView,#drawView{overflow:visible}}
+@media (max-width:900px){.smain{grid-template-columns:1fr}}
+@media (max-width:760px){
+  body{overflow:auto}
+  .app{height:auto;min-height:100%}
+  #planView{grid-template-columns:1fr}
+  #view{height:60vh}
+  #planView aside{border-left:0;border-top:1px solid var(--line)}
+  .hint span:nth-child(n+3){display:none}
+  #seatView{overflow:visible}
+}
+@media (prefers-reduced-motion:no-preference){.seat circle,.tbl .sd{transition:fill .25s}}
+</style>
+</head>
+<body>
+
+
+<div class="app">
+  <header>
+    <div class="brand"><b>NYE 2027</b><span>Thavorn Beach Village</span></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tabPlan" aria-selected="true" aria-controls="planView">ผัง 3D</button>
+      <button role="tab" id="tabSeat" aria-selected="false" aria-controls="seatView">จองที่นั่ง</button>
+      <button role="tab" id="tabAvail" aria-selected="false" aria-controls="availView">ที่นั่งคงเหลือ</button>
+      <button role="tab" id="tabDrink" aria-selected="false" aria-controls="drinkView">เครื่องดื่ม</button>
+      <button role="tab" id="tabReport" aria-selected="false" aria-controls="reportView">รายงาน</button>
+      <button role="tab" id="tabDraw" aria-selected="false" aria-controls="drawView">Lucky Draw</button>
+    </div>
+    <span class="live" id="live"><i></i><span id="liveTxt">กำลังเชื่อมต่อ…</span></span>
+    <button class="btn" id="csvBtn" hidden>ส่งออกรายชื่อ (CSV)</button>
+  </header>
+
+  <!-- ================= 3D PLAN ================= -->
+  <div class="viewport" id="planView" role="tabpanel">
+    <div id="view">
+      <div class="ptools">
+        <div class="seg" role="group" aria-label="มุมมอง">
+          <button id="v3d" aria-pressed="true">3D</button>
+          <button id="vtop" aria-pressed="false">มุมบน</button>
+        </div>
+        <button class="btn" id="undo" title="Ctrl+Z">↶ ย้อนกลับ</button>
+        <button class="btn" id="shot">ภาพแผนผัง</button>
+        <button class="btn" id="exp">ส่งออก</button>
+        <button class="btn" id="imp">นำเข้า</button>
+        <button class="btn danger" id="reset">รีเซ็ตผัง</button>
+      </div>
+      <div class="hint">
+        <span>ลากวัตถุเพื่อย้าย</span>
+        <span>ชื่อแขกแสดงเหนือเก้าอี้ที่จองแล้ว</span>
+        <span class="key">สีเก้าอี้ = สถานะ <i style="background:#e9a441"></i>ยังไม่ชำระ <i style="background:#3fbf74"></i>ชำระแล้ว</span>
+        <span>คลิกขวาลาก = เลื่อน · ล้อเมาส์ = ซูม</span>
+        <span>R หมุน · Del ลบ · Ctrl+D ทำสำเนา</span>
+      </div>
+    </div>
+    <aside>
+      <section>
+        <h2>สรุปผัง</h2>
+        <div class="pstats">
+          <div class="pstat"><b id="sTables">0</b><small>โต๊ะกลม</small></div>
+          <div class="pstat"><b id="sSeats">0</b><small>ที่นั่ง</small></div>
+          <div class="pstat"><b id="sBooked">0</b><small>จองแล้ว</small></div>
+        </div>
+      </section>
+      <section id="addSec">
+        <h2>เพิ่มองค์ประกอบ</h2>
+        <div class="row">
+          <select id="addType" class="inp" aria-label="ชนิด">
+            <option value="table">โต๊ะกลม (Round table)</option>
+            <option value="cocktail">โต๊ะค็อกเทล</option>
+            <option value="bar">บาร์ / เคาน์เตอร์</option>
+            <option value="buffet">ไลน์บุฟเฟต์ (เต็นท์)</option>
+            <option value="speaker">ลำโพง</option>
+            <option value="tree">ต้นไม้</option>
+            <option value="shrub">พุ่มไม้</option>
+            <option value="stage">เวที</option>
+            <option value="fire">ลานโชว์ไฟ</option>
+          </select>
+          <button class="btn primary" id="addBtn" style="flex:0 0 auto">+ เพิ่ม</button>
+        </div>
+      </section>
+      <section>
+        <h2>รายการที่เลือก</h2>
+        <div id="selEmpty" class="empty">คลิกโต๊ะหรือวัตถุในผังเพื่อแก้ไขชื่อ จำนวนที่นั่ง สี ขนาด และมุมหมุน</div>
+        <div id="selForm" hidden>
+          <div class="selhead"><b id="selName">—</b><span class="chip" id="selType">โต๊ะ</span></div>
+          <div class="field" data-for="table bar buffet stage fire">
+            <label for="fLabel">ชื่อ / หมายเลข</label>
+            <input type="text" id="fLabel" maxlength="16">
+          </div>
+          <div class="field" data-for="table">
+            <label for="fSeats">จำนวนที่นั่ง</label>
+            <select id="fSeats"><option>6</option><option>8</option><option>10</option><option>12</option></select>
+          </div>
+          <div class="field" data-for="table cocktail">
+            <label>สีผ้าปูโต๊ะ</label>
+            <div class="swatches" id="fColor"></div>
+          </div>
+          <div class="row" data-for="bar buffet stage">
+            <div class="field"><label for="fW">ยาว (ม.)</label><input type="number" id="fW" min="1" max="40" step="0.5"></div>
+            <div class="field"><label for="fD">กว้าง (ม.)</label><input type="number" id="fD" min="0.6" max="20" step="0.5"></div>
+          </div>
+          <div class="field">
+            <label for="fRot">มุมหมุน <span id="fRotVal">0°</span></label>
+            <input type="range" id="fRot" min="0" max="359" step="1">
+          </div>
+          <div class="row">
+            <button class="btn" id="dupBtn">ทำสำเนา</button>
+            <button class="btn danger" id="delBtn">ลบ</button>
+          </div>
+          <button class="btn primary" id="toSeatBtn" data-for="table" style="width:100%;margin-top:8px">จองที่นั่งโต๊ะนี้ →</button>
+        </div>
+      </section>
+      <section>
+        <h2>รายชื่อโต๊ะ</h2>
+        <div class="tlist" id="tList"></div>
+      </section>
+      <section>
+        <h2>ตัวเลือก</h2>
+        <label class="check"><input type="checkbox" id="oSnap" checked> จัดตำแหน่งตามกริด 0.5 ม.</label>
+        <label class="check"><input type="checkbox" id="oLabels" checked> แสดงป้ายชื่อโต๊ะ</label>
+        <label class="check"><input type="checkbox" id="oGuests" checked> แสดงชื่อแขกบนเก้าอี้</label>
+        <label class="check"><input type="checkbox" id="oLock"> ล็อกองค์ประกอบถาวร (เวที บาร์ ต้นไม้)</label>
+      </section>
+    </aside>
+  </div>
+
+  <!-- ================= SEATING ================= -->
+  <div class="viewport" id="seatView" role="tabpanel" hidden>
+    <div class="bar">
+      <div class="stats">
+        <div class="stat"><b id="stTotal">0</b><small>ที่นั่งทั้งหมด</small></div>
+        <div class="stat"><span class="dot" style="background:var(--empty)"></span><b id="stFree">0</b><small>ว่าง</small></div>
+        <div class="stat"><span class="dot" style="background:var(--res)"></span><b id="stRes">0</b><small>ยังไม่ชำระ</small></div>
+        <div class="stat"><span class="dot" style="background:var(--paid)"></span><b id="stPaid">0</b><small>ชำระแล้ว</small></div>
+      </div>
+      <div class="search">
+        <input id="q" type="search" placeholder="ค้นหาชื่อแขก, Room No., Ticket No., Book by" aria-label="ค้นหาแขก" autocomplete="off">
+        <div class="results" id="results" hidden></div>
+      </div>
+    </div>
+    <div class="smain">
+      <section class="card">
+        <div class="legend">
+          <span><i style="background:var(--empty)"></i>ว่าง</span>
+          <span><i style="background:var(--res)"></i>ยังไม่ชำระ</span>
+          <span><i style="background:var(--paid)"></i>ชำระแล้ว</span>
+          <span style="margin-left:auto">ผังนี้ตรงกับผัง 3D เสมอ · คลิกโต๊ะเพื่อเลือกที่นั่ง</span>
+        </div>
+        <div class="mapwrap"><svg id="map" viewBox="10 60 695 445" role="img" aria-label="ผังโต๊ะงาน NYE 2027"></svg></div>
+      </section>
+      <div class="saside">
+        <section class="card pane">
+          <h2>โต๊ะที่เลือก</h2>
+          <div id="tEmpty" class="empty">เลือกโต๊ะจากผังด้านซ้าย แล้วคลิกหมายเลขที่นั่งเพื่อกรอกข้อมูลแขก</div>
+          <div id="tBox" hidden>
+            <div class="thead"><b id="tName">—</b><small id="tSub"></small><button class="btn" id="to3dBtn">ดูในผัง 3D</button></div>
+            <div class="tview"><svg id="tSvg" viewBox="0 0 300 300" aria-label="ที่นั่งรอบโต๊ะ"></svg></div>
+            <div class="tactions" id="bulk">
+              <input id="bulkName" placeholder="Book by (ผู้จอง / กลุ่ม)" aria-label="ชื่อผู้จองสำหรับจองทั้งโต๊ะ">
+              <button class="btn" id="bulkBtn">จองที่ว่างทั้งโต๊ะ</button>
+            </div>
+            <div class="slist" id="sList"></div>
+          </div>
+        </section>
+        <section class="card pane" id="formCard" hidden>
+          <h2 id="fTitle">ที่นั่ง</h2>
+          <div class="banner" id="conflict" hidden><span>มีคนในทีมเพิ่งแก้ที่นั่งนี้</span><button class="btn" id="reloadSeat">ใช้ข้อมูลล่าสุด</button></div>
+          <div class="meta" id="fMeta"></div>
+          <form id="form" autocomplete="off">
+            <div class="field"><label for="fName">ชื่อแขก *</label><input id="fName" required maxlength="80"></div>
+            <div class="row">
+              <div class="field"><label for="fType">Type</label>
+                <select id="fType"><option>Adult</option><option>Child</option><option>Infant</option></select>
+              </div>
+              <div class="field"><label for="fTicket">Ticket No. (อัตโนมัติ)</label><input id="fTicket" readonly placeholder="สร้างเมื่อกดบันทึก" style="font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.04em"></div>
+            </div>
+            <div class="row">
+              <div class="field"><label for="fRoom">Room No.</label><input id="fRoom" maxlength="20"></div>
+              <div class="field"><label for="fBookBy">Book by</label><input id="fBookBy" maxlength="60"></div>
+            </div>
+            <div class="field"><label>Status</label>
+              <div class="sseg" id="fStatus">
+                <button type="button" data-s="reserved"><i style="background:var(--res)"></i>ยังไม่ชำระ</button>
+                <button type="button" data-s="paid"><i style="background:var(--paid)"></i>ชำระแล้ว</button>
+              </div>
+            </div>
+            <div class="field"><label for="fNote">หมายเหตุ</label><textarea id="fNote" maxlength="400"></textarea></div>
+            <div class="field">
+              <label for="fPkgD">Drink Package (ราคา Net ต่อท่าน)</label>
+              <select id="fPkgD"><option value="">— ไม่รับ Drink Package —</option></select>
+              <small class="dtag" id="pkgInfo"></small>
+            </div>
+            <div class="field">
+              <label>Wine List (ราคาต่อขวด)</label>
+              <div class="dbox">
+                <div id="dLines"></div>
+                <div class="dsum"><span class="dtag" id="dCount">ยังไม่มีไวน์</span><b id="dTotal">0 ฿</b></div>
+                <button type="button" class="btn" id="dAddBtn">+ เลือกไวน์</button>
+                <div class="dpicker" id="dPicker" hidden>
+                  <input type="search" id="dSearch" placeholder="ค้นหา เช่น Champagne, Rosé, Shiraz, W/W01" aria-label="ค้นหาไวน์" autocomplete="off">
+                  <div class="dcats" id="dCats" role="group" aria-label="หมวดไวน์"></div>
+                  <div class="dmenu" id="dMenu"></div>
+                  <button type="button" class="btn" id="dDone">เสร็จ</button>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label>Total Bill Summary · Group billing</label>
+              <div class="dbox">
+                <div id="billBox"></div>
+                <div class="dpicker" id="billPicker" hidden>
+                  <input type="search" id="billQ" placeholder="ค้นหาชื่อแขก, โต๊ะ (เช่น C2), Room No." aria-label="ค้นหาที่นั่งเพื่อรวมบิล" autocomplete="off">
+                  <div class="dmenu" id="billList"></div>
+                  <button type="button" class="btn" id="billDone">เสร็จ</button>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <button class="btn primary" type="submit" id="saveBtn">บันทึก</button>
+              <button class="btn danger" type="button" id="clearBtn">ล้างที่นั่ง</button>
+            </div>
+            <button class="btn" type="button" id="letterBtn" style="width:100%;margin-top:8px" hidden>Confirmation Letter (พิมพ์ให้ลูกค้า)</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= AVAILABILITY ================= -->
+  <div class="viewport" id="availView" role="tabpanel" hidden>
+    <div class="awrap">
+      <div class="ahero">
+        <div class="acard"><small>ที่นั่งทั้งหมด</small><b id="aTotal">0</b></div>
+        <div class="acard"><small>จองแล้ว</small><b id="aBooked">0</b></div>
+        <div class="acard key"><small>คงเหลือ</small><b id="aFree">0</b></div>
+        <div class="acard"><small>โต๊ะที่ยังว่างทั้งโต๊ะ</small><b id="aEmptyT">0</b></div>
+      </div>
+      <div class="acard">
+        <div class="meter" id="aMeter" aria-hidden="true"></div>
+        <div class="legend" style="padding:8px 0 0">
+          <span><i style="background:var(--paid)"></i>ชำระแล้ว <b id="aPaid">0</b></span>
+          <span><i style="background:var(--res)"></i>ยังไม่ชำระ <b id="aRes">0</b></span>
+          <span><i style="background:var(--empty)"></i>คงเหลือ <b id="aFree2">0</b></span>
+          <span style="margin-left:auto" id="aPct"></span>
+        </div>
+      </div>
+      <section>
+        <h2>คงเหลือตามโซน</h2>
+        <div class="zones" id="aZones"></div>
+      </section>
+      <section>
+        <h2>คงเหลือรายโต๊ะ</h2>
+        <div class="afilter">
+          <label for="aMin">หาโต๊ะที่ว่างอย่างน้อย <input type="number" id="aMin" min="0" max="12" value="1"> ที่</label>
+          <label for="aZone">โซน <select id="aZone"><option value="">ทั้งหมด</option></select></label>
+          <label for="aSort">เรียงตาม <select id="aSort"><option value="label">หมายเลขโต๊ะ</option><option value="free">ว่างมากที่สุด</option></select></label>
+          <span class="count" id="aCount"></span>
+        </div>
+      </section>
+      <div class="agrid" id="aGrid"></div>
+    </div>
+  </div>
+
+  <!-- ================= REPORT ================= -->
+  <div class="viewport" id="reportView" role="tabpanel" hidden>
+    <div class="awrap">
+      <div class="rhead"><h2>รายงานการจองแยกตามโซน</h2><span class="dtag" id="rStamp"></span><button class="btn" id="rLetters">Confirmation Letter ทั้งหมด</button><button class="btn" id="rPdf" hidden>รายงาน PDF</button><button class="btn primary" id="rCsv" hidden>รายงาน Excel</button></div>
+      <section class="acard">
+        <h2>สรุปทุกโซน</h2>
+        <div class="scroll"><table class="tbl2"><thead><tr><th>โซน</th><th class="n">โต๊ะ</th><th class="n">ที่นั่ง</th><th class="n">จองแล้ว</th><th class="n">Adult</th><th class="n">Child</th><th class="n">Infant</th><th class="n">ชำระแล้ว</th><th class="n">ยังไม่ชำระ</th><th class="n">Drink Package (ท่าน)</th><th class="n">Drink Package (฿)</th><th class="n">Wine (ขวด)</th><th class="n">Wine (฿)</th></tr></thead><tbody id="rZoneSum"></tbody><tfoot id="rZoneFoot"></tfoot></table></div>
+      </section>
+      <div id="rZones" class="awrap" style="max-width:none;margin:0"></div>
+    </div>
+  </div>
+
+  <!-- ================= DRINKS ================= -->
+  <div class="viewport" id="drinkView" role="tabpanel" hidden>
+    <div class="awrap">
+      <div class="ahero">
+        <div class="acard key"><small>ยอดรวม Drink Package + Wine</small><b id="xTotal">0 ฿</b></div>
+        <div class="acard"><small>แขกที่ซื้อ Drink Package</small><b id="xQty">0</b></div>
+        <div class="acard"><small>ไวน์ที่สั่ง (ขวด)</small><b id="xGuests">0</b></div>
+        <div class="acard"><small>ยอดไวน์</small><b id="xItems">0 ฿</b></div>
+      </div>
+      <div class="dgrid2">
+        <div class="awrap" style="margin:0;max-width:none">
+          <section class="acard">
+            <h2>Drink Package ที่ลูกค้าซื้อ</h2>
+            <div class="scroll"><table class="tbl2"><thead><tr><th>Package</th><th class="n">ราคา/ท่าน</th><th class="n">ท่าน</th><th class="n">ยอด (฿)</th></tr></thead><tbody id="xByPkg"></tbody><tfoot><tr><td colspan="2">รวม</td><td class="n" id="xPkgQty">0</td><td class="n" id="xPkgAmt">0</td></tr></tfoot></table></div>
+          </section>
+          <section class="acard">
+            <h2>Wine List ที่สั่ง (สำหรับเตรียมบาร์)</h2>
+            <div class="scroll"><table class="tbl2"><thead><tr><th>ไวน์</th><th class="n">ราคา/ขวด</th><th class="n">ขวด</th><th class="n">ยอด (฿)</th></tr></thead><tbody id="xByItem"></tbody><tfoot><tr><td colspan="2">รวม</td><td class="n" id="xFootQty">0</td><td class="n" id="xFootAmt">0</td></tr></tfoot></table></div>
+          </section>
+        </div>
+        <section class="acard">
+          <h2>สรุปตามโต๊ะ</h2>
+          <div class="scroll"><table class="tbl2"><thead><tr><th>โต๊ะ</th><th class="n">Drink Package (ท่าน)</th><th class="n">ไวน์ (ขวด)</th><th class="n">ยอด (฿)</th></tr></thead><tbody id="xByTable"></tbody></table></div>
+        </section>
+      </div>
+      <section class="acard" id="menuAdmin">
+        <h2>Drink Package & Wine List</h2>
+        <p class="dtag" id="menuNote" style="margin:0 0 8px">Drink Package จาก The Coastal Market Carnival Night 2026 และ Festive Wine List NYE</p>
+        <div class="scroll"><table class="tbl2"><thead><tr><th>มีขาย</th><th>รายการ</th><th class="n">ราคา (฿)</th></tr></thead><tbody id="menuRows"></tbody></table></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ================= LUCKY DRAW ================= -->
+  <div class="viewport" id="drawView" role="tabpanel" hidden>
+    <div class="dwrap">
+      <section class="stage" id="stage" aria-live="polite">
+        <svg class="bd" id="stageBd" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <canvas id="confetti"></canvas>
+        <div class="st-ev">THE COASTAL MARKET · CARNIVAL NIGHT · LUCKY DRAW</div>
+        <div class="st-prize" id="stPrize">เลือกรางวัลทางขวา<small id="stPrizeSub"></small></div>
+        <div class="st-roll" id="stRoll">—-—</div>
+        <div class="st-name" id="stName"></div>
+        <div class="st-seat" id="stSeat"></div>
+        <div class="st-btns">
+          <button class="btn go" id="drawBtn">จับรางวัล</button>
+          <button class="btn" id="fsBtn">เต็มจอ</button>
+          <button class="btn" id="sndBtn" aria-pressed="true">เสียง: เปิด</button>
+        </div>
+        <div class="st-pool" id="stPool"></div>
+      </section>
+      <div class="dpanel">
+        <section class="acard">
+          <h2>ผู้มีสิทธิ์ลุ้นรางวัล</h2>
+          <label class="check"><input type="radio" name="dPool" value="seats" checked> ทุกที่นั่งตามหมายเลขโต๊ะ-ที่นั่ง (ทั้งงาน)</label>
+          <label class="check"><input type="radio" name="dPool" value="all"> เฉพาะที่นั่งที่จองและมี Ticket No.</label>
+          <label class="check"><input type="radio" name="dPool" value="paid"> เฉพาะที่ชำระแล้ว</label>
+          <label class="check"><input type="checkbox" id="dExcl" checked> ไม่ให้ผู้ที่ได้รางวัลแล้วถูกจับซ้ำ</label>
+          <div class="dtag" id="dPoolInfo"></div>
+        </section>
+        <section class="acard">
+          <h2>รางวัล</h2>
+          <div id="prizeList"></div>
+          <div class="padd" id="prizeAdd"><input id="pName" placeholder="ชื่อรางวัล เช่น Voucher ห้องพัก 1 คืน" maxlength="80"><input id="pQty" type="number" min="1" max="450" value="1" aria-label="จำนวน"><button class="btn" id="pAddBtn">+ เพิ่ม</button></div>
+        </section>
+        <section class="acard">
+          <div class="rhead"><h2>ผู้โชคดี</h2><span class="dtag" id="wCount"></span><button class="btn" id="wXlsx" hidden>Excel</button></div>
+          <div class="wlist" id="winList"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="box">
+    <h3 id="mTitle">ส่งออก</h3>
+    <p id="mDesc"></p>
+    <textarea id="mText" spellcheck="false"></textarea>
+    <img id="mImg" alt="ภาพแผนผัง" hidden>
+    <div id="mPick" hidden><div class="row" style="margin-bottom:6px"><input id="mPickQ" type="search" placeholder="ค้นหาชื่อแขก, โต๊ะ (เช่น C2), Ticket No., Book by" aria-label="ค้นหาที่นั่ง" autocomplete="off" style="flex:1;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:6px 9px"><span class="dtag" id="mPickCount" style="flex:0 0 auto"></span></div><div id="mPickList" class="mplist"></div></div>
+    <iframe id="mFrame" title="ตัวอย่าง Confirmation Letter" hidden style="width:100%;height:62vh;border:1px solid var(--line);border-radius:8px;background:#fff"></iframe>
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn" id="mClose" style="flex:0 0 auto">ปิด</button>
+      <button class="btn" id="mAct2" style="flex:0 0 auto" hidden>พิมพ์ทันที</button>
+      <button class="btn primary" id="mAct" style="flex:0 0 auto">คัดลอก</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="shim.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const LOCAL='nye2027-venue-layout-v1';
+const TYPE_NAME={table:'โต๊ะกลม',cocktail:'โต๊ะค็อกเทล',bar:'บาร์',buffet:'บุฟเฟต์',speaker:'ลำโพง',tree:'ต้นไม้',shrub:'พุ่มไม้',stage:'เวที',fire:'โชว์ไฟ'};
+const FIXED=['stage','bar','buffet','tree','shrub','speaker','fire'];
+const CLOTH={white:'#f3f1ea',gold:'#d6b05a',pink:'#eaa6bd',navy:'#34507f',black:'#2a2b31'};
+const CLOTH_NAME={white:'ขาว',gold:'ทอง',pink:'ชมพู',navy:'น้ำเงิน',black:'ดำ'};
+const STATUS={reserved:{t:'ยังไม่ชำระ',c:'var(--res)',hex:'#e9a441'},paid:{t:'ชำระแล้ว',c:'var(--paid)',hex:'#3fbf74'},checkedin:{t:'ชำระแล้ว',c:'var(--paid)',hex:'#3fbf74'}};
+const isPaid=s=>!!s&&(s.status==='paid'||s.status==='checkedin');
+const typeOf=s=>(s&&s.type)||(s&&['Adult','Child','Infant'].includes(s.pkg)?s.pkg:'Adult');
+const roomOf=s=>(s&&(s.roomNo!==undefined?s.roomNo:s.group))||'';
+const stOf=s=>STATUS[s&&s.status]||STATUS.reserved;
+const S=0.13, CX=358, CY=282;
+const P=(px,py)=>[+((px-CX)*S).toFixed(2), +((py-CY)*S).toFixed(2)];
+const toPx=it=>[it.x/S+CX, it.z/S+CY];
+const seatKey=(tid,n)=>tid+'-'+n;
+function toast(m){let t=document.querySelector('.toast'); if(!t){t=document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); document.body.appendChild(t);} t.textContent=m; t.hidden=false; clearTimeout(toast.h); toast.h=setTimeout(()=>t.hidden=true,2400);}
+function setLive(cls,txt){$('live').className='live '+cls; $('liveTxt').textContent=txt;}
+function uid(){return 'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+
+function defaults(){
+  const it=[]; let n=0;
+  const add=o=>{o.id='i'+(++n); o.rot=o.rot||0; it.push(o);};
+  const at=(px,py,o)=>{const [x,z]=P(px,py); add(Object.assign({x,z},o));};
+  at(158,84,{type:'stage',label:'STAGE',w:12,d:4.5});
+  at(104,88,{type:'speaker'}); at(212,88,{type:'speaker'});
+  [['B5',43,148],['B4',72,128],['B3',107,150],['B2',133,125],['B1',156,160],['A1',180,128],['A2',205,158],['A3',230,126],['A4',248,162],['A5',278,135],['A6',282,183],['A7',278,222],['A8',280,262],['A9',243,275],['A10',208,282],['B6',40,187],['B7',45,228],['B8',48,275],['B9',87,262],['B10',92,298]].forEach(([l,x,y])=>at(x,y,{type:'table',label:l,seats:10,color:'white'}));
+  // Garden: zone D (left block, 10 tables) and zone C (right block, 11 tables), 3 staggered rows, numbered row by row left→right
+  const CROW=[[352,52],[398,70],[444,52]];
+  const GARDEN=[['D',0,[0,1,2,3]],['D',1,[0,1,2]],['D',2,[0,1,2]],['C',0,[4,5,6,7]],['C',1,[3,4,5,6]],['C',2,[4,5,6]]]; const gc={C:0,D:0};
+  GARDEN.forEach(([z,r,sl])=>sl.forEach(k=>{gc[z]++; at(CROW[r][1]+36*k,CROW[r][0],{type:'table',label:z+gc[z],seats:10,color:'white'});}));
+  n+=4; // keep ids stable (i34 unused, i46–i48 unused)
+  [[330,368],[330,404],[330,440]].forEach(([x,y],i)=>at(x,y,{type:'table',label:'V'+(i+1),seats:10,color:'gold'}));
+  at(415,147,{type:'bar',label:'BAR 1',w:13,d:3}); at(415,212,{type:'bar',label:'Cashier 1',w:13,d:3});
+  at(22,258,{type:'bar',label:'Drink',w:1.3,d:3.6}); at(27,410,{type:'bar',label:'Bar 2',w:1.3,d:9});
+  at(160,300,{type:'fire',label:'Fire Show'});
+  [[523,137],[571,137],[617,137],[523,175],[560,175],[608,175],[653,175],[525,210],[572,210],[618,210]].forEach(([x,y])=>at(x,y,{type:'cocktail',color:'pink'}));
+  at(373,407,{type:'buffet',label:'Buffet A',w:19,d:3,rot:90}); at(541,407,{type:'buffet',label:'Buffet B',w:19,d:3,rot:90}); at(457,470,{type:'buffet',label:'Buffet C',w:18,d:2.6});
+  [[22,122],[250,190],[128,322],[212,327]].forEach(([x,y])=>at(x,y,{type:'tree'}));
+  [370,388,406,424,442,460].forEach(x=>at(x,246,{type:'shrub'}));
+  [518,545,572,599,626,653].forEach(x=>at(x,268,{type:'shrub'}));
+  [352,374,396,418,440,462].forEach(y=>{at(306,y,{type:'shrub',dark:1}); at(356,y,{type:'shrub',dark:1});});
+  return it;
+}
+
+// ================= shared state =================
+let db=null, user=null, meId=null, canWrite=true, canLayout=true, mode='local';   // mode: 'local' | 'live'
+let items=[];                // layout items (with id)
+let remote=new Map();        // id -> JSON string last seen in db
+let seats=new Map();         // seatKey -> seat doc
+let menu=[];                 // drink menu docs (sorted)
+let history=[], pendingBefore=null;
+const opts={snap:true,labels:true,lock:false,guests:true};
+const tablesOf=()=>items.filter(i=>i.type==='table');
+const tableById=id=>items.find(i=>i.id===id&&i.type==='table');
+function snapshot(){return JSON.stringify(items);}
+function pushHistory(before){history.push(before); if(history.length>60) history.shift();}
+function bookedOn(t){let c=0; for(let i=1;i<=(t.seats||10);i++) if(seats.has(seatKey(t.id,i))) c++; return c;}
+
+// ---- layout persistence: diff items against db, one doc per item ----
+const bodyOf=it=>{const o=Object.assign({},it); delete o.id; return o;};
+let syncing=false, syncAgain=false, lateSnap=null;
+async function commit(){
+  if(mode==='local'){try{localStorage.setItem(LOCAL,snapshot());}catch(e){} return;}
+  if(!canLayout) return;
+  if(syncing){syncAgain=true; return;}
+  syncing=true;
+  try{
+    do{
+      syncAgain=false;
+      const want=new Map(items.map(i=>[i.id,JSON.stringify(bodyOf(i))]));
+      for(const [id,js] of want){ if(remote.get(id)!==js){ await db.doc('items/'+id).set(JSON.parse(js)); remote.set(id,js);} }
+      for(const id of [...remote.keys()]){ if(!want.has(id)){ await db.doc('items/'+id).delete(); remote.delete(id);} }
+    }while(syncAgain);
+  }catch(err){ if(err&&err.code==='invalid_argument'){canLayout=false; refreshPlanUI(); toast('เฉพาะผู้ดูแล (Editor) เท่านั้นที่แก้ผังได้');} else writeError(err); }
+  finally{ syncing=false; if(lateSnap){const s=lateSnap; lateSnap=null; applyItems(s);} }
+}
+function writeError(err){
+  const c=err&&err.code;
+  if(c==='invalid_argument'||c==='not_granted'){canWrite=false; setLive('ro','ข้อมูลสด · ดูอย่างเดียว'); refreshPlanUI(); loadForm(); renderTable(); toast('บัญชีนี้แก้ไขข้อมูลไม่ได้ ขอสิทธิ์ Contributor จากเจ้าของ');}
+  else if(c==='quota_exceeded') toast('ฐานข้อมูลเต็ม ลบข้อมูลที่ไม่ใช้ก่อน');
+  else if(c==='resource_exhausted') toast('บันทึกถี่เกินไป รอสักครู่แล้วลองใหม่');
+  else if(c==='busy') toast('ระบบกำลังออกเลข Ticket ให้คนอื่นอยู่ ลองกดบันทึกอีกครั้ง');
+  else toast('บันทึกไม่สำเร็จ ตรวจการเชื่อมต่อแล้วลองอีกครั้ง');
+}
+
+// ================= 3D PLAN =================
+const view=$('view');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color('#101c38'); scene.fog=new THREE.Fog('#14224a',170,360);
+const camera=new THREE.PerspectiveCamera(42,1,0.5,600);
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+view.prepend(renderer.domElement);
+const dom=renderer.domElement;
+scene.add(new THREE.HemisphereLight(0x8fa4e8,0x2a2118,0.45));
+const sun=new THREE.DirectionalLight(0xc0ccff,0.45);
+sun.position.set(-30,60,25); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-55,right:55,top:40,bottom:-40,near:1,far:160}); sun.shadow.bias=-0.0006;
+scene.add(sun); scene.add(new THREE.AmbientLight(0xffe2b8,0.14));
+const warm=new THREE.PointLight(0xffc27a,0.65,75,1.5); warm.position.set(-10,16,2); scene.add(warm);
+const warm2=new THREE.PointLight(0xffc27a,0.5,65,1.5); warm2.position.set(22,14,8); scene.add(warm2);
+const mats={};
+function M(color,o){const k=color+JSON.stringify(o||{}); return mats[k]||(mats[k]=new THREE.MeshStandardMaterial(Object.assign({color,roughness:.8,metalness:0},o||{})));}
+
+const site=new THREE.Group(); scene.add(site);
+function zone(x1,y1,x2,y2,color,h){const [a,b]=P(x1,y1),[c,d]=P(x2,y2); h=h||0.04; const m=new THREE.Mesh(new THREE.BoxGeometry(c-a,h,d-b),M(color)); m.position.set((a+c)/2,h/2,(b+d)/2); m.receiveShadow=true; site.add(m);}
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(320,150),M('#1b2d20')); ground.rotation.x=-Math.PI/2; ground.position.set(0,-0.02,(65-CY)*S-18+75); ground.receiveShadow=true; scene.add(ground);
+zone(15,65,700,500,'#7c725f',0.02); zone(15,102,298,320,'#9d927b',0.03); zone(15,325,250,487,'#4a7f3c',0.05); zone(250,325,360,487,'#968b76',0.04);
+zone(362,327,587,497,'#4f8a42',0.06); zone(488,110,685,242,'#cfcabd',0.22);
+zone(362,260,500,283,'#f7f6f2',0.07); zone(476,260,500,326,'#f7f6f2',0.07); zone(500,304,565,326,'#f7f6f2',0.07);
+zone(20,100,298,104,'#9aa1aa',0.9); zone(297,104,300,245,'#b7bcc3',1.0);
+(function(){
+  const pts=[[-75,-10],[-62,-28],[-28,-33],[8,-22],[44,-30],[72,-16],[79,4],[62,25],[26,32],[-8,26],[-40,32],[-68,22]].map(([x,y])=>new THREE.Vector2(x*S,-y*S));
+  const shape=new THREE.Shape(); shape.moveTo(pts[0].x,pts[0].y); shape.splineThru(pts.slice(1).concat([pts[0]]));
+  const [px,pz]=P(160,205);
+  const rim=new THREE.Mesh(new THREE.ShapeGeometry(shape,48),M('#f1ebdc')); rim.rotation.x=-Math.PI/2; rim.scale.set(1.09,1.12,1); rim.position.set(px,0.05,pz); rim.receiveShadow=true; site.add(rim);
+  const water=new THREE.Mesh(new THREE.ShapeGeometry(shape,48),new THREE.MeshStandardMaterial({color:'#22c3e6',emissive:'#0aa6d0',emissiveIntensity:.9,roughness:.15,metalness:.1})); water.rotation.x=-Math.PI/2; water.position.set(px,0.07,pz); site.add(water);
+  const glow=new THREE.PointLight(0x39d4ff,1.1,30); glow.position.set(px,1.5,pz); site.add(glow);
+})();
+function instances(geo,mat,list,sy){const im=new THREE.InstancedMesh(geo,mat,list.length); const o=new THREE.Object3D(); list.forEach(([px,py],i)=>{const [x,z]=P(px,py); o.position.set(x,sy,z); o.rotation.y=i*1.7; o.updateMatrix(); im.setMatrixAt(i,o.matrix);}); im.castShadow=true; im.receiveShadow=true; site.add(im);}
+const stones=[]; for(let x=20;x<=300;x+=12) stones.push([x,323]);
+instances(new THREE.CylinderGeometry(0.55,0.65,0.35,10),M('#8a826f',{emissive:'#ffb85a',emissiveIntensity:.3}),stones,0.18);
+const hedges=[]; for(let x=20;x<=585;x+=13) hedges.push([x,494]); for(let y=332;y<=482;y+=13) hedges.push([18,y]); for(let y=70;y<=96;y+=13) hedges.push([26,y]);
+instances(new THREE.SphereGeometry(0.75,10,8),M('#2f6a35',{emissive:'#1f5a26',emissiveIntensity:.45}),hedges,0.55);
+const deco={};
+
+// ===== Night beach-resort décor (visual only — layout data unchanged) =====
+const BULB=new THREE.SphereGeometry(0.095,6,4); BULB.userData.keep=1;
+const bulbA=new THREE.MeshBasicMaterial({color:'#ffd27a'}), bulbB=new THREE.MeshBasicMaterial({color:'#fff0c4'});
+const bulbBaseA=bulbA.color.clone().multiplyScalar(1.7), bulbBaseB=bulbB.color.clone().multiplyScalar(1.5);
+const beams=[];
+function bulbMesh(list,mat,parent){ if(!list.length) return; const im=new THREE.InstancedMesh(BULB,mat,list.length); const o=new THREE.Object3D(); list.forEach((p,i)=>{o.position.copy(p); o.updateMatrix(); im.setMatrixAt(i,o.matrix);}); im.castShadow=false; im.userData.noShadow=1; (parent||site).add(im); return im;}
+const wireM=new THREE.LineBasicMaterial({color:'#2a2a2a',transparent:true,opacity:.6});
+const strandA=[], strandB=[];
+function strand(ax,az,bx,bz,h1,h2,sag,step){
+  const L=Math.hypot(bx-ax,bz-az), n=Math.max(4,Math.round(L/(step||0.55))), pts=[];
+  for(let i=0;i<=n;i++){const t=i/n; pts.push(new THREE.Vector3(ax+(bx-ax)*t, h1+(h2-h1)*t-sag*4*t*(1-t), az+(bz-az)*t));}
+  const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),wireM); site.add(ln);
+  pts.forEach((p,i)=>(i%2?strandB:strandA).push(new THREE.Vector3(p.x,p.y-0.06,p.z)));
+}
+const poleM=M('#2b2622',{roughness:.6,metalness:.3});
+function pole(x,z,h){const m=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.09,h,8),poleM); m.position.set(x,h/2,z); m.castShadow=true; site.add(m);}
+function makePalm(h,lean,seed){
+  const g=new THREE.Group(); const dir=seed*2.399;
+  const top=new THREE.Vector3(Math.cos(dir)*lean,h,Math.sin(dir)*lean);
+  const curve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(0,0,0),new THREE.Vector3(top.x*0.15,h*0.55,top.z*0.15),top);
+  const tr=new THREE.Mesh(new THREE.TubeGeometry(curve,10,0.2,7,false),M('#6b5440',{roughness:.95})); tr.castShadow=true; g.add(tr);
+  const leaf=new THREE.Shape(); leaf.moveTo(0,0); leaf.quadraticCurveTo(0.55,1.4,0,3.1); leaf.quadraticCurveTo(-0.55,1.4,0,0);
+  const lg=new THREE.ShapeGeometry(leaf,6), lm=M('#2f6b34',{side:THREE.DoubleSide,roughness:.8,emissive:'#123a18',emissiveIntensity:.35});
+  const fl=[];
+  for(let i=0;i<9;i++){
+    const piv=new THREE.Group(); piv.position.copy(top); piv.rotation.y=i/9*Math.PI*2+seed;
+    const l=new THREE.Mesh(lg,lm); l.rotation.x=-Math.PI/2+0.55+(i%3)*0.18; piv.add(l); l.castShadow=true; g.add(piv);
+    for(let k=1;k<=4;k++){const v=new THREE.Vector3(0,k*0.7,0.05); l.updateMatrix(); piv.updateMatrix(); v.applyMatrix4(l.matrix).applyMatrix4(piv.matrix); fl.push(v);}
+  }
+  for(let i=0;i<=36;i++){const t=i/36, p=curve.getPoint(t), a=t*Math.PI*14; fl.push(new THREE.Vector3(p.x+Math.cos(a)*0.24,p.y,p.z+Math.sin(a)*0.24));}
+  const coco=new THREE.Mesh(new THREE.SphereGeometry(0.32,8,6),M('#4a3a22')); coco.position.copy(top).add(new THREE.Vector3(0,-0.3,0)); g.add(coco);
+  const im=new THREE.InstancedMesh(BULB,bulbA,fl.length); const o=new THREE.Object3D(); fl.forEach((p,i)=>{o.position.copy(p); o.updateMatrix(); im.setMatrixAt(i,o.matrix);}); im.castShadow=false; g.add(im);
+  return g;
+}
+(function(){
+  const [, zTop]=P(15,65), [xL]=P(15,0), [xR]=P(700,0), [, zBot]=P(0,500);
+  // stars
+  const sp=[]; let r=12345; const rnd=()=>((r=(r*16807)%2147483647)/2147483647);
+  for(let i=0;i<1400;i++){const th=rnd()*Math.PI*2, ph=Math.acos(rnd()*0.92); const R=320; sp.push(Math.cos(th)*Math.sin(ph)*R, Math.cos(ph)*R*0.7+8, Math.sin(th)*Math.sin(ph)*R);}
+  const sg=new THREE.BufferGeometry(); sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+  scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:'#dfe6ff',size:1.6,sizeAttenuation:false,fog:false,transparent:true,opacity:.85})));
+  // beach & sea to the north
+  const sand=new THREE.Mesh(new THREE.PlaneGeometry(320,18),M('#7a6d58',{roughness:1})); sand.rotation.x=-Math.PI/2; sand.position.set(0,0.005,zTop-9); sand.receiveShadow=true; scene.add(sand);
+  const sea=new THREE.Mesh(new THREE.PlaneGeometry(900,420),new THREE.MeshStandardMaterial({color:'#0c2a4a',emissive:'#071b33',emissiveIntensity:.7,roughness:.2,metalness:.5})); sea.rotation.x=-Math.PI/2; sea.position.set(0,-0.25,zTop-18-210); scene.add(sea);
+  const foam=new THREE.Mesh(new THREE.PlaneGeometry(320,0.7),new THREE.MeshBasicMaterial({color:'#bcd6f5',transparent:true,opacity:.5,depthWrite:false})); foam.rotation.x=-Math.PI/2; foam.position.set(0,0.03,zTop-18); scene.add(foam); deco.foam=foam;
+  const mc=document.createElement('canvas'); mc.width=mc.height=128; const c2=mc.getContext('2d'); const rg=c2.createRadialGradient(64,64,4,64,64,64); rg.addColorStop(0,'rgba(255,252,235,1)'); rg.addColorStop(.3,'rgba(255,246,220,1)'); rg.addColorStop(.36,'rgba(190,205,255,.35)'); rg.addColorStop(1,'rgba(150,170,255,0)'); c2.fillStyle=rg; c2.fillRect(0,0,128,128);
+  const moon=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(mc),fog:false,depthWrite:false,transparent:true})); moon.scale.set(40,40,1); moon.position.set(-70,70,zTop-280); scene.add(moon);
+  const rc=document.createElement('canvas'); rc.width=16; rc.height=256; const c3=rc.getContext('2d'); const lg=c3.createLinearGradient(0,0,0,256); lg.addColorStop(0,'rgba(170,190,255,0)'); lg.addColorStop(.5,'rgba(170,190,255,.5)'); lg.addColorStop(1,'rgba(170,190,255,0)'); c3.fillStyle=lg; c3.fillRect(0,0,16,256);
+  const refl=new THREE.Mesh(new THREE.PlaneGeometry(9,240),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(rc),transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending})); refl.rotation.x=-Math.PI/2; refl.position.set(-45,0.0,zTop-140); scene.add(refl);
+  // beach palms (lit)
+  let s=1; for(let x=xL-30;x<=xR+30;x+=11){ const p=makePalm(6.5+((s*37)%5)*0.6,1.2+((s*13)%4)*0.35,s); p.position.set(x+((s*7)%5)-2,0,zTop-5-((s*11)%6)); site.add(p); s++; }
+  for(let z=zTop+6;z<=zBot+4;z+=13){ [xL-6,xR+6].forEach(x=>{const p=makePalm(6+((s*17)%4)*0.6,1.0,s); p.position.set(x,0,z); site.add(p); s++;}); }
+  // string lights — dining court (A/B) & garden (C)
+  const [a1x,a1z]=P(20,110), [a2x,a2z]=P(296,318);
+  for(let x=a1x;x<=a2x+0.1;x+=(a2x-a1x)/6){pole(x,a1z,5.2); pole(x,a2z,5.2);}
+  for(let i=0;i<6;i++){const x1=a1x+i*(a2x-a1x)/6, x2=a1x+(i+1)*(a2x-a1x)/6; strand(x1,a1z,x2,a2z,5,5,1.3); strand(x2,a1z,x1,a2z,5,5,1.3); strand(x1,a1z,x2,a1z,5,5,0.4); strand(x1,a2z,x2,a2z,5,5,0.4);}
+  const [c1x,c1z]=P(30,334), [c2x,c2z]=P(290,478);
+  for(let i=0;i<=6;i++){const x=c1x+i*(c2x-c1x)/6; pole(x,c1z,4.6); pole(x,c2z,4.6); strand(x,c1z,x,c2z,4.4,4.4,1.0); if(i<6){const xn=c1x+(i+1)*(c2x-c1x)/6; strand(x,c1z,xn,c2z,4.4,4.4,1.1); strand(x,c1z,xn,c1z,4.4,4.4,.35); strand(x,c2z,xn,c2z,4.4,4.4,.35);}}
+  // lawn truss frame with fairy lights + drapes (buffet garden)
+  const [l1x,l1z]=P(366,331), [l2x,l2z]=P(583,493), H=4.6, tM=M('#d9dde2',{metalness:.75,roughness:.3});
+  const tb=(w,h,d,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),tM); m.position.set(x,y,z); m.castShadow=true; site.add(m);};
+  const xs=[l1x,(l1x+l2x)/2,l2x], zs=[l1z,(l1z+l2z)/2,l2z];
+  xs.forEach(x=>zs.forEach(z=>{ if(x===xs[1]&&z===zs[1]) return; tb(0.3,H,0.3,x,H/2,z); }));
+  tb(l2x-l1x,0.3,0.3,(l1x+l2x)/2,H,l1z); tb(l2x-l1x,0.3,0.3,(l1x+l2x)/2,H,l2z); tb(0.3,0.3,l2z-l1z,l1x,H,(l1z+l2z)/2); tb(0.3,0.3,l2z-l1z,l2x,H,(l1z+l2z)/2);
+  const drM=new THREE.MeshStandardMaterial({color:'#fbf8f2',transparent:true,opacity:.82,side:THREE.DoubleSide,roughness:1,emissive:'#3a2f22',emissiveIntensity:.25});
+  xs.forEach(x=>[l1z,l2z].forEach(z=>{[-1,1].forEach(sd=>{const d=new THREE.Mesh(new THREE.PlaneGeometry(1.3,H-0.2),drM); d.position.set(x+sd*0.75,H/2,z); site.add(d);});}));
+  [l1x,l2x].forEach(x=>[zs[1]].forEach(z=>{[-1,1].forEach(sd=>{const d=new THREE.Mesh(new THREE.PlaneGeometry(1.3,H-0.2),drM); d.rotation.y=Math.PI/2; d.position.set(x,H/2,z+sd*0.75); site.add(d);});}));
+  for(let i=0;i<=8;i++){const x=l1x+i*(l2x-l1x)/8; strand(x,l1z,x,l2z,H,H,1.4,0.5);}
+  for(let i=0;i<2;i++){strand(xs[i],l1z,xs[i+1],l1z,H,H,.5); strand(xs[i],l2z,xs[i+1],l2z,H,H,.5);}
+  // cocktail lounge: white balustrade + overhead lights
+  const [k1x,k1z]=P(488,110), [k2x,k2z]=P(685,242), wM=M('#ffffff',{roughness:.6,emissive:'#2c2a26',emissiveIntensity:.3});
+  [[k1x,k1z,k2x,k1z],[k2x,k1z,k2x,k2z],[k1x,k1z,k1x,k2z]].forEach(([ax,az,bx,bz])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(Math.abs(bx-ax)+0.2,0.7,Math.abs(bz-az)+0.2),wM); m.position.set((ax+bx)/2,0.57,(az+bz)/2); m.castShadow=true; site.add(m);});
+  for(let i=0;i<=5;i++){const x=k1x+i*(k2x-k1x)/5; pole(x,k1z,4.8); pole(x,k2z,4.8); strand(x,k1z,x,k2z,4.6,4.6,1.0);}
+  // lanterns along the south hedge + west hedge
+  const lan=[]; for(let x=26;x<=580;x+=26) lan.push(P(x,500)); for(let y=338;y<=480;y+=26) lan.push(P(10,y));
+  const lanBody=new THREE.InstancedMesh(new THREE.BoxGeometry(0.34,0.55,0.34),new THREE.MeshBasicMaterial({color:'#ffcf7a'}),lan.length), lanCap=new THREE.InstancedMesh(new THREE.ConeGeometry(0.3,0.25,4),M('#1e1a16'),lan.length);
+  const o=new THREE.Object3D(); lan.forEach(([x,z],i)=>{o.position.set(x,0.3,z); o.rotation.set(0,Math.PI/4,0); o.updateMatrix(); lanBody.setMatrixAt(i,o.matrix); o.position.y=0.7; o.updateMatrix(); lanCap.setMatrixAt(i,o.matrix);}); site.add(lanBody); site.add(lanCap);
+  bulbMesh(strandA,bulbA); bulbMesh(strandB,bulbB);
+})();
+
+function screenTexture(){
+  const c=document.createElement('canvas'); c.width=512; c.height=256; const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,256); g.addColorStop(0,'#150a35'); g.addColorStop(1,'#3a1268'); x.fillStyle=g; x.fillRect(0,0,512,256);
+  const cols=['#7b5cff','#ff4fd8','#2fd0ff','#ffd35a'];
+  for(let i=0;i<14;i++){x.save(); x.globalAlpha=.28; x.translate(40+i*33,256); x.rotate((i%2?1:-1)*(0.15+i*0.02)); const b=x.createLinearGradient(0,0,0,-260); b.addColorStop(0,cols[i%4]); b.addColorStop(1,'transparent'); x.fillStyle=b; x.fillRect(-10,-260,20,260); x.restore();}
+  for(let i=0;i<90;i++){x.fillStyle=cols[i%4]; x.globalAlpha=Math.random()*.9; x.beginPath(); x.arc(Math.random()*512,Math.random()*140,Math.random()*2.2+.6,0,7); x.fill();}
+  x.globalAlpha=1; x.fillStyle='#fff'; x.font='700 46px "Chakra Petch",sans-serif'; x.textAlign='center'; x.fillText('HAPPY NEW YEAR 2027',256,150);
+  return new THREE.CanvasTexture(c);
+}
+let beamTex=null, screenTex=null;
+function rr(x,a,b,w,h,r){x.beginPath(); x.moveTo(a+r,b); x.arcTo(a+w,b,a+w,b+h,r); x.arcTo(a+w,b+h,a,b+h,r); x.arcTo(a,b+h,a,b,r); x.arcTo(a,b,a+w,b,r); x.closePath();}
+function labelSprite(text,sub){
+  const W=320,H=128; const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+  x.fillStyle='rgba(11,18,30,.84)'; rr(x,6,14,W-12,H-28,44); x.fill(); x.strokeStyle='rgba(224,189,102,.9)'; x.lineWidth=3; x.stroke();
+  let fs=46; x.font=`600 ${fs}px "Chakra Petch",sans-serif`; while(x.measureText(text).width>W-50&&fs>20){fs-=2; x.font=`600 ${fs}px "Chakra Petch",sans-serif`;}
+  x.fillStyle='#fff'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(text,W/2,sub?52:64);
+  if(sub){x.font='500 24px "IBM Plex Sans Thai",sans-serif'; x.fillStyle='#e8c878'; x.fillText(sub,W/2,90);}
+  const tex=new THREE.CanvasTexture(c); tex.anisotropy=4;
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthWrite:false,transparent:true}));
+  s.scale.set(3.7,1.48,1); s.layers.set(1); s.userData.isLabel=true; s.visible=opts.labels; return s;
+}
+const itemRoot=new THREE.Group(); scene.add(itemRoot);
+const objs={}, seatSig={};
+const G={seat:new THREE.BoxGeometry(0.44,0.07,0.44), back:new THREE.BoxGeometry(0.44,0.5,0.06)};
+function tableRadius(n){return {6:0.7,8:0.8,10:0.9,12:1.0}[n]||0.9;}
+function sigOf(t){let s=''; for(let i=1;i<=(t.seats||10);i++){const v=seats.get(seatKey(t.id,i)); s+=v?(v.status||'reserved')[0]+(v.name||'')+'|':'-';} return s;}
+function guestSprite(name,hex){
+  const W=256,H=64; const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+  let t=(name||'').trim(); if(t.length>14) t=t.slice(0,13)+'…';
+  let fs=30; x.font=`500 ${fs}px "IBM Plex Sans Thai",sans-serif`; while(x.measureText(t).width>W-36&&fs>16){fs-=2; x.font=`500 ${fs}px "IBM Plex Sans Thai",sans-serif`;}
+  const tw=Math.min(W-8,x.measureText(t).width+34);
+  x.fillStyle='rgba(255,255,255,.94)'; rr(x,(W-tw)/2,6,tw,H-12,24); x.fill(); x.lineWidth=4; x.strokeStyle=hex; x.stroke();
+  x.fillStyle='#15202c'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(t,W/2,H/2+1);
+  const tex=new THREE.CanvasTexture(c); tex.anisotropy=4;
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthWrite:false,transparent:true}));
+  sp.scale.set(3.0,0.75,1); sp.layers.set(1); sp.userData.isGuest=true; sp.visible=opts.guests; return sp;
+}
+function build(it){
+  const g=new THREE.Group(); g.userData.id=it.id;
+  const box=(w,h,d,mat,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat); m.position.set(x||0,y,z||0); g.add(m); return m;};
+  const cyl=(rt,rb,h,mat,y,seg)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||28),mat); m.position.y=y; g.add(m); return m;};
+  if(it.type==='table'){
+    const n=it.seats||10, r=tableRadius(n), col=CLOTH[it.color]||CLOTH.white;
+    cyl(r+0.02,r+0.1,0.74,M(col,{roughness:.95}),0.37,36); cyl(r,r,0.02,M(col,{roughness:.7}),0.755,36);
+    cyl(0.12,0.16,0.28,M('#fff6dd',{emissive:'#ffb74a',emissiveIntensity:.6}),0.9,12);
+    const base=M(it.color==='gold'||it.color==='black'?'#e9e4d6':'#c9a24a',{roughness:.5,metalness:.3});
+    let booked=0;
+    for(let i=0;i<n;i++){
+      const s=seats.get(seatKey(it.id,i+1)); if(s) booked++;
+      const mat=s?M(stOf(s).hex,{roughness:.45,emissive:stOf(s).hex,emissiveIntensity:.25}):base;
+      const a=-Math.PI/2+i/n*Math.PI*2, cr=r+0.42, ch=new THREE.Group();
+      const se=new THREE.Mesh(G.seat,mat); se.position.y=0.46; ch.add(se);
+      const b=new THREE.Mesh(G.back,mat); b.position.set(0,0.74,0.2); ch.add(b);
+      ch.position.set(Math.cos(a)*cr,0,Math.sin(a)*cr); ch.rotation.y=Math.atan2(Math.cos(a),Math.sin(a)); g.add(ch);
+      if(s&&s.name){const gl=guestSprite(s.name,stOf(s).hex); const gr=r+1.1; gl.position.set(Math.cos(a)*gr,1.45+(i%2)*0.55,Math.sin(a)*gr); g.add(gl);}
+    }
+    seatSig[it.id]=sigOf(it);
+    const l=labelSprite(it.label||'—',mode==='live'?`ว่าง ${n-booked}/${n}`:n+' ที่นั่ง'); l.position.y=booked?3.3:2.4; g.add(l);
+  } else if(it.type==='cocktail'){
+    const col=CLOTH[it.color]||CLOTH.pink;
+    cyl(0.36,0.62,1.08,M(col,{roughness:.95}),0.54,24); cyl(0.4,0.4,0.03,M(col),1.1,24);
+    cyl(0.06,0.06,0.12,M('#fff6dd',{emissive:'#ffb74a',emissiveIntensity:.8}),1.18,8);
+  } else if(it.type==='bar'){
+    const w=it.w||6,d=it.d||1.2;
+    box(w,1.05,d,M('#7a4b2a'),0,0.525,0); box(w+0.2,0.07,d+0.2,M('#b88352',{roughness:.5}),0,1.08,0);
+    const n=Math.max(2,Math.round(Math.max(w,d)/1.2));
+    for(let i=1;i<n;i++){ if(w>=d) box(0.05,0.9,d+0.02,M('#4f2f19'),-w/2+i*w/n,0.5,0); else box(w+0.02,0.9,0.05,M('#4f2f19'),0,0.5,-d/2+i*d/n); }
+    const l=labelSprite(it.label||'BAR'); l.position.y=2.4; g.add(l);
+  } else if(it.type==='buffet'){
+    const w=it.w||8,d=it.d||2.6;
+    box(w,0.85,d*0.55,M('#f2f0ea'),0,0.425,0); box(w,0.06,d*0.55+0.05,M('#8b9097'),0,0.88,0);
+    const pole=M('#1c1d21',{metalness:.5,roughness:.4});
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>box(0.16,2.8,0.16,pole,a*w/2,1.4,b*d/2));
+    const roof=box(w+0.3,0.12,d+0.3,new THREE.MeshStandardMaterial({color:'#9ea4ab',transparent:true,opacity:.55,roughness:.9}),0,2.86,0); roof.castShadow=false;
+    for(let i=0;i<Math.floor(w/2);i++) cyl(0.25,0.25,0.12,M('#c7ccd2',{metalness:.6,roughness:.3}),0.95,16).position.x=-w/2+1+i*2;
+    const l=labelSprite(it.label||'Buffet'); l.position.y=3.8; g.add(l);
+  } else if(it.type==='stage'){
+    const w=it.w||12,d=it.d||4.5;
+    box(w,1.0,d,M('#262a33'),0,0.5,0); box(w,0.04,d,M('#3b3f4a',{roughness:.4}),0,1.02,0); box(w*0.2,0.5,1.2,M('#262a33'),0,0.25,d/2+0.6);
+    if(!screenTex) screenTex=screenTexture();
+    const scr=new THREE.Mesh(new THREE.PlaneGeometry(w*0.82,w*0.82*0.42),new THREE.MeshBasicMaterial({map:screenTex})); scr.position.set(0,1.1+w*0.82*0.21,-d/2+0.25); g.add(scr);
+    const truss=M('#9aa0a8',{metalness:.7,roughness:.35}), H=1+w*0.82*0.42+0.8;
+    box(0.35,H,0.35,truss,-w/2+0.2,H/2,-d/2+0.25); box(0.35,H,0.35,truss,w/2-0.2,H/2,-d/2+0.25); box(w,0.35,0.35,truss,0,H,-d/2+0.25);
+    const colors=['#ff4fd8','#2fd0ff','#7b5cff'];
+    for(let i=0;i<5;i++){const s=box(0.3,0.3,0.3,M('#111111',{emissive:colors[i%3],emissiveIntensity:1.2}),-w/2+w*(i+0.5)/5,H-0.35,-d/2+0.6); s.castShadow=false;}
+    const sl=new THREE.PointLight(0x5a7dff,1.4,26); sl.position.set(0,H,1); g.add(sl);
+    if(!beamTex){const c=document.createElement('canvas'); c.width=4; c.height=128; const x=c.getContext('2d'); const gr=x.createLinearGradient(0,0,0,128); gr.addColorStop(0,'#000000'); gr.addColorStop(1,'#ffffff'); x.fillStyle=gr; x.fillRect(0,0,4,128); beamTex=new THREE.CanvasTexture(c);}
+    ['#4d7cff','#8a5bff','#3fc6ff','#8a5bff','#4d7cff'].forEach((c,i)=>{
+      const geo=new THREE.CylinderGeometry(2.4,0.12,34,20,1,true); geo.translate(0,17,0);
+      const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:c,map:beamTex,transparent:true,opacity:.32,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));
+      m.position.set(-w/2+w*(i+0.5)/5,H-0.2,-d/2+0.6); m.castShadow=false; m.userData.phase=i*1.3; m.userData.tilt=(i-2)*0.18; m.rotation.set(0.22,0,m.userData.tilt); g.add(m); beams.push(m);
+    });
+    const l=labelSprite(it.label||'STAGE'); l.position.set(0,H+1.2,0); g.add(l);
+  } else if(it.type==='speaker'){
+    box(0.8,1.9,0.7,M('#15161a',{roughness:.5}),0,0.95,0);
+    [0.55,1.35].forEach(y=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.22,0.05,16),M('#2c2e35')); c.rotation.x=Math.PI/2; c.position.set(0,y,0.36); g.add(c);});
+  } else if(it.type==='fire'){
+    box(4,0.3,3,M('#6b2c1c'),0,0.15,0); box(4.1,0.06,3.1,M('#8b3d22'),0,0.32,0);
+    const flame=new THREE.MeshBasicMaterial({color:'#ff9a2e'}), core=new THREE.MeshBasicMaterial({color:'#ffe07a'});
+    [[-1.2,0],[0,0.3],[1.2,0]].forEach(([x,z])=>{const f=new THREE.Mesh(new THREE.ConeGeometry(0.35,1.4,10),flame); f.position.set(x,1.05,z); f.castShadow=false; g.add(f); const c=new THREE.Mesh(new THREE.ConeGeometry(0.18,0.8,8),core); c.position.set(x,0.8,z); g.add(c);});
+    const pl=new THREE.PointLight(0xff8a2a,1.3,16); pl.position.set(0,2,0); g.add(pl);
+    const l=labelSprite(it.label||'Fire Show'); l.position.y=2.9; g.add(l);
+  } else if(it.type==='tree'){
+    g.add(makePalm(6.2,1.3,(it.x*7+it.z*3)|0));
+  } else if(it.type==='shrub'){
+    const s=new THREE.Mesh(new THREE.IcosahedronGeometry(it.dark?0.8:0.9,1),M(it.dark?'#22472b':'#3f9447',{flatShading:true})); s.scale.set(1,0.85,1); s.position.y=0.75; g.add(s);
+  }
+  g.traverse(o=>{if(o.isMesh){ if(o.castShadow!==false) o.castShadow=true; o.receiveShadow=true;}});
+  place(g,it); return g;
+}
+function inside(it,x1,y1,x2,y2){const [a,b]=P(x1,y1),[c,d]=P(x2,y2); return it.x>a&&it.x<c&&it.z>b&&it.z<d;}
+function place(g,it){const deck=(it.type==='cocktail'&&inside(it,488,110,685,242))?0.22:0; g.position.set(it.x,deck,it.z); g.rotation.y=-(it.rot||0)*Math.PI/180;}
+function disposeObj(g){g.traverse(o=>{ if(o.isSprite){o.material.map.dispose(); o.material.dispose();} else if(o.isMesh && o.geometry!==G.seat && o.geometry!==G.back && !o.geometry.userData.keep) o.geometry.dispose(); });}
+function rebuildOne(it){const old=objs[it.id]; if(old){itemRoot.remove(old); disposeObj(old);} const g=build(it); objs[it.id]=g; itemRoot.add(g);}
+function removeObj(id){const g=objs[id]; if(g){itemRoot.remove(g); disposeObj(g); delete objs[id];}}
+function rebuildAll(){Object.keys(objs).forEach(removeObj); items.forEach(rebuildOne); if(selId&&!objs[selId]) selId=null; refreshPlanUI();}
+
+const ring=new THREE.Mesh(new THREE.RingGeometry(1,1.1,64),new THREE.MeshBasicMaterial({color:'#f2c14e',transparent:true,opacity:.95,depthWrite:false}));
+ring.rotation.x=-Math.PI/2; ring.visible=false; scene.add(ring);
+let selId=null;
+function updateRing(){const g=selId&&objs[selId]; if(!g){ring.visible=false; return;} const b=new THREE.Box3().setFromObject(g), s=new THREE.Vector3(); b.getSize(s); const r=Math.max(Math.hypot(s.x,s.z)/2,0.8)+0.25; ring.scale.set(r,r,1); ring.position.set(g.position.x,0.12+g.position.y,g.position.z); ring.visible=true;}
+
+let camMode='3d';
+const ray=new THREE.Raycaster(); if(ray.layers) ray.layers.enableAll(); const ndc=new THREE.Vector2(), plane=new THREE.Plane(new THREE.Vector3(0,1,0),0), hitP=new THREE.Vector3();
+function setNDC(e){const r=dom.getBoundingClientRect(); ndc.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1); ray.setFromCamera(ndc,camera);}
+function pick(e){setNDC(e); const hits=ray.intersectObjects(itemRoot.children,true); for(const h of hits){ if(h.object.isSprite&&(!h.object.visible||h.object.userData.isGuest)) continue; let o=h.object; while(o&&!o.userData.id) o=o.parent; if(o) return items.find(i=>i.id===o.userData.id);} return null;}
+function groundAt(e){setNDC(e); return ray.ray.intersectPlane(plane,hitP)?hitP.clone():null;}
+const editable=()=>canLayout;
+function isLocked(it){return !editable() || (opts.lock && FIXED.includes(it.type));}
+let drag=null, down=null;
+dom.addEventListener('pointerdown',e=>{
+  down={x:e.clientX,y:e.clientY,btn:e.button}; if(e.button!==0) return;
+  const it=pick(e);
+  if(it){ selectItem(it.id); if(!isLocked(it)){ const gp=groundAt(e); if(!gp) return; drag={it,ox:it.x-gp.x,oz:it.z-gp.z,moved:false,before:snapshot()}; controls.enabled=false; dom.setPointerCapture(e.pointerId); dom.style.cursor='grabbing'; } }
+});
+dom.addEventListener('pointermove',e=>{
+  if(drag){ const gp=groundAt(e); if(!gp) return; let x=gp.x+drag.ox, z=gp.z+drag.oz; if(opts.snap){x=Math.round(x*2)/2; z=Math.round(z*2)/2;} x=Math.max(-60,Math.min(60,x)); z=Math.max(-40,Math.min(40,z)); drag.it.x=+x.toFixed(2); drag.it.z=+z.toFixed(2); drag.moved=true; place(objs[drag.it.id],drag.it); updateRing(); }
+  else if(e.pointerType==='mouse'&&e.buttons===0){ dom.style.cursor=pick(e)?(editable()?'grab':'pointer'):'default'; }
+});
+dom.addEventListener('pointerup',e=>{
+  if(drag){ const moved=drag.moved, before=drag.before; drag=null; controls.enabled=true; dom.style.cursor='default'; if(moved){pushHistory(before); commit(); renderSeatMapSoon();} if(lateSnap&&!syncing){const s=lateSnap; lateSnap=null; applyItems(s);} }
+  else if(down&&down.btn===0&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<5){ if(!pick(e)) selectItem(null); }
+  down=null;
+});
+dom.addEventListener('pointercancel',()=>{drag=null; controls.enabled=true;});
+dom.addEventListener('contextmenu',e=>e.preventDefault());
+const controls=new THREE.OrbitControls(camera,dom);
+controls.enableDamping=true; controls.dampingFactor=0.12; controls.maxPolarAngle=Math.PI/2.15; controls.minDistance=6; controls.maxDistance=170; controls.screenSpacePanning=false;
+function setCam(m){
+  camMode=m; $('v3d').setAttribute('aria-pressed',m==='3d'); $('vtop').setAttribute('aria-pressed',m==='top');
+  const t=controls.target;
+  if(m==='top'){camera.position.set(t.x,Math.max(95,camera.position.distanceTo(t)),t.z+0.01); controls.enableRotate=false; controls.screenSpacePanning=true; controls.mouseButtons.LEFT=THREE.MOUSE.PAN; controls.touches.ONE=THREE.TOUCH.PAN;}
+  else {camera.position.set(t.x+8,48,t.z+56); controls.enableRotate=true; controls.screenSpacePanning=false; controls.mouseButtons.LEFT=THREE.MOUSE.ROTATE; controls.touches.ONE=THREE.TOUCH.ROTATE;}
+  controls.update();
+}
+controls.target.set(0,0,1); camera.position.set(6,64,74); controls.update();
+$('v3d').onclick=()=>setCam('3d'); $('vtop').onclick=()=>setCam('top');
+let composer=null;
+try{ if(THREE.EffectComposer&&THREE.UnrealBloomPass){ composer=new THREE.EffectComposer(renderer); composer.addPass(new THREE.RenderPass(scene,camera)); composer.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(512,512),0.55,0.4,0.95)); } }catch(e){composer=null;}
+function inScene(o){while(o.parent) o=o.parent; return o===scene;}
+function resize(){const w=view.clientWidth,h=view.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); if(composer) composer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(view);
+function loop(t){requestAnimationFrame(loop); if($('planView').hidden) return; controls.update(); ring.material.opacity=0.7+0.3*Math.sin(t/250);
+  const k=0.78+0.22*Math.sin(t/420), k2=0.78+0.22*Math.sin(t/420+Math.PI); bulbA.color.copy(bulbBaseA).multiplyScalar(k); bulbB.color.copy(bulbBaseB).multiplyScalar(k2);
+  for(let i=beams.length-1;i>=0;i--){const b=beams[i]; if(!inScene(b)){ if(!b.parent||!b.parent.parent) beams.splice(i,1); continue;} b.rotation.z=b.userData.tilt+0.22*Math.sin(t/1400+b.userData.phase);}
+  if(deco.foam) deco.foam.material.opacity=0.35+0.2*Math.sin(t/900);
+  draw3d();}
+function draw3d(){ camera.layers.set(0); if(composer) composer.render(); else renderer.render(scene,camera);
+  const bg=scene.background; scene.background=null; renderer.autoClear=false; renderer.clearDepth(); camera.layers.set(1); renderer.render(scene,camera); camera.layers.set(0); renderer.autoClear=true; scene.background=bg;}
+
+// ---- plan panel ----
+function selectItem(id){selId=id; updateRing(); refreshPanel(); refreshList();}
+const selItem=()=>items.find(i=>i.id===selId);
+const swBox=$('fColor');
+Object.keys(CLOTH).forEach(k=>{const b=document.createElement('button'); b.className='sw'; b.style.background=CLOTH[k]; b.title=CLOTH_NAME[k]; b.setAttribute('aria-label','สี'+CLOTH_NAME[k]); b.dataset.c=k; b.onclick=()=>edit(it=>it.color=k,true); swBox.appendChild(b);});
+function refreshPanel(){
+  const it=selItem(); $('selEmpty').hidden=!!it; $('selForm').hidden=!it; if(!it) return;
+  $('selName').textContent=it.label||TYPE_NAME[it.type];
+  $('selType').textContent=TYPE_NAME[it.type]+(it.type==='table'&&mode==='live'?` · จอง ${bookedOn(it)}/${it.seats}`:'')+(isLocked(it)?' · ล็อก':'');
+  document.querySelectorAll('#selForm [data-for]').forEach(el=>el.hidden=!el.dataset.for.split(' ').includes(it.type));
+  if(document.activeElement!==$('fLabel')) $('fLabel').value=it.label||'';
+  $('fSeats').value=it.seats||10; $('fW').value=it.w||''; $('fD').value=it.d||'';
+  $('fRot').value=Math.round(it.rot||0); $('fRotVal').textContent=Math.round(it.rot||0)+'°';
+  swBox.querySelectorAll('.sw').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.c===it.color); b.disabled=!editable();});
+  ['fLabel','fSeats','fW','fD','fRot','dupBtn','delBtn'].forEach(id=>$(id).disabled=!editable());
+  $('toSeatBtn').hidden=it.type!=='table'||mode!=='live';
+  disarmDel();
+}
+function refreshStats(){const t=tablesOf(); $('sTables').textContent=t.length; $('sSeats').textContent=t.reduce((a,i)=>a+(+i.seats||0),0); $('sBooked').textContent=t.reduce((a,i)=>a+bookedOn(i),0);}
+function refreshList(){
+  const L=$('tList'); L.textContent='';
+  tablesOf().sort((a,b)=>(a.label||'').localeCompare(b.label||'',undefined,{numeric:true})).forEach(it=>{
+    const b=document.createElement('button'); const s=document.createElement('span'); s.textContent=it.label||'—'; const sm=document.createElement('small'); sm.textContent=mode==='live'?`${bookedOn(it)}/${it.seats}`:`${it.seats} ที่`;
+    b.append(s,sm); if(it.id===selId) b.setAttribute('aria-current','true');
+    b.onclick=()=>{selectItem(it.id); focusOn(it);}; L.appendChild(b);
+  });
+}
+function refreshPlanUI(){refreshStats(); refreshPanel(); refreshList(); updateRing(); ['addBtn','undo','imp','reset'].forEach(id=>$(id).disabled=!editable());}
+function focusOn(it){const d=new THREE.Vector3().subVectors(camera.position,controls.target); controls.target.set(it.x,0,it.z); camera.position.copy(controls.target).add(d.setLength(Math.min(d.length(),camMode==='top'?40:30)));}
+function edit(fn,done){
+  const it=selItem(); if(!it||!editable()) return;
+  if(!pendingBefore) pendingBefore=snapshot();
+  fn(it); rebuildOne(it); updateRing(); refreshPanel();
+  if(done){pushHistory(pendingBefore); pendingBefore=null; commit(); refreshStats(); refreshList(); renderSeatMapSoon();}
+}
+$('fLabel').addEventListener('input',e=>edit(it=>it.label=e.target.value.trim(),false));
+$('fLabel').addEventListener('change',()=>edit(()=>{},true));
+$('fSeats').addEventListener('change',e=>{
+  const it=selItem(); const n=+e.target.value; let lost=0; if(it) for(let i=n+1;i<=(it.seats||10);i++) if(seats.has(seatKey(it.id,i))) lost++;
+  edit(x=>x.seats=n,true); if(lost) toast(`มีแขก ${lost} คนนั่งเลขที่เกิน ${n} ข้อมูลจะถูกซ่อนจนกว่าจะเพิ่มที่นั่งกลับ`);
+});
+$('fW').addEventListener('change',e=>edit(it=>it.w=Math.max(0.6,Math.min(40,+e.target.value||it.w)),true));
+$('fD').addEventListener('change',e=>edit(it=>it.d=Math.max(0.6,Math.min(20,+e.target.value||it.d)),true));
+$('fRot').addEventListener('input',e=>{const it=selItem(); if(!it||!editable()) return; if(!pendingBefore) pendingBefore=snapshot(); it.rot=+e.target.value; place(objs[it.id],it); $('fRotVal').textContent=it.rot+'°'; updateRing();});
+$('fRot').addEventListener('change',()=>{if(pendingBefore){pushHistory(pendingBefore); pendingBefore=null; commit(); renderSeatMapSoon();}});
+function rotateSel(deg){const it=selItem(); if(!it||isLocked(it)) return; pushHistory(snapshot()); it.rot=((it.rot||0)+deg+360)%360; place(objs[it.id],it); refreshPanel(); updateRing(); commit(); renderSeatMapSoon();}
+function nextLabel(it){ if(!['table','bar','buffet'].includes(it.type)) return it.label; const m=(it.label||'').match(/^(.*?)(\d+)$/); if(!m) return it.label; let n=+m[2]+1; const used=new Set(items.map(i=>i.label)); while(used.has(m[1]+n)) n++; return m[1]+n; }
+function duplicate(){const it=selItem(); if(!it||!editable()) return; pushHistory(snapshot()); const c=Object.assign({},it,{id:uid(),x:it.x+3,z:it.z+1.5,label:nextLabel(it)}); items.push(c); rebuildOne(c); selectItem(c.id); refreshStats(); commit(); renderSeatMapSoon(); toast('ทำสำเนาแล้ว');}
+let delArm=0;
+function disarmDel(){clearTimeout(delArm); delArm=0; $('delBtn').textContent='ลบ'; $('delBtn').classList.remove('warn');}
+function removeSel(){
+  const it=selItem(); if(!it||!editable()) return;
+  const bk=it.type==='table'?bookedOn(it):0;
+  if(bk&&!delArm){$('delBtn').textContent=`มีแขก ${bk} คน · กดอีกครั้งเพื่อลบ`; $('delBtn').classList.add('warn'); delArm=setTimeout(disarmDel,4000); toast(`โต๊ะ ${it.label} มีแขกจองอยู่ ${bk} ที่`); return;}
+  disarmDel(); pushHistory(snapshot()); items=items.filter(i=>i.id!==it.id); removeObj(it.id);
+  selectItem(null); refreshStats(); commit(); renderSeatMapSoon(); toast('ลบ '+(it.label||TYPE_NAME[it.type])+' แล้ว');
+}
+$('dupBtn').onclick=duplicate; $('delBtn').onclick=removeSel;
+$('toSeatBtn').onclick=()=>{const it=selItem(); if(it) {showTab('seat'); selectTable(it.id);}};
+$('addBtn').onclick=()=>{
+  if(!editable()) return; const type=$('addType').value; pushHistory(snapshot());
+  const t=controls.target; const it={id:uid(),type,x:+(Math.round(t.x*2)/2).toFixed(2),z:+(Math.round(t.z*2)/2).toFixed(2),rot:0};
+  if(type==='table'){let k=tablesOf().length+1; const used=new Set(items.map(i=>i.label)); while(used.has('T'+k)) k++; Object.assign(it,{label:'T'+k,seats:10,color:'white'});}
+  if(type==='cocktail') it.color='pink';
+  if(type==='bar') Object.assign(it,{label:'BAR',w:6,d:1.5});
+  if(type==='buffet') Object.assign(it,{label:'Buffet',w:8,d:2.6});
+  if(type==='stage') Object.assign(it,{label:'STAGE',w:10,d:4});
+  if(type==='fire') it.label='Fire Show';
+  items.push(it); rebuildOne(it); selectItem(it.id); refreshStats(); commit(); renderSeatMapSoon();
+  toast('เพิ่ม'+TYPE_NAME[type]+'ที่กลางจอแล้ว ลากไปวางได้เลย');
+};
+function replaceItems(next,msg){items=next; selId=null; rebuildAll(); commit(); renderSeatMapSoon(); if(msg) toast(msg);}
+$('undo').onclick=undo;
+function undo(){ if(!editable()) return; if(!history.length){toast('ไม่มีขั้นตอนให้ย้อน'); return;} replaceItems(JSON.parse(history.pop()),'ย้อนกลับแล้ว'); }
+$('oSnap').onchange=e=>opts.snap=e.target.checked;
+$('oLabels').onchange=e=>{opts.labels=e.target.checked; itemRoot.traverse(o=>{if(o.userData.isLabel) o.visible=opts.labels;});};
+$('oLock').onchange=e=>{opts.lock=e.target.checked; refreshPanel();};
+$('oGuests').onchange=e=>{opts.guests=e.target.checked; itemRoot.traverse(o=>{if(o.userData.isGuest) o.visible=opts.guests;});};
+let resetArm=0;
+$('reset').onclick=()=>{
+  const b=$('reset');
+  if(!resetArm){resetArm=setTimeout(()=>{resetArm=0; b.textContent='รีเซ็ตผัง'; b.classList.remove('warn');},3500); b.textContent='กดอีกครั้งเพื่อยืนยัน'; b.classList.add('warn'); return;}
+  clearTimeout(resetArm); resetArm=0; b.textContent='รีเซ็ตผัง'; b.classList.remove('warn');
+  pushHistory(snapshot()); replaceItems(defaults(),'กลับไปใช้ผังต้นฉบับแล้ว (ข้อมูลแขกยังอยู่)');
+};
+document.addEventListener('keydown',e=>{
+  if($('planView').hidden) { if(e.key==='Escape') $('results').hidden=true; return; }
+  const tag=(e.target.tagName||'').toLowerCase(); if(tag==='input'||tag==='textarea'||tag==='select') return;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault(); undo(); return;}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='d'){e.preventDefault(); duplicate(); return;}
+  if(!selId) return;
+  if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault(); removeSel();}
+  else if(e.key==='r'||e.key==='R') rotateSel(e.shiftKey?-15:15);
+  else if(e.key==='Escape') selectItem(null);
+  else if(e.key.startsWith('Arrow')){ const it=selItem(); if(isLocked(it)) return; e.preventDefault(); pushHistory(snapshot()); const st=e.shiftKey?2:0.5; if(e.key==='ArrowLeft') it.x-=st; if(e.key==='ArrowRight') it.x+=st; if(e.key==='ArrowUp') it.z-=st; if(e.key==='ArrowDown') it.z+=st; place(objs[it.id],it); updateRing(); commit(); renderSeatMapSoon(); }
+});
+let mAction=null;
+function openModal(title,desc,o){
+  $('mTitle').textContent=title; $('mDesc').textContent=desc;
+  $('mText').hidden=o.text===undefined; $('mText').value=o.text||''; $('mText').readOnly=!!o.readonly;
+  $('mImg').hidden=!o.img; if(o.img) $('mImg').src=o.img;
+  $('mPick').hidden=!o.pick; $('mFrame').style.height=o.pick?'48vh':'62vh';
+  $('mFrame').hidden=!o.html; $('mFrame').srcdoc=o.html||''; document.querySelector('#modal .box').style.width=o.html?'min(900px,100%)':'';
+  $('mAct2').hidden=!o.action2; $('mAct2').disabled=false; mAction2=o.action2||null;
+  $('mAct').hidden=!o.action; $('mAct').disabled=false; $('mAct').textContent=o.actLabel||'ตกลง'; mAction=o.action; $('modal').hidden=false;
+}
+$('mClose').onclick=()=>$('modal').hidden=true;
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal') $('modal').hidden=true;});
+$('mAct').onclick=()=>mAction&&mAction();
+let mAction2=null; $('mAct2').onclick=()=>mAction2&&mAction2();
+$('exp').onclick=()=>openModal('ส่งออกผัง','คัดลอกข้อความนี้เก็บไว้เป็นสำรอง',{text:JSON.stringify({venue:'NYE 2027',items},null,1),readonly:true,actLabel:'คัดลอก',action:()=>{const t=$('mText'); navigator.clipboard.writeText(t.value).then(()=>toast('คัดลอกแล้ว')).catch(()=>{t.focus(); t.select(); toast('เลือกข้อความแล้ว กด Ctrl+C เพื่อคัดลอก');});}});
+$('imp').onclick=()=>openModal('นำเข้าผัง','วางข้อความ JSON จากปุ่ม "ส่งออก" (รวมถึงจากผัง 3D ตัวเดิม) แล้วกดใช้ผังนี้ ผังของทุกคนจะเปลี่ยนตาม',{text:'',actLabel:'ใช้ผังนี้',action:()=>{
+  try{const d=JSON.parse($('mText').value); const a=Array.isArray(d)?d:d.items; if(!Array.isArray(a)||!a.length) throw 0;
+    pushHistory(snapshot()); replaceItems(a.filter(i=>i&&i.type&&isFinite(i.x)&&isFinite(i.z)).map(i=>Object.assign({},i,{id:i.id||uid()})),'นำเข้าผังแล้ว'); $('modal').hidden=true;
+  }catch(e){toast('รูปแบบข้อมูลไม่ถูกต้อง ตรวจว่าคัดลอกมาครบทั้งหมด');}
+}});
+$('shot').onclick=()=>{ring.visible=false; draw3d(); const url=dom.toDataURL('image/png'); updateRing(); openModal('ภาพแผนผัง','คลิกขวาที่ภาพแล้วเลือก "บันทึกรูปภาพ" (มือถือ: กดค้างที่ภาพ)',{img:url});};
+
+// apply remote layout snapshot (diff-based)
+function applyItems(list){
+  if(drag||syncing){lateSnap=list; return;}
+  const byId=new Map(list.map(i=>[i.id,i]));
+  for(const id of Object.keys(objs)) if(!byId.has(id)) removeObj(id);
+  const old=new Map(items.map(i=>[i.id,JSON.stringify(i)]));
+  for(const it of list){ if(old.get(it.id)!==JSON.stringify(it)||!objs[it.id]) rebuildOne(it); }
+  items=list; if(selId&&!byId.has(selId)) selId=null;
+  refreshPlanUI(); renderSeatMapSoon();
+}
+function applySeatsTo3D(){
+  for(const t of tablesOf()){ if(drag&&drag.it.id===t.id) continue; if(seatSig[t.id]!==sigOf(t)) rebuildOne(t); }
+  updateRing(); refreshStats(); refreshList(); if(selItem()) refreshPanel();
+}
+
+// ================= SEATING =================
+const NS='http://www.w3.org/2000/svg';
+const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e;};
+const colorOf=s=>s?stOf(s).c:'var(--empty)';
+let selT=null, selS=null, formStatus='reserved', dirty=false, loadedStamp=null;
+const svgMap=$('map');
+(function backdrop(){
+  const g=el('g',{},svgMap); const R=(x,y,w,h,f,rx)=>el('rect',{x,y,width:w,height:h,fill:f,rx:rx||0},g);
+  R(15,65,685,435,'var(--map-bg)',6); R(15,102,283,218,'var(--map-zone)'); R(15,325,235,162,'var(--map-cream)'); R(362,327,225,170,'var(--lawn)'); R(488,110,197,132,'var(--deck)',4);
+  R(362,260,138,23,'var(--panel)'); R(476,260,24,66,'var(--panel)'); R(500,304,65,22,'var(--panel)');
+  el('path',{d:'M88 205 C86 180 115 172 140 178 C160 184 175 172 200 174 C228 176 240 190 236 208 C232 228 210 236 188 232 C170 229 160 238 138 236 C110 234 90 228 88 205Z',fill:'var(--pool)'},g);
+  const t=el('text',{x:160,y:206,class:'zlabel'},g); t.textContent='POOL';
+  const t2=el('text',{x:586,y:104,class:'zlabel'},g); t2.textContent='COCKTAIL LOUNGE';
+})();
+const decoLayer=el('g',{},svgMap), tLayer=el('g',{},svgMap);
+let mapT=0; function renderSeatMapSoon(){clearTimeout(mapT); mapT=setTimeout(()=>{renderSeatAll();},60);}
+function renderDeco(){
+  decoLayer.textContent='';
+  for(const it of items){
+    if(it.type==='table') continue; const [px,py]=toPx(it);
+    const g=el('g',{transform:`translate(${px.toFixed(1)},${py.toFixed(1)}) rotate(${it.rot||0})`},decoLayer);
+    if(['bar','buffet','stage'].includes(it.type)){
+      const w=(it.w||6)/S, d=(it.d||1.5)/S, fill=it.type==='bar'?'var(--wood)':it.type==='stage'?'#262a33':'var(--tent)';
+      el('rect',{x:-w/2,y:-d/2,width:w,height:d,fill,rx:1.5},g);
+      if(it.label){const t=el('text',{class:'zlabel',transform:`rotate(${-(it.rot||0)})`,fill:it.type==='stage'?'#e0bd66':'#fff',style:'fill:'+(it.type==='stage'?'#e0bd66':'#fff')},g); t.textContent=it.label;}
+    } else if(it.type==='fire'){ el('rect',{x:-15,y:-11,width:30,height:22,fill:'#c2502a',rx:2},g); const t=el('text',{class:'zlabel',style:'fill:#fff'},g); t.textContent='FIRE'; }
+    else if(it.type==='cocktail') el('circle',{r:3.4,fill:CLOTH[it.color]||CLOTH.pink,stroke:'var(--cloth-line)','stroke-width':.5},g);
+    else if(it.type==='tree') el('circle',{r:7,fill:'var(--green)',opacity:.85},g);
+    else if(it.type==='shrub') el('circle',{r:4,fill:'var(--green)',opacity:.7},g);
+    else if(it.type==='speaker') el('rect',{x:-3,y:-3,width:6,height:6,fill:'#15161a'},g);
+  }
+}
+function match(s,q){const t=tableById(s.tableId); return [s.name,roomOf(s),s.ticketNo,s.bookBy,t&&t.label,t&&(t.label+'-'+s.seat)].some(v=>(v||'').toString().toLowerCase().includes(q));}
+function liveSeats(){return [...seats.entries()].filter(([k,s])=>{const t=tableById(s.tableId); return t&&s.seat<=(t.seats||10);}).map(([k,s])=>s);}
+function renderMap(){
+  tLayer.textContent='';
+  const q=$('q').value.trim().toLowerCase();
+  const hit=q?new Set(liveSeats().filter(s=>match(s,q)).map(s=>s.tableId)):null;
+  for(const t of tablesOf()){
+    const [px,py]=toPx(t), n=t.seats||10, rot=(t.rot||0)*Math.PI/180;
+    const g=el('g',{class:'tbl'+(selT===t.id?' sel':'')+(hit&&!hit.has(t.id)?' dim':''),transform:`translate(${px.toFixed(1)},${py.toFixed(1)})`,tabindex:0,role:'button','aria-label':'โต๊ะ '+t.label},tLayer);
+    for(let i=0;i<n;i++){const a=-Math.PI/2+i/n*Math.PI*2+rot; el('circle',{class:'sd',cx:(Math.cos(a)*12.5).toFixed(2),cy:(Math.sin(a)*12.5).toFixed(2),r:2.7,fill:colorOf(seats.get(seatKey(t.id,i+1))),stroke:'var(--panel)','stroke-width':.6},g);}
+    el('circle',{class:'cloth',r:8.6,fill:CLOTH[t.color]&&t.color!=='white'?CLOTH[t.color]:'var(--cloth)',stroke:'var(--cloth-line)','stroke-width':.6},g);
+    const lb=el('text',{class:'tlabel'},g); lb.textContent=t.label; if(t.color==='navy'||t.color==='black') lb.style.fill='#fff';
+    const title=el('title',{},g); title.textContent=`${t.label} · จองแล้ว ${bookedOn(t)}/${n}`;
+    g.addEventListener('click',()=>selectTable(t.id));
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault(); selectTable(t.id);}});
+  }
+}
+function selectTable(id,seat){
+  selT=id; if(seat===undefined) seat=null;
+  if(seat!==selS){selS=seat;} loadForm(); renderMap(); renderTable();
+  if(window.innerWidth<900&&!$('seatView').hidden) $('tBox').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderTable(){
+  const t=tableById(selT);
+  if(!t&&selT){selT=null; selS=null; $('formCard').hidden=true;}
+  $('tEmpty').hidden=!!t; $('tBox').hidden=!t; if(!t) return;
+  const n=t.seats||10;
+  $('tName').textContent='โต๊ะ '+t.label; let tdA=0; for(let i=1;i<=n;i++){const sx=seats.get(seatKey(t.id,i)); if(sx) tdA+=spendOf(sx);} $('tSub').textContent=`จองแล้ว ${bookedOn(t)} / ${n} ที่`+(tdA?` · Drink/Wine ${fmt(tdA)} ฿`:'');
+  const svg=$('tSvg'); svg.textContent='';
+  el('circle',{cx:150,cy:150,r:62,fill:CLOTH[t.color]&&t.color!=='white'?CLOTH[t.color]:'var(--cloth)',stroke:'var(--cloth-line)','stroke-width':1.5},svg);
+  const tl=el('text',{x:150,y:150,'text-anchor':'middle','dominant-baseline':'central','font-family':'Chakra Petch','font-weight':700,'font-size':30,fill:(t.color==='navy'||t.color==='black')?'#fff':'#1c2530'},svg); tl.textContent=t.label;
+  const rot=(t.rot||0)*Math.PI/180;
+  for(let i=0;i<n;i++){
+    const a=-Math.PI/2+i/n*Math.PI*2+rot, x=150+Math.cos(a)*100, y=150+Math.sin(a)*100, s=seats.get(seatKey(t.id,i+1));
+    const g=el('g',{class:'seat'+(selS===i+1?' sel':''),tabindex:0,role:'button','aria-label':`ที่นั่ง ${i+1}`+(s?' '+s.name:' ว่าง')},svg);
+    el('circle',{cx:x,cy:y,r:19,fill:colorOf(s),stroke:'var(--panel)','stroke-width':2},g);
+    const tx=el('text',{x,y,fill:s?'#fff':'var(--empty-ink)'},g); tx.textContent=i+1;
+    if(s){const nm=el('text',{x:150+Math.cos(a)*134,y:150+Math.sin(a)*134,class:'nm'},g); nm.textContent=(s.name||'').split(' ')[0].slice(0,9);}
+    const title=el('title',{},g); title.textContent=s?`${i+1}. ${s.name} · ${stOf(s).t}`:`${i+1}. ว่าง`;
+    const pickSeat=()=>{selS=i+1; loadForm(); renderTable();};
+    g.addEventListener('click',pickSeat); g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault(); pickSeat();}});
+  }
+  const L=$('sList'); L.textContent='';
+  for(let i=1;i<=n;i++){
+    const s=seats.get(seatKey(t.id,i)); const b=document.createElement('button');
+    const nEl=document.createElement('span'); nEl.className='n'; nEl.textContent=i;
+    const who=document.createElement('span'); who.className='who'; const sm=document.createElement('small');
+    if(s){who.textContent=s.name+' '; const k=seatKey(t.id,i), mo=mainOf(s), mc=membersOf(k).length; sm.textContent=[typeOf(s),roomOf(s)?'Room '+roomOf(s):'',s.drinkPkg?'Pkg: '+(s.drinkPkg.name.split(' · ')[0]):'',(s.drinks&&s.drinks.length)?`Wine ${fmt(drinkTotal(s.drinks))} ฿`:'',mo?`รวมบิล → ${seatLabel(mo)}`:'',mc?`Main · บิลรวม ${mc+1} ที่ ${fmt(billOf(k))} ฿`:''].filter(Boolean).join(' · ');} else sm.textContent='ว่าง';
+    who.appendChild(sm);
+    const p=document.createElement('span'); if(s){p.className='pill'; p.style.background=stOf(s).c; p.textContent=stOf(s).t;}
+    b.append(nEl,who,p); b.onclick=()=>{selS=i; loadForm(); renderTable(); $('formCard').scrollIntoView({behavior:'smooth',block:'nearest'});};
+    L.appendChild(b);
+  }
+  $('bulk').hidden=!canWrite;
+}
+function setStatus(s){formStatus=s; document.querySelectorAll('#fStatus button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));}
+document.querySelectorAll('#fStatus button').forEach(b=>b.onclick=()=>{setStatus(b.dataset.s); dirty=true;});
+async function loadForm(){
+  $('conflict').hidden=true; dirty=false; disarmClear();
+  const t=tableById(selT);
+  if(!t||!selS){$('formCard').hidden=true; return;}
+  $('formCard').hidden=false;
+  const s=seats.get(seatKey(t.id,selS));
+  $('fTitle').textContent=`โต๊ะ ${t.label} · ที่นั่ง ${selS}`;
+  $('fName').value=s?.name||''; $('fType').value=s?typeOf(s):'Adult'; $('fTicket').value=s?.ticketNo||''; $('fRoom').value=roomOf(s); $('fBookBy').value=s?.bookBy||''; $('fNote').value=s?.note||'';
+  setStatus(isPaid(s)?'paid':'reserved'); $('billPicker').hidden=true; $('billQ').value=''; loadedStamp=s?.updatedAt||null; $('clearBtn').hidden=!s;
+  formDrinks=(s?.drinks||[]).map(d=>({id:d.id,name:d.name,price:+d.price||0,qty:+d.qty||1})); formPkg=s&&s.drinkPkg?{id:s.drinkPkg.id,name:s.drinkPkg.name,price:+s.drinkPkg.price||0}:null; renderPkgSelect(); $('fPkgD').disabled=!canWrite; $('dPicker').hidden=true; renderDrinkLines(); $('dAddBtn').disabled=!canWrite;
+  ['fName','fType','fTicket','fRoom','fBookBy','fNote','saveBtn','clearBtn'].forEach(id=>$(id).disabled=!canWrite);
+  renderBill(); $('letterBtn').hidden=!s;
+  document.querySelectorAll('#fStatus button').forEach(b=>b.disabled=!canWrite);
+  if(!s){$('fMeta').textContent=canWrite?'ที่นั่งว่าง กรอกชื่อแขกแล้วกดบันทึก':'ที่นั่งว่าง'; return;}
+  let who=''; if(user&&s.updatedBy){try{const ps=await user.profiles([s.updatedBy]); who=ps[s.updatedBy]?.name||'';}catch(e){}}
+  const when=s.updatedAt?new Date(s.updatedAt).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}):'';
+  $('fMeta').textContent=`แก้ไขล่าสุด ${when}${who?' โดย '+who:''}`;
+}
+['fName','fType','fRoom','fBookBy','fNote'].forEach(id=>$(id).addEventListener('input',()=>dirty=true));
+$('reloadSeat').onclick=()=>loadForm();
+let saving=false;
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault(); const t=tableById(selT); if(!db||!canWrite||saving||!t) return;
+  const name=$('fName').value.trim(); if(!name){$('fName').focus(); toast('กรุณากรอกชื่อแขก'); return;}
+  const prev=seats.get(seatKey(t.id,selS));
+  const body={tableId:t.id,tableLabel:t.label,seat:selS,name,type:$('fType').value,ticketNo:(prev&&prev.ticketNo)||'',roomNo:$('fRoom').value.trim(),bookBy:$('fBookBy').value.trim(),note:$('fNote').value.trim(),status:formStatus,billTo:(prev&&prev.billTo)||null,drinkPkg:formPkg?{id:formPkg.id,name:formPkg.name,price:formPkg.price}:null,drinks:formDrinks.map(d=>({id:d.id,name:d.name,price:d.price,qty:d.qty})),drinkTotal:formSpend(),updatedAt:Date.now()};
+  if(meId) body.updatedBy=meId;
+  saving=true; $('saveBtn').disabled=true;
+  try{ if(!body.ticketNo){ const [n]=await allocTickets(1); body.ticketNo=ticketFmt(n); $('fTicket').value=body.ticketNo; }
+    await db.doc('seats/'+seatKey(t.id,selS)).set(body); dirty=false; loadedStamp=body.updatedAt; toast(`บันทึก ${t.label}-${selS} แล้ว · Ticket ${body.ticketNo}`);}
+  catch(err){writeError(err);}
+  finally{saving=false; $('saveBtn').disabled=!canWrite;}
+});
+let clearArm=0;
+function disarmClear(){clearTimeout(clearArm); clearArm=0; const b=$('clearBtn'); b.textContent='ล้างที่นั่ง'; b.classList.remove('warn');}
+$('clearBtn').onclick=async()=>{
+  const b=$('clearBtn'); const t=tableById(selT); if(!t) return;
+  if(!clearArm){b.textContent='กดอีกครั้งเพื่อยืนยัน'; b.classList.add('warn'); clearArm=setTimeout(disarmClear,3500); return;}
+  disarmClear();
+  try{const k=seatKey(t.id,selS); for(const [mk] of membersOf(k)) await db.doc('seats/'+mk).update({billTo:null}); await db.doc('seats/'+k).delete(); toast(`ล้างที่นั่ง ${t.label}-${selS} แล้ว`);}catch(err){writeError(err);}
+};
+$('bulkBtn').onclick=async()=>{
+  const t=tableById(selT); const group=$('bulkName').value.trim(); if(!t||!db) return;
+  if(!group){$('bulkName').focus(); toast('ใส่ชื่อผู้จองก่อน'); return;}
+  const free=[]; for(let i=1;i<=(t.seats||10);i++) if(!seats.has(seatKey(t.id,i))) free.push(i);
+  if(!free.length){toast('โต๊ะนี้ไม่มีที่ว่าง'); return;}
+  $('bulkBtn').disabled=true;
+  try{ const nums=await allocTickets(free.length); const mainK=seatKey(t.id,free[0]); for(const [ix,i] of free.entries()){ const k=seatKey(t.id,i); const body={tableId:t.id,tableLabel:t.label,seat:i,name:`${group} (${i})`,type:'Adult',ticketNo:ticketFmt(nums[ix]),roomNo:'',bookBy:group,note:'',status:'reserved',billTo:k===mainK?null:mainK,drinkPkg:null,drinks:[],drinkTotal:0,updatedAt:Date.now()}; if(meId) body.updatedBy=meId; await db.doc('seats/'+k).set(body);} toast(`จอง ${free.length} ที่ให้ ${group} แล้ว · รวมบิลที่ ${t.label}-${free[0]}`); $('bulkName').value=''; }
+  catch(err){writeError(err);} finally{$('bulkBtn').disabled=false;}
+};
+$('to3dBtn').onclick=()=>{const t=tableById(selT); if(!t) return; showTab('plan'); selectItem(t.id); focusOn(t);};
+function renderStats(){
+  let total=0; for(const t of tablesOf()) total+=(t.seats||10);
+  let r=0,p=0; for(const s of liveSeats()){ if(isPaid(s)) p++; else r++; }
+  $('stTotal').textContent=total; $('stFree').textContent=Math.max(0,total-r-p); $('stRes').textContent=r; $('stPaid').textContent=p;
+}
+$('q').addEventListener('input',()=>{renderMap(); renderResults();});
+$('q').addEventListener('focus',renderResults);
+document.addEventListener('click',e=>{if(!e.target.closest('.search')) $('results').hidden=true;});
+function renderResults(){
+  const q=$('q').value.trim().toLowerCase(), R=$('results'); R.textContent='';
+  if(!q){R.hidden=true; return;}
+  const list=liveSeats().filter(s=>match(s,q)).sort((a,b)=>(tableById(a.tableId).label+'-'+a.seat).localeCompare(tableById(b.tableId).label+'-'+b.seat,undefined,{numeric:true})).slice(0,40);
+  if(!list.length){const d=document.createElement('div'); d.className='empty'; d.style.border='0'; d.textContent='ไม่พบแขกที่ตรงกับคำค้น'; R.appendChild(d);}
+  list.forEach(s=>{const b=document.createElement('button'); const a=document.createElement('span'); a.textContent=s.name; const sm=document.createElement('small'); sm.textContent=`โต๊ะ ${tableById(s.tableId).label} · ที่ ${s.seat}`; b.append(a,sm); b.onclick=()=>{R.hidden=true; selectTable(s.tableId,s.seat);}; R.appendChild(b);});
+  R.hidden=false;
+}
+async function exportCsv(downloads){
+  const rows=[['Zone','Table','Seat','Guest','Type','Ticket No.','Room No.','Book by','Status','Bill to (main booking)','Drink Package','Drink Package (THB)','Wine','Wine (THB)','Total Bill (main, THB)','Note']];
+  for(const t of tablesOf().sort((a,b)=>a.label.localeCompare(b.label,undefined,{numeric:true}))) for(let i=1;i<=(t.seats||10);i++){const k=seatKey(t.id,i), s=seats.get(k); if(!s){rows.push([zoneOf(t),t.label,i,'','','','','','ว่าง','','','','','','','']); continue;} const mo=mainOf(s); rows.push([zoneOf(t),t.label,i,s.name||'',typeOf(s),s.ticketNo||'',roomOf(s),s.bookBy||'',stOf(s).t,mo?seatLabel(mo):'',s.drinkPkg?s.drinkPkg.name:'',pkgPrice(s)||'',(s.drinks||[]).map(d=>`${d.name} x${d.qty}`).join('; '),drinkTotal(s.drinks)||'',mo?'':billOf(k),s.note||'']);}
+  const csv='﻿'+rows.map(r=>r.map(v=>{v=String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',')).join('\r\n');
+  try{await downloads.save({filename:'NYE2027-seating.csv',data:new Blob([csv],{type:'text/csv;charset=utf-8'})});}
+  catch(e){ if(e&&e.code==='unavailable') $('csvBtn').hidden=true; }
+}
+function renderSeatAll(){renderDeco(); renderStats(); renderMap(); renderTable(); if(!$('results').hidden) renderResults(); if(!$('availView').hidden) renderAvail(); if(!$('drinkView').hidden) renderDrinks(); if(!$('reportView').hidden) renderReport(); if(!$('drawView').hidden) renderDraw(); if(!$('formCard').hidden) renderBill();}
+
+// ================= AVAILABILITY =================
+const zoneOf=t=>{const m=(t.label||'').match(/^[A-Za-zก-๙]+/); return m?m[0].toUpperCase():'อื่นๆ';};
+function freeSeats(t){const f=[]; for(let i=1;i<=(t.seats||10);i++) if(!seats.has(seatKey(t.id,i))) f.push(i); return f;}
+function renderAvail(){
+  const ts=tablesOf();
+  let total=0,p=0,c=0,r=0,emptyT=0; const zones=new Map();
+  for(const t of ts){
+    const n=t.seats||10, f=freeSeats(t).length; total+=n; if(f===n) emptyT++;
+    const z=zoneOf(t); const zz=zones.get(z)||{n:0,free:0,tables:0}; zz.n+=n; zz.free+=f; zz.tables++; zones.set(z,zz);
+  }
+  for(const s of liveSeats()){ if(isPaid(s)) p++; else r++; }
+  const booked=p+c+r, free=Math.max(0,total-booked);
+  $('aTotal').textContent=total; $('aBooked').textContent=booked; $('aFree').textContent=free; $('aEmptyT').textContent=emptyT;
+  $('aPaid').textContent=p; $('aRes').textContent=r; $('aFree2').textContent=free;
+  $('aPct').textContent=total?`จองแล้ว ${Math.round(booked/total*100)}%`:'';
+  const M=$('aMeter'); M.textContent=''; if(total) [[p,'var(--paid)'],[r,'var(--res)']].forEach(([v,col])=>{if(v){const i=document.createElement('i'); i.style.width=(v/total*100)+'%'; i.style.background=col; M.appendChild(i);}});
+  const Z=$('aZones'); Z.textContent='';
+  const zsel=$('aZone'), cur=zsel.value; zsel.length=1;
+  [...zones.entries()].sort((a,b)=>a[0].localeCompare(b[0])).forEach(([z,v])=>{
+    const o=document.createElement('option'); o.value=z; o.textContent='โซน '+z; zsel.appendChild(o);
+    const d=document.createElement('div'); d.className='acard zone';
+    const used=v.n-v.free;
+    d.innerHTML='<div class="zh"><b></b><span></span></div><div class="meter"><i style="background:var(--accent)"></i></div><div class="zr"></div>';
+    d.querySelector('b').textContent='โซน '+z; d.querySelector('.zh span').textContent=`${v.tables} โต๊ะ · ${v.n} ที่`;
+    d.querySelector('.meter i').style.width=(v.n?used/v.n*100:0)+'%';
+    d.querySelector('.zr').innerHTML=`${v.free} <small>ที่คงเหลือ · จองแล้ว ${used}</small>`;
+    Z.appendChild(d);
+  });
+  zsel.value=[...zsel.options].some(o=>o.value===cur)?cur:'';
+  const min=Math.max(0,+$('aMin').value||0), zf=zsel.value, sort=$('aSort').value;
+  let list=ts.map(t=>({t,f:freeSeats(t)})).filter(x=>x.f.length>=min&&(!zf||zoneOf(x.t)===zf));
+  list.sort(sort==='free'?(a,b)=>b.f.length-a.f.length||a.t.label.localeCompare(b.t.label,undefined,{numeric:true}):(a,b)=>a.t.label.localeCompare(b.t.label,undefined,{numeric:true}));
+  $('aCount').textContent=`พบ ${list.length} โต๊ะ · รวมว่าง ${list.reduce((a,x)=>a+x.f.length,0)} ที่`;
+  const Gd=$('aGrid'); Gd.textContent='';
+  if(!list.length){const e=document.createElement('div'); e.className='empty'; e.textContent=ts.length?'ไม่มีโต๊ะที่ตรงเงื่อนไข ลองลดจำนวนที่นั่งที่ต้องการ':'ยังไม่มีโต๊ะในผัง'; Gd.appendChild(e);}
+  for(const {t,f} of list){
+    const n=t.seats||10, b=document.createElement('button'); b.className='atbl'+(f.length?'':' full');
+    const tagCls=f.length===n?'ok':f.length<=2&&f.length>0?'low':'';
+    const tagTxt=f.length===n?'ว่างทั้งโต๊ะ':f.length?'':'เต็ม';
+    b.innerHTML='<div class="top"><b></b><span class="tag"></span></div><div class="rem"></div><div class="meter"><i style="background:var(--accent)"></i></div><div class="free"></div>';
+    b.querySelector('b').textContent=t.label;
+    const tg=b.querySelector('.tag'); if(tagTxt){tg.textContent=tagTxt; if(tagCls) tg.classList.add(tagCls);} else if(tagCls){tg.textContent='เหลือน้อย'; tg.classList.add(tagCls);} else tg.remove();
+    b.querySelector('.rem').innerHTML=`${f.length}<small> / ${n} ที่ว่าง</small>`;
+    b.querySelector('.meter i').style.width=((n-f.length)/n*100)+'%';
+    b.querySelector('.free').textContent=f.length?(f.length===n?'ว่างทุกที่':'ที่ว่าง: '+f.join(', ')):'จองครบแล้ว';
+    b.onclick=()=>{showTab('seat'); selectTable(t.id, f[0]||null);};
+    Gd.appendChild(b);
+  }
+}
+['aMin','aZone','aSort'].forEach(id=>$(id).addEventListener('input',renderAvail));
+
+// ================= DRINKS =================
+const fmt=n=>Number(n||0).toLocaleString('th-TH');
+let formDrinks=[], dCat='';
+const drinkTotal=list=>(list||[]).reduce((a,d)=>a+(+d.price||0)*(+d.qty||0),0);
+let formPkg=null;
+const pkgPrice=s=>(s&&s.drinkPkg&&+s.drinkPkg.price)||0;
+const spendOf=s=>pkgPrice(s)+drinkTotal(s&&s.drinks);
+const formSpend=()=>((formPkg&&+formPkg.price)||0)+drinkTotal(formDrinks);
+const wineText=s=>(s.drinks||[]).map(d=>`${d.name} ×${d.qty}`).join(', ');
+function renderPkgSelect(){
+  const sel=$('fPkgD'), cur=formPkg&&formPkg.id; sel.length=1; [...sel.querySelectorAll('optgroup')].forEach(g=>g.remove());
+  const groups=new Map();
+  menu.filter(m=>m.kind==='package'&&(m.active!==false||m.id===cur)).forEach(m=>{ if(!groups.has(m.cat)){const g=document.createElement('optgroup'); g.label=m.catName; groups.set(m.cat,g); sel.appendChild(g);} const o=document.createElement('option'); o.value=m.id; o.textContent=`${m.name} · ${fmt(m.price)} ฿`; groups.get(m.cat).appendChild(o); });
+  if(cur&&!menu.some(m=>m.id===cur)){const o=document.createElement('option'); o.value=cur; o.textContent=`${formPkg.name} · ${fmt(formPkg.price)} ฿`; sel.appendChild(o);}
+  sel.value=cur||''; const m=menu.find(x=>x.id===cur);
+  $('pkgInfo').textContent=formPkg?((m&&m.desc)||formPkg.name):'เลือกแพ็กเกจเครื่องดื่มแบบ Free Flow สำหรับแขกท่านนี้ (ถ้ามี)';
+}
+$('fPkgD').addEventListener('change',e=>{const m=menu.find(x=>x.id===e.target.value); formPkg=m?{id:m.id,name:m.name,price:m.price}:null; dirty=true; renderPkgSelect(); if(!$('formCard').hidden) renderBill();});
+const drinkQty=list=>(list||[]).reduce((a,d)=>a+(+d.qty||0),0);
+function renderDrinkLines(){
+  const L=$('dLines'); L.textContent='';
+  if(!formDrinks.length){const p=document.createElement('div'); p.className='dnone'; p.textContent='ยังไม่ได้เลือกไวน์'; L.appendChild(p);}
+  formDrinks.forEach((d,idx)=>{
+    const row=document.createElement('div'); row.className='dline';
+    const nm=document.createElement('div'); nm.className='nm'; nm.textContent=d.name; const sm=document.createElement('small'); sm.textContent=fmt(d.price)+' ฿ / ขวด'; nm.appendChild(sm);
+    const q=document.createElement('div'); q.className='qty';
+    const mi=document.createElement('button'); mi.type='button'; mi.textContent='−'; mi.setAttribute('aria-label','ลดจำนวน '+d.name);
+    const v=document.createElement('span'); v.textContent=d.qty;
+    const pl=document.createElement('button'); pl.type='button'; pl.textContent='+'; pl.setAttribute('aria-label','เพิ่มจำนวน '+d.name);
+    q.append(mi,v,pl);
+    const amt=document.createElement('div'); amt.className='amt'; amt.textContent=fmt(d.price*d.qty)+' ฿';
+    const x=document.createElement('button'); x.type='button'; x.className='xbtn'; x.textContent='✕'; x.title='ลบรายการนี้'; x.setAttribute('aria-label','ลบ '+d.name);
+    mi.onclick=()=>{ if(d.qty>1){d.qty--;} else {formDrinks.splice(idx,1);} dirty=true; renderDrinkLines(); };
+    pl.onclick=()=>{ d.qty=Math.min(99,d.qty+1); dirty=true; renderDrinkLines(); };
+    x.onclick=()=>{ formDrinks.splice(idx,1); dirty=true; renderDrinkLines(); };
+    [mi,pl,x].forEach(b=>b.disabled=!canWrite);
+    row.append(nm,q,amt,x); L.appendChild(row);
+  });
+  const qn=drinkQty(formDrinks);
+  $('dCount').textContent=qn?`${formDrinks.length} รายการ · ${qn} ขวด`:'ยังไม่มีไวน์';
+  $('dTotal').textContent=fmt(drinkTotal(formDrinks))+' ฿';
+  if(typeof renderBill==='function'&&!$('formCard').hidden) renderBill();
+}
+function addDrink(m){
+  if(!canWrite) return;
+  const ex=formDrinks.find(d=>d.id===m.id);
+  if(ex) ex.qty=Math.min(99,ex.qty+1); else formDrinks.push({id:m.id,name:m.name,price:m.price,qty:1});
+  dirty=true; renderDrinkLines(); toast(`เพิ่ม ${m.name} 1 ขวด`);
+}
+function renderPicker(){
+  const cats=[]; menu.filter(m=>m.active!==false&&m.kind!=='package').forEach(m=>{ if(!cats.some(c=>c.id===m.cat)) cats.push({id:m.cat,name:m.catName}); });
+  const C=$('dCats'); C.textContent='';
+  [{id:'',name:'ทั้งหมด'}].concat(cats).forEach(c=>{const b=document.createElement('button'); b.type='button'; b.textContent=c.name; b.setAttribute('aria-pressed',dCat===c.id); b.onclick=()=>{dCat=c.id; renderPicker();}; C.appendChild(b);});
+  const q=$('dSearch').value.trim().toLowerCase(), Mn=$('dMenu'); Mn.textContent='';
+  let last=null, count=0;
+  menu.filter(m=>m.active!==false&&m.kind!=='package'&&(!dCat||m.cat===dCat)&&(!q||(m.name+' '+(m.desc||'')).toLowerCase().includes(q))).forEach(m=>{
+    if(m.cat!==last){const h=document.createElement('h4'); h.textContent=m.catName; Mn.appendChild(h); last=m.cat;}
+    const b=document.createElement('button'); b.type='button'; b.className='ditem';
+    const a=document.createElement('span'); a.textContent=m.name; if(m.desc){const sm=document.createElement('small'); sm.textContent=m.desc; a.appendChild(sm);}
+    const pr=document.createElement('span'); pr.className='pr'; pr.textContent=fmt(m.price)+' ฿';
+    b.append(a,pr); b.onclick=()=>addDrink(m); Mn.appendChild(b); count++;
+  });
+  if(!count){const e=document.createElement('div'); e.className='dnone'; e.style.padding='8px'; e.textContent=menu.length?'ไม่พบไวน์ที่ตรงกับคำค้น':'ยังโหลดเมนูไม่เสร็จ'; Mn.appendChild(e);}
+}
+$('dAddBtn').onclick=()=>{const p=$('dPicker'); p.hidden=!p.hidden; if(!p.hidden){renderPicker(); $('dSearch').focus();}};
+$('dDone').onclick=()=>{$('dPicker').hidden=true;};
+$('dSearch').addEventListener('input',renderPicker);
+$('dSearch').addEventListener('keydown',e=>{if(e.key==='Enter') e.preventDefault();});
+
+function renderDrinks(){
+  const byPkg=new Map(), byWine=new Map(), byTable=new Map(); let pkgN=0,pkgAmt=0,wQty=0,wAmt=0;
+  for(const s of liveSeats()){
+    const t=tableById(s.tableId); const tk=t?t.id:'?'; const bt=byTable.get(tk)||{label:t?t.label:'?',pkg:0,qty:0,amt:0};
+    if(s.drinkPkg){ const p=+s.drinkPkg.price||0; pkgN++; pkgAmt+=p; bt.pkg++; bt.amt+=p; const k=s.drinkPkg.id+'|'+p; const e=byPkg.get(k)||{id:s.drinkPkg.id,name:s.drinkPkg.name,price:p,qty:0}; e.qty++; byPkg.set(k,e); }
+    for(const d of s.drinks||[]){ const q=+d.qty||0, a=q*(+d.price||0); wQty+=q; wAmt+=a; bt.qty+=q; bt.amt+=a; const k=d.id+'|'+d.price; const e=byWine.get(k)||{id:d.id,name:d.name,price:+d.price||0,qty:0}; e.qty+=q; byWine.set(k,e); }
+    if(bt.pkg||bt.qty) byTable.set(tk,bt);
+  }
+  $('xTotal').textContent=fmt(pkgAmt+wAmt)+' ฿'; $('xQty').textContent=fmt(pkgN); $('xGuests').textContent=fmt(wQty); $('xItems').textContent=fmt(wAmt)+' ฿';
+  const fill=(tbodyId,rows,emptyTxt)=>{
+    const B=$(tbodyId); B.textContent=''; const mIndex=new Map(menu.map(m=>[m.id,m])); let last=null;
+    if(!rows.length){const tr=mk('tr'); const c=td(emptyTxt,'dnone'); c.colSpan=4; tr.appendChild(c); B.appendChild(tr);}
+    rows.forEach(r=>{ const m=mIndex.get(r.id), cat=m?m.catName:'อื่นๆ';
+      if(cat!==last){const tr=mk('tr','cat'); const c=td(cat); c.colSpan=4; tr.appendChild(c); B.appendChild(tr); last=cat;}
+      const tr=mk('tr'); tr.append(td(m&&m.kind==='package'?(m.short||r.name):r.name),td(fmt(r.price),'n'),td(fmt(r.qty),'n'),td(fmt(r.qty*r.price),'n')); B.appendChild(tr); });
+  };
+  fill('xByPkg',drinkRowsSorted(byPkg),'ยังไม่มีการซื้อ Drink Package'); $('xPkgQty').textContent=fmt(pkgN); $('xPkgAmt').textContent=fmt(pkgAmt);
+  fill('xByItem',drinkRowsSorted(byWine),'ยังไม่มีการสั่งไวน์'); $('xFootQty').textContent=fmt(wQty); $('xFootAmt').textContent=fmt(wAmt);
+  const T=$('xByTable'); T.textContent='';
+  const trows=[...byTable.entries()].sort((a,b)=>a[1].label.localeCompare(b[1].label,undefined,{numeric:true}));
+  if(!trows.length){const tr=mk('tr'); const c=td('—','dnone'); c.colSpan=4; tr.appendChild(c); T.appendChild(tr);}
+  trows.forEach(([id,v])=>{ const tr=mk('tr'); const c0=mk('td'); const b=mk('button','lnk',v.label); b.onclick=()=>{showTab('seat'); selectTable(id);}; c0.appendChild(b); tr.append(c0,td(v.pkg,'n'),td(fmt(v.qty),'n'),td(fmt(v.amt),'n')); T.appendChild(tr); });
+  // menu admin
+  const R=$('menuRows'); R.textContent=''; let lc=null;
+  $('menuNote').textContent=(canLayout?'ติ๊กออกเพื่อซ่อนรายการที่หมดหรือไม่ขาย (รายการที่แขกสั่งไว้แล้วยังอยู่) · ':'')+'Drink Package ราคา Net ต่อท่าน · Wine ราคาต่อขวด';
+  menu.forEach(m=>{
+    if(m.cat!==lc){const tr=document.createElement('tr'); tr.className='cat'; const td=document.createElement('td'); td.colSpan=3; td.textContent=m.catName; tr.appendChild(td); R.appendChild(tr); lc=m.cat;}
+    const tr=document.createElement('tr'); if(m.active===false) tr.className='off';
+    const td0=document.createElement('td'); const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=m.active!==false; cb.disabled=!canLayout||!db; cb.setAttribute('aria-label','มีขาย '+m.name); cb.style.accentColor='var(--accent)';
+    cb.onchange=async()=>{cb.disabled=true; try{await db.doc('menu/'+m.id).update({active:cb.checked}); toast((cb.checked?'เปิดขาย ':'ซ่อน ')+m.name);}catch(e){cb.checked=!cb.checked; if(e&&e.code==='invalid_argument') toast('เฉพาะผู้ดูแล (Editor) เท่านั้นที่แก้เมนูได้'); else writeError(e);} finally{cb.disabled=!canLayout;}};
+    td0.appendChild(cb);
+    const td1=document.createElement('td'); td1.textContent=m.name; if(m.desc){const sm=document.createElement('small'); sm.className='dtag'; sm.style.display='block'; sm.textContent=m.desc; td1.appendChild(sm);}
+    const td2=document.createElement('td'); td2.className='n'; td2.textContent=fmt(m.price);
+    tr.append(td0,td1,td2); R.appendChild(tr);
+  });
+}
+
+// ================= GROUP BILLING =================
+function seatLabel(k){const s=seats.get(k); const t=s&&tableById(s.tableId); return t?`${t.label}-${s.seat}`:k;}
+function validEntries(){return [...seats.entries()].filter(([k,s])=>{const t=tableById(s.tableId); return t&&s.seat<=(t.seats||10);});}
+function mainOf(s){ if(!s||!s.billTo) return null; const m=seats.get(s.billTo); const t=m&&tableById(m.tableId); return (m&&t&&!m.billTo&&m.seat<=(t.seats||10))?s.billTo:null; }
+function membersOf(k){return validEntries().filter(([kk,s])=>kk!==k&&s.billTo===k&&mainOf(s)===k);}
+function billOf(k){ const s=seats.get(k); let tot=spendOf(s); for(const [,m] of membersOf(k)) tot+=spendOf(m); return tot; }
+function mk(tag,cls,txt){const e=document.createElement(tag); if(cls) e.className=cls; if(txt!==undefined) e.textContent=txt; return e;}
+function bline(label,sub,amt,onRemove,isMain){
+  const r=mk('div','bline'+(isMain?' main':'')); const nm=mk('div','nm',label); if(sub) nm.appendChild(mk('small','',sub));
+  r.append(nm,mk('div','amt',fmt(amt)+' ฿'));
+  if(onRemove){const x=mk('button','xbtn','✕'); x.type='button'; x.title='เอาออกจากกลุ่มบิล'; x.setAttribute('aria-label','เอาออกจากกลุ่มบิล '+label); x.disabled=!canWrite; x.onclick=onRemove; r.appendChild(x);} else r.appendChild(mk('span'));
+  return r;
+}
+async function setBillTo(k,target){ try{ await db.doc('seats/'+k).update({billTo:target}); toast(target?`รวมบิล ${seatLabel(k)} → ${seatLabel(target)} แล้ว`:`แยกบิล ${seatLabel(k)} แล้ว`);}catch(err){writeError(err);} }
+function renderBill(){
+  const B=$('billBox'); B.textContent=''; const t=tableById(selT); if(!t||!selS) return;
+  const key=seatKey(t.id,selS), s=seats.get(key);
+  if(!s){ B.appendChild(mk('div','dnone','บันทึกที่นั่งนี้ก่อน แล้วจึงเลือกที่นั่งอื่นมารวมบิลได้')); const tt=mk('div','btotal'); tt.append(mk('span','dtag','Total Bill'),mk('b','',fmt(formSpend())+' ฿')); B.appendChild(tt); $('billPicker').hidden=true; return; }
+  const main=mainOf(s);
+  if(main){
+    const m=seats.get(main);
+    B.appendChild(mk('div','binfo',`ที่นั่งนี้รวมบิลกับ Main booking ${seatLabel(main)} · ${m.name}`));
+    B.appendChild(bline(`${seatLabel(key)} · ${s.name}`,'Drink Package + Wine ของที่นั่งนี้',formSpend()));
+    const tt=mk('div','btotal'); tt.append(mk('span','dtag',`Total Bill ของ ${seatLabel(main)} (${membersOf(main).length+1} ที่)`),mk('b','',fmt(billOf(main)-spendOf(s)+formSpend())+' ฿')); B.appendChild(tt);
+    const a=mk('div','bactions'); const go=mk('button','btn','ไปที่ Main booking'); go.type='button'; go.onclick=()=>selectTable(m.tableId,m.seat);
+    const sp=mk('button','btn danger','แยกบิล'); sp.type='button'; sp.disabled=!canWrite; sp.onclick=()=>setBillTo(key,null);
+    a.append(go,sp); B.appendChild(a); $('billPicker').hidden=true; return;
+  }
+  const mem=membersOf(key).sort((a,b)=>seatLabel(a[0]).localeCompare(seatLabel(b[0]),undefined,{numeric:true}));
+  B.appendChild(bline(`${seatLabel(key)} · ${s.name}`,mem.length?'Main booking':'ยังไม่มีที่นั่งอื่นในบิลนี้',formSpend(),null,true));
+  let tot=formSpend();
+  for(const [k,m] of mem){ tot+=spendOf(m); B.appendChild(bline(`${seatLabel(k)} · ${m.name}`,[typeOf(m),stOf(m).t,m.drinkPkg?m.drinkPkg.name.split(' · ')[0]:''].filter(Boolean).join(' · '),spendOf(m),()=>setBillTo(k,null))); }
+  const tt=mk('div','btotal'); tt.append(mk('span','dtag',`Total Bill (${mem.length+1} ที่)`),mk('b','',fmt(tot)+' ฿')); B.appendChild(tt);
+  const a=mk('div','bactions');
+  const add=mk('button','btn','+ เลือกที่นั่งเข้ากลุ่มบิล'); add.type='button'; add.disabled=!canWrite;
+  add.onclick=()=>{const p=$('billPicker'); p.hidden=!p.hidden; if(!p.hidden){renderBillList(); $('billQ').focus();}};
+  a.appendChild(add);
+  if(mem.length){
+    const pay=mk('button','btn','ชำระแล้วทั้งกลุ่ม'); pay.type='button'; pay.disabled=!canWrite;
+    pay.onclick=async()=>{ pay.disabled=true; try{ for(const [k] of mem) await db.doc('seats/'+k).update({status:'paid',updatedAt:Date.now()}); if(dirty){setStatus('paid'); toast('ทั้งกลุ่มชำระแล้ว กดบันทึกเพื่อบันทึกที่นั่ง main');} else {await db.doc('seats/'+key).update({status:'paid',updatedAt:Date.now()}); toast('ตั้งสถานะชำระแล้วให้ทั้งกลุ่มแล้ว');}}catch(err){writeError(err);} finally{pay.disabled=!canWrite;} };
+    a.appendChild(pay);
+  }
+  B.appendChild(a);
+  if(!$('billPicker').hidden) renderBillList();
+}
+function renderBillList(){
+  const t=tableById(selT); if(!t||!selS) return; const key=seatKey(t.id,selS);
+  const q=$('billQ').value.trim().toLowerCase(), L=$('billList'); L.textContent='';
+  const cand=validEntries().filter(([k,s])=>k!==key&&mainOf(s)!==key&&!membersOf(k).length&&(!q||match(s,q)))
+    .sort((a,b)=>((b[1].tableId===t.id)-(a[1].tableId===t.id))||seatLabel(a[0]).localeCompare(seatLabel(b[0]),undefined,{numeric:true})).slice(0,60);
+  if(!cand.length) L.appendChild(mk('div','dnone',q?'ไม่พบที่นั่งที่ตรงกับคำค้น':'ไม่มีที่นั่งที่จองแล้วให้เลือก'));
+  for(const [k,s] of cand){
+    const b=mk('button','ditem'); b.type='button';
+    const a=mk('span','',`${seatLabel(k)} · ${s.name}`); a.appendChild(mk('small','',[typeOf(s),roomOf(s)?'Room '+roomOf(s):'',spendOf(s)?`Drink/Wine ${fmt(spendOf(s))} ฿`:''].filter(Boolean).join(' · ')));
+    const mo=mainOf(s); b.append(a,mk('span','cur',mo?`ย้ายจาก ${seatLabel(mo)} +`:'เพิ่ม +'));
+    b.onclick=()=>setBillTo(k,key); L.appendChild(b);
+  }
+}
+$('billQ').addEventListener('input',renderBillList);
+$('billQ').addEventListener('keydown',e=>{if(e.key==='Enter') e.preventDefault();});
+$('billDone').onclick=()=>{$('billPicker').hidden=true;};
+
+// ================= REPORT =================
+function zoneData(){
+  const zones=new Map();
+  for(const t of tablesOf().sort((a,b)=>a.label.localeCompare(b.label,undefined,{numeric:true}))){
+    const z=zoneOf(t); const Z=zones.get(z)||{zone:z,tables:0,seats:0,rows:[],pkgs:new Map(),wines:new Map(),Adult:0,Child:0,Infant:0,paid:0,unpaid:0,pkgN:0,pkgAmt:0,wQty:0,wAmt:0,amt:0};
+    Z.tables++; Z.seats+=(t.seats||10);
+    for(let i=1;i<=(t.seats||10);i++){ const k=seatKey(t.id,i), s=seats.get(k); if(!s) continue;
+      Z.rows.push({k,t,s}); Z[typeOf(s)]=(Z[typeOf(s)]||0)+1; if(isPaid(s)) Z.paid++; else Z.unpaid++;
+      if(s.drinkPkg){ const p=+s.drinkPkg.price||0; Z.pkgN++; Z.pkgAmt+=p; const key=s.drinkPkg.id+'|'+p; const e=Z.pkgs.get(key)||{id:s.drinkPkg.id,name:s.drinkPkg.name,price:p,qty:0}; e.qty++; Z.pkgs.set(key,e); }
+      for(const d of s.drinks||[]){ const q=+d.qty||0, a=q*(+d.price||0); Z.wQty+=q; Z.wAmt+=a; const key=d.id+'|'+d.price; const e=Z.wines.get(key)||{id:d.id,name:d.name,price:+d.price||0,qty:0}; e.qty+=q; Z.wines.set(key,e); } }
+    Z.amt=Z.pkgAmt+Z.wAmt; zones.set(z,Z);
+  }
+  return [...zones.values()].sort((a,b)=>a.zone.localeCompare(b.zone));
+}
+function drinkRowsSorted(map){const idx=new Map(menu.map(m=>[m.id,m])); return [...map.values()].sort((a,b)=>((idx.get(a.id)||{order:999}).order-(idx.get(b.id)||{order:999}).order)||a.name.localeCompare(b.name));}
+function td(v,cls){const e=mk('td',cls||'',v===undefined?'':String(v)); return e;}
+function renderReport(){
+  const Z=zoneData(); $('rStamp').textContent='ข้อมูล ณ '+new Date().toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'});
+  const S=$('rZoneSum'); S.textContent=''; const tot={tables:0,seats:0,b:0,Adult:0,Child:0,Infant:0,paid:0,unpaid:0,pkgN:0,pkgAmt:0,wQty:0,wAmt:0};
+  const sumRow=(label,z,b)=>{const tr=mk('tr'); tr.append(td(label),td(z.tables,'n'),td(z.seats,'n'),td(b,'n'),td(z.Adult,'n'),td(z.Child,'n'),td(z.Infant,'n'),td(z.paid,'n'),td(z.unpaid,'n'),td(z.pkgN,'n'),td(fmt(z.pkgAmt),'n'),td(z.wQty,'n'),td(fmt(z.wAmt),'n')); return tr;};
+  for(const z of Z){ S.appendChild(sumRow('โซน '+z.zone,z,z.rows.length)); tot.b+=z.rows.length; ['tables','seats','Adult','Child','Infant','paid','unpaid','pkgN','pkgAmt','wQty','wAmt'].forEach(k=>tot[k]+=z[k]); }
+  const F=$('rZoneFoot'); F.textContent=''; F.appendChild(sumRow('รวม',tot,tot.b));
+  const W=$('rZones'); W.textContent='';
+  const itemTable=(title,unit,rows,emptyTxt,totQty,totAmt,zone)=>{
+    const frag=document.createDocumentFragment(); frag.appendChild(mk('h2','',title));
+    const w=mk('div','scroll'); const t=mk('table','tbl2'); const th=mk('thead'); const hr=mk('tr'); [['รายการ',''],['ราคา','n'],[unit,'n'],['ยอด (฿)','n']].forEach(([x,c])=>hr.appendChild(mk('th',c,x))); th.appendChild(hr); t.appendChild(th);
+    const tb=mk('tbody'); const mIndex=new Map(menu.map(m=>[m.id,m]));
+    if(!rows.length){const r=mk('tr'); const c=td(emptyTxt,'dnone'); c.colSpan=4; r.appendChild(c); tb.appendChild(r);}
+    for(const d of rows){ const r=mk('tr'); r.append(td(d.name),td(fmt(d.price),'n'),td(d.qty,'n'),td(fmt(d.qty*d.price),'n')); tb.appendChild(r); }
+    t.appendChild(tb); const tf=mk('tfoot'); const fr=mk('tr'); const c0=td('รวมโซน '+zone); c0.colSpan=2; fr.append(c0,td(totQty,'n'),td(fmt(totAmt),'n')); tf.appendChild(fr); t.appendChild(tf);
+    w.appendChild(t); frag.appendChild(w); return frag;
+  };
+  for(const z of Z){
+    const sec=mk('section','acard zsec'); const h=mk('h3','','โซน '+z.zone); h.appendChild(mk('small','',`${z.tables} โต๊ะ · จองแล้ว ${z.rows.length}/${z.seats} ที่ · Adult ${z.Adult} · Child ${z.Child} · Infant ${z.Infant} · ชำระแล้ว ${z.paid} · ยังไม่ชำระ ${z.unpaid} · Drink Package ${fmt(z.pkgAmt)} ฿ · Wine ${fmt(z.wAmt)} ฿`)); sec.appendChild(h);
+    sec.appendChild(mk('h2','','รายชื่อการจอง'));
+    const w1=mk('div','scroll'); const t1=mk('table','tbl2'); const th=mk('thead'); const hr=mk('tr');
+    ['โต๊ะ-ที่นั่ง','ชื่อแขก','Type','Ticket No.','Room No.','Book by','Status','Drink Package','Wine','ยอด (฿)','Group billing'].forEach((x,i)=>hr.appendChild(mk('th',i===9?'n':'',x))); th.appendChild(hr); t1.appendChild(th);
+    const tb=mk('tbody');
+    if(!z.rows.length){const r=mk('tr'); const c=td('ยังไม่มีการจองในโซนนี้','dnone'); c.colSpan=11; r.appendChild(c); tb.appendChild(r);}
+    for(const {k,t,s} of z.rows){
+      const r=mk('tr'); const st=mk('td'); st.appendChild(mk('span','pillx '+(isPaid(s)?'paid':'unpaid'),stOf(s).t));
+      const mo=mainOf(s), mc=membersOf(k).length;
+      const c0=mk('td'); const bl=mk('button','lnk',seatLabel(k)); bl.onclick=()=>{showTab('seat'); selectTable(t.id,s.seat);}; c0.appendChild(bl);
+      r.append(c0,td(s.name),td(typeOf(s)),td(s.ticketNo||''),td(roomOf(s)),td(s.bookBy||''),st,td(s.drinkPkg?s.drinkPkg.name:'','wrap'),td(wineText(s),'wrap'),td(spendOf(s)?fmt(spendOf(s)):'','n'),td(mo?`→ ${seatLabel(mo)}`:mc?`Main · ${mc+1} ที่ · Total ${fmt(billOf(k))} ฿`:''));
+      tb.appendChild(r);
+    }
+    t1.appendChild(tb); w1.appendChild(t1); sec.appendChild(w1);
+    sec.appendChild(itemTable('Drink Package ที่ลูกค้าซื้อ · โซน '+z.zone,'ท่าน',drinkRowsSorted(z.pkgs),'ยังไม่มีการซื้อ Drink Package ในโซนนี้',z.pkgN,z.pkgAmt,z.zone));
+    sec.appendChild(itemTable('Wine List ที่สั่ง · โซน '+z.zone,'ขวด',drinkRowsSorted(z.wines),'ยังไม่มีการสั่งไวน์ในโซนนี้',z.wQty,z.wAmt,z.zone));
+    W.appendChild(sec);
+  }
+}
+function reportSheets(){
+  const Z=zoneData(); const stamp=new Date().toLocaleString('th-TH');
+  const sum=[['NYE 2027 Booking Report · Summary by Zone'],['Generated',stamp],[],['Zone','Tables','Seats','Booked','Remaining','Adult','Child','Infant','Paid','Unpaid','Drink Package (persons)','Drink Package (THB)','Wine (bottles)','Wine (THB)','Total (THB)']];
+  const tot=[0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+  for(const z of Z){ const r=[z.tables,z.seats,z.rows.length,z.seats-z.rows.length,z.Adult,z.Child,z.Infant,z.paid,z.unpaid,z.pkgN,z.pkgAmt,z.wQty,z.wAmt,z.pkgAmt+z.wAmt]; r.forEach((v,i)=>tot[i]+=v); sum.push(['Zone '+z.zone,...r]); }
+  sum.push(['Total',...tot]);
+  const sheets=[{name:'Summary',aoa:sum,cols:[14,8,8,8,10,8,8,8,8,8,14,14,12,12,12]}];
+  for(const z of Z){
+    const a=[['Zone '+z.zone+' · Bookings'],['Generated',stamp],[],['Table-Seat','Guest','Type','Ticket No.','Room No.','Book by','Status','Drink Package','Drink Package (THB)','Wine','Wine (THB)','Bill to','Total Bill (main, THB)','Note']];
+    for(const {k,s} of z.rows){const mo=mainOf(s); a.push([seatLabel(k),s.name,typeOf(s),s.ticketNo||'',roomOf(s),s.bookBy||'',stOf(s).t,s.drinkPkg?s.drinkPkg.name:'',pkgPrice(s)||'',(s.drinks||[]).map(d=>`${d.name} x${d.qty}`).join('; '),drinkTotal(s.drinks)||'',mo?seatLabel(mo):'',mo?'':billOf(k),s.note||'']);}
+    if(!z.rows.length) a.push(['ยังไม่มีการจอง']);
+    a.push([],['Drink Package summary'],['Package','Price (THB/person)','Persons','Amount (THB)']);
+    for(const d of drinkRowsSorted(z.pkgs)) a.push([d.name,d.price,d.qty,d.qty*d.price]);
+    a.push(['Total','',z.pkgN,z.pkgAmt]);
+    a.push([],['Wine List summary'],['Wine','Price (THB/bottle)','Bottles','Amount (THB)']);
+    for(const d of drinkRowsSorted(z.wines)) a.push([d.name,d.price,d.qty,d.qty*d.price]);
+    a.push(['Total','',z.wQty,z.wAmt]);
+    sheets.push({name:'Zone '+z.zone,aoa:a,cols:[12,24,8,14,10,16,12,40,12,40,10,10,14,30]});
+  }
+  return {Z,sheets,stamp};
+}
+async function exportReport(downloads){
+  if(!window.XLSX){toast('โหลดตัวสร้าง Excel ไม่สำเร็จ ลองรีเฟรชหน้า'); return;}
+  const {sheets}=reportSheets(); const wb=XLSX.utils.book_new();
+  for(const sh of sheets){ const ws=XLSX.utils.aoa_to_sheet(sh.aoa); ws['!cols']=sh.cols.map(w=>({wch:w})); XLSX.utils.book_append_sheet(wb,ws,sh.name.slice(0,31)); }
+  const buf=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+  try{ const r=await downloads.save({filename:'NYE2027-Report.xlsx',data:new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}); if(r&&r.status==='saved') toast('บันทึก Excel แล้ว'); }
+  catch(e){ if(e&&e.code==='unavailable') $('rCsv').hidden=true; }
+}
+function reportDoc(){
+  const {sheets,stamp}=reportSheets();
+  const num=v=>typeof v==='number';
+  const tbl=(rows,head)=>`<table><thead><tr>${head.map((h,i)=>`<th${i&&num(rows[0]&&rows[0][i])?' class="n"':''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr${r[0]==='Total'?' class="tot"':''}>${r.map(v=>`<td${num(v)?' class="n"':String(v).length>22?' class="w"':''}>${num(v)?fmt(v):esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const sec=(aoa)=>{ // split an aoa into titled blocks separated by blank rows
+    const out=[]; let cur=null;
+    for(const r of aoa.slice(3)){ if(!r.length){cur=null; continue;} if(r.length===1&&!cur){out.push({title:r[0],head:null,rows:[]}); cur=out[out.length-1]; continue;} if(!cur){cur={title:'',head:r,rows:[]}; out.push(cur); continue;} if(!cur.head){cur.head=r; continue;} cur.rows.push(r); }
+    return out.map(b=>`${b.title?`<h3>${esc(b.title)}</h3>`:''}${b.head?tbl(b.rows,b.head):''}`).join('');
+  };
+  const pages=sheets.map((sh,i)=>`<section class="page"><header><div class="brand">THAVORN BEACH VILLAGE<br><span>RESORT &amp; SPA · PHUKET</span></div><div class="doc">NYE 2027 BOOKING REPORT<br><span>${esc(sh.aoa[0][0])} · ${esc(stamp)}</span></div></header>${i===0?sec(sh.aoa):`<h3>Bookings</h3>`+sec(sh.aoa)}</section>`).join('');
+  const css=`*{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Thai",system-ui,sans-serif;color:#1a2230;font-size:11px;background:#fff}
+.page{padding:20px 14px;width:1120px}.page+.page{border-top:2px dashed #cfd6de;margin-top:20px}
+header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double #b8892c;padding-bottom:8px;margin-bottom:10px}
+.brand{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:17px;letter-spacing:.06em;line-height:1.1}.brand span{font-size:10px;letter-spacing:.2em;color:#b8892c}
+.doc{text-align:right;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em}.doc span{font-family:"IBM Plex Sans Thai";font-weight:400;font-size:11px;letter-spacing:0;color:#5b6878}
+h3{font-family:"Chakra Petch",sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:14px 0 5px}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:#5b6878;border-bottom:1px solid #9aa3ad;padding:4px 5px;background:#f7f3ea}td{border-bottom:1px solid #e6e9ee;padding:4px 5px;vertical-align:top;white-space:nowrap}td.w{white-space:normal;min-width:140px}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tr.tot td{font-weight:700;border-top:1.5px solid #15202c}`;
+  return `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap"><style>${css}</style></head><body>${pages}</body></html>`;
+}
+function openReportPdf(){
+  openModal('รายงาน PDF','หน้าแรกเป็นสรุปทุกโซน ตามด้วยโซนละหน้า (A4 แนวนอน) กด "พิมพ์ PDF" เพื่อบันทึกไฟล์',{html:reportDoc(),action:dlCap?()=>framePdf('NYE2027-Report.pdf',{landscape:true,slice:true}):null,actLabel:'พิมพ์ PDF'});
+}
+
+// ================= TICKETS & CONFIRMATION LETTER =================
+const ticketFmt=n=>'NYE27-'+String(n).padStart(4,'0');
+const holderId=(meId||'v')+'-'+Math.random().toString(36).slice(2,8);
+async function allocTickets(count){
+  const ref=db.doc('meta/counter');
+  for(let attempt=0;attempt<10;attempt++){
+    const r=await ref.acquire({holder:holderId,ttlMs:6000});
+    if(r.acquired){
+      const snap=await ref.get(); const d=(snap.exists&&snap.data())||{};
+      let cur=+d.ticket||0;
+      // never reuse a number that already exists on a seat
+      for(const v of seats.values()){ const m=/^NYE27-(\d+)$/.exec(v.ticketNo||''); if(m) cur=Math.max(cur,+m[1]); }
+      const out=[]; for(let i=1;i<=count;i++) out.push(cur+i);
+      await ref.set(Object.assign({},d,{ticket:cur+count,updatedAt:Date.now()}));
+      return out;
+    }
+    await new Promise(res=>setTimeout(res,300+Math.random()*500));
+  }
+  throw {code:'busy'};
+}
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function groupFor(k){ const s=seats.get(k); const main=mainOf(s)||k; const list=[[main,seats.get(main)]].concat(membersOf(main)); return {main,list:list.filter(([,v])=>v).sort((a,b)=>a[0]===main?-1:b[0]===main?1:seatLabel(a[0]).localeCompare(seatLabel(b[0]),undefined,{numeric:true}))}; }
+function letterBody(main,list){
+  const m=list[0][1]; const issued=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  let pkgSum=0, wineSum=0; const wines=new Map();
+  const rows=list.map(([k,s])=>{ const p=pkgPrice(s); pkgSum+=p; for(const d of s.drinks||[]){ const key=d.name+'|'+d.price; const e=wines.get(key)||{name:d.name,price:+d.price||0,qty:0}; e.qty+=+d.qty||0; wines.set(key,e); wineSum+=(+d.qty||0)*(+d.price||0);}
+    return `<tr><td class="mono">${esc(s.ticketNo||'—')}</td><td>${esc(s.name)}</td><td>${esc(typeOf(s))}</td><td class="mono">${esc(seatLabel(k))}</td><td>${esc(s.drinkPkg?s.drinkPkg.name:'—')}</td><td class="n">${p?fmt(p):'—'}</td></tr>`; }).join('');
+  const wrows=[...wines.values()].map(w=>`<tr><td>${esc(w.name)}</td><td class="n">${fmt(w.price)}</td><td class="n">${w.qty}</td><td class="n">${fmt(w.qty*w.price)}</td></tr>`).join('');
+  const paidAll=list.every(([,s])=>isPaid(s)); const paidNone=list.every(([,s])=>!isPaid(s));
+  const status=paidAll?'PAID / ชำระแล้ว':paidNone?'UNPAID / ยังไม่ชำระ':'PARTIALLY PAID / ชำระบางส่วน';
+  const stubs=list.map(([k,s])=>`<div class="stub"><div class="sh">NEW YEAR'S EVE 2026–2027</div><div class="tn">${esc(s.ticketNo||'—')}</div><div class="sn">${esc(s.name)}</div><div class="sd">Table-Seat <b>${esc(seatLabel(k))}</b> · ${esc(typeOf(s))}</div><div class="sd">${esc(s.drinkPkg?s.drinkPkg.name:'No drink package')}</div></div>`).join('');
+  return `<section class="page">
+  <header><div class="brand">THAVORN BEACH VILLAGE<br><span>RESORT &amp; SPA · PHUKET</span></div><div class="doc">BOOKING CONFIRMATION<br><span>New Year's Eve Celebration 2026–2027</span></div></header>
+  <div class="meta"><div><label>Confirmation No.</label><b class="mono">${esc(m.ticketNo||'—')}</b></div><div><label>Date issued</label><b>${esc(issued)}</b></div><div><label>Payment status</label><b class="${paidAll?'ok':'due'}">${esc(status)}</b></div></div>
+  <p class="dear">Dear ${esc(m.name)},</p>
+  <p>Thank you for booking with Thavorn Beach Village Resort &amp; Spa. We are pleased to confirm your reservation for our New Year's Eve Celebration on <b>31 December 2026</b>, from <b>7:00 PM</b>.</p>
+  <div class="grid2"><div><label>Main guest</label>${esc(m.name)}</div><div><label>Booked by</label>${esc(m.bookBy||'—')}</div><div><label>Room No.</label>${esc(roomOf(m)||'—')}</div><div><label>Number of guests</label>${list.length} (Adult ${list.filter(([,s])=>typeOf(s)==='Adult').length} · Child ${list.filter(([,s])=>typeOf(s)==='Child').length} · Infant ${list.filter(([,s])=>typeOf(s)==='Infant').length})</div></div>
+  <h3>Guests &amp; Tickets</h3>
+  <table><thead><tr><th>Ticket No.</th><th>Guest</th><th>Type</th><th>Table-Seat</th><th>Drink Package</th><th class="n">THB</th></tr></thead><tbody>${rows}</tbody></table>
+  ${wrows?`<h3>Wine</h3><table><thead><tr><th>Wine</th><th class="n">Price/bottle</th><th class="n">Bottles</th><th class="n">THB</th></tr></thead><tbody>${wrows}</tbody></table>`:''}
+  <table class="sum"><tr><td>Drink Package</td><td class="n">${fmt(pkgSum)}</td></tr>${wineSum?`<tr><td>Wine</td><td class="n">${fmt(wineSum)}</td></tr>`:''}<tr class="tot"><td>Total Bill (THB)</td><td class="n">${fmt(pkgSum+wineSum)}</td></tr></table>
+  ${m.note?`<p class="note"><b>Remarks:</b> ${esc(m.note)}</p>`:''}
+  <div class="policy"><b>Booking Policy</b><ul><li>100% advanced payment is required.</li><li>No cancellation. Non-refundable.</li><li>Upon confirmation of payment, all purchases are final and non-refundable, regardless of weather conditions, including rain.</li></ul></div>
+  <ul class="terms"><li>Please present this confirmation or your ticket at the event entrance.</li><li>Drink Package prices are net per person. Shots are not permitted under the house spirit package.</li><li>Seating is as assigned above. Please contact our Events team for any changes.</li></ul>
+  <div class="sign"><div>Events Team<br><span>Thavorn Beach Village Resort &amp; Spa</span></div></div>
+</section>
+${(function(){ const per=5, out=[]; for(let p=0;p<list.length;p+=per) out.push(list.slice(p,p+per)); const nPg=out.length;
+  return out.map((chunk,pi)=>`<section class="page tpage">
+  <header><div class="brand">THAVORN BEACH VILLAGE<br><span>RESORT &amp; SPA · PHUKET</span></div><div class="doc">ADMISSION TICKETS<br><span>Confirmation No. ${esc(m.ticketNo||'—')} · ${list.length} guest${list.length>1?'s':''}${nPg>1?` · page ${pi+1}/${nPg}`:''}</span></div></header>
+  <div class="cut">✂ ตัดตามเส้นประเพื่อแจกบัตรให้แขกแต่ละท่าน</div>
+  ${chunk.map(([k,s])=>`<div class="tk">
+    <div class="tk-l"><div class="tk-ev">NEW YEAR'S EVE<br>CELEBRATION</div><b>2026–2027</b><div class="tk-dt">31 Dec 2026<br>from 7:00 PM</div></div>
+    <div class="tk-r">
+      <div class="tk-row"><div><label>Ticket No.</label><div class="tk-no">${esc(s.ticketNo||'—')}</div></div><div class="tk-seat"><label>Table – Seat</label><b>${esc(seatLabel(k))}</b></div></div>
+      <div class="tk-name">${esc(s.name)}</div>
+      <div class="tk-meta">${esc(typeOf(s))} · Zone ${esc(zoneOf(tableById(s.tableId)||{label:''}))} · ${esc(s.drinkPkg?s.drinkPkg.name:'No drink package')}</div>
+    </div>
+  </div>`).join('')}
+  <div class="tk-note">Please present your ticket at the event entrance · Thavorn Beach Village Resort &amp; Spa, Phuket</div>
+</section>`).join(''); })()}`;
+}
+function letterDoc(groups,forPrint){
+  const css=`@page{size:A4;margin:14mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;font-family:"IBM Plex Sans Thai",system-ui,sans-serif;color:#1a2230;font-size:12.5px;line-height:1.5;background:#fff}
+.page{max-width:780px;margin:0 auto;padding:24px 8px;page-break-after:always}.page:last-child{page-break-after:auto}
+header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double #b8892c;padding-bottom:10px;margin-bottom:14px}
+.brand{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;letter-spacing:.06em;color:#15202c;line-height:1.1}.brand span{font-size:11px;letter-spacing:.2em;color:#b8892c}
+.doc{text-align:right;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:15px;letter-spacing:.08em}.doc span{font-family:"IBM Plex Sans Thai";font-weight:400;font-size:12px;letter-spacing:0;color:#5b6878}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:#f7f3ea;border:1px solid #e6dcc3;border-radius:8px;padding:10px 12px;margin-bottom:12px}
+label{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:#7a8594}.mono{font-family:"Chakra Petch",sans-serif;letter-spacing:.04em}
+.ok{color:#1f7a46}.due{color:#b0611a}.dear{margin-top:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:10px 0}
+h3{font-family:"Chakra Petch",sans-serif;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:16px 0 6px;color:#15202c}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#7a8594;border-bottom:1px solid #cfd6de;padding:5px 6px}td{border-bottom:1px solid #e6e9ee;padding:6px}.n{text-align:right;font-variant-numeric:tabular-nums}
+.sum{width:300px;margin:10px 0 0 auto}.sum td{border:0;padding:3px 6px}.sum .tot td{border-top:2px solid #15202c;font-weight:700;font-size:15px;padding-top:6px}
+.note{background:#f6f8fa;border-radius:6px;padding:8px 10px}.terms{color:#5b6878;font-size:11.5px;padding-left:18px;margin:10px 0 14px}
+.policy{border:1px solid #e6dcc3;background:#fbf8f1;border-left:4px solid #b8892c;border-radius:6px;padding:8px 12px;margin-top:14px;font-size:12px}.policy b{font-family:"Chakra Petch",sans-serif;letter-spacing:.08em;text-transform:uppercase;font-size:11.5px;color:#15202c}.policy ul{margin:4px 0 0;padding-left:18px}.policy li{margin:1px 0}
+.sign{display:flex;justify-content:flex-end;margin:18px 0 6px}.sign div{border-top:1px solid #9aa3ad;padding-top:6px;min-width:220px;text-align:center}.sign span{font-size:11px;color:#7a8594}
+.cut{margin:4px 0 12px;font-size:10.5px;color:#7a8594;text-align:center}
+.tpage{break-before:page;page-break-before:always}
+@media screen{.tpage{border-top:2px dashed #cfd6de;margin-top:24px}}
+.tk{display:grid;grid-template-columns:150px 1fr;border:1.5px dashed #9aa3ad;border-radius:12px;overflow:hidden;margin:0 0 12px;min-height:150px;page-break-inside:avoid}
+.tk-l{background:#15202c;color:#fff;padding:14px;font-family:"Chakra Petch",sans-serif;display:flex;flex-direction:column;gap:4px;justify-content:center}
+.tk-l .tk-ev{font-size:10px;letter-spacing:.12em;color:#e0bd66;line-height:1.3}.tk-l b{font-size:19px;letter-spacing:.04em}.tk-dt{font-size:11px;color:#cfd6de;margin-top:4px;line-height:1.35}
+.tk-r{padding:12px 16px;display:flex;flex-direction:column;gap:4px;border-left:3px solid #b8892c}
+.tk-row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.tk-no{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:28px;letter-spacing:.06em;line-height:1.1}
+.tk-seat{text-align:right}.tk-seat b{font-family:"Chakra Petch",sans-serif;font-size:22px}
+.tk-name{font-size:18px;font-weight:600}
+.tk-meta{font-size:11.5px;color:#5b6878}
+.tk-note{font-size:10.5px;color:#7a8594;text-align:center;margin-top:4px}
+.stubs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stub{border:1.5px solid #b8892c;border-radius:10px;padding:10px 12px;page-break-inside:avoid}
+.sh{font-family:"Chakra Petch",sans-serif;font-size:10px;letter-spacing:.16em;color:#b8892c}.tn{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:22px;letter-spacing:.06em}.sn{font-weight:600;font-size:14px}.sd{font-size:11.5px;color:#5b6878}
+@media print{.page{padding:0}}`;
+  const body=groups.map(g=>letterBody(g.main,g.list)).join('');
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Booking Confirmation · NYE 2026-2027</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap"><style>${css}</style></head><body>${body}${forPrint?'<script>window.addEventListener("load",function(){setTimeout(function(){window.print()},600)});<\/script>':''}</body></html>`;
+}
+let dlCap=null;
+async function framePdf(filename,opt){
+  opt=opt||{};
+  if(!dlCap){toast('ดาวน์โหลดไม่ได้ในมุมมองนี้'); return;}
+  if(!window.html2canvas||!window.jspdf){toast('โหลดตัวสร้าง PDF ไม่สำเร็จ ลองรีเฟรชหน้า'); return;}
+  const btn=$('mAct'), label=btn.textContent; btn.disabled=true; btn.textContent='กำลังสร้าง PDF…';
+  try{
+    const f=$('mFrame'), d=f.contentDocument; if(!d) throw new Error('no preview');
+    try{ await d.fonts.ready; }catch(e){}
+    const pages=[...d.querySelectorAll('.page')];
+    const land=!!opt.landscape, A=land?[297,210]:[210,297];
+    const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:land?'landscape':'portrait'});
+    const M=10, PW=A[0]-2*M, PH=A[1]-2*M; let first=true;
+    const add=(cv,w,h)=>{ if(!first) pdf.addPage(); first=false; pdf.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',(A[0]-w)/2,M,w,h); };
+    for(let i=0;i<pages.length;i++){
+      btn.textContent=`กำลังสร้าง PDF… ${i+1}/${pages.length}`;
+      const el=pages[i], bt=el.style.borderTop, mt=el.style.marginTop; el.style.borderTop='0'; el.style.marginTop='0';
+      const c=await window.html2canvas(el,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
+      el.style.borderTop=bt; el.style.marginTop=mt;
+      const ratio=c.height/c.width;
+      if(opt.slice&&PW*ratio>PH){
+        const slicePx=Math.floor(c.width*PH/PW);
+        for(let y=0;y<c.height;y+=slicePx){
+          const hpx=Math.min(slicePx,c.height-y); const part=document.createElement('canvas'); part.width=c.width; part.height=hpx;
+          const g=part.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,part.width,hpx); g.drawImage(c,0,y,c.width,hpx,0,0,c.width,hpx);
+          add(part,PW,PW*hpx/c.width);
+        }
+      } else { let w=PW, h=PW*ratio; if(h>PH){h=PH; w=PH/ratio;} add(c,w,h); }
+    }
+    const r=await dlCap.save({filename:filename.replace(/\.html$/,'.pdf'),data:pdf.output('blob')});
+    if(r&&r.status==='saved') toast('บันทึก PDF แล้ว');
+  }catch(e){
+    if(e&&e.code==='unavailable'){dlCap=null; toast('ดาวน์โหลดไม่ได้ในมุมมองนี้');}
+    else if(!(e&&e.code)) toast('สร้าง PDF ไม่สำเร็จ ลองอีกครั้ง');
+  }finally{ btn.disabled=false; btn.textContent=label; }
+}
+function saveLetter(groups,filename){ return framePdf(filename,{fit:true}); }
+async function printLetter(groups,filename){
+  if(!dlCap){toast('บันทึกไฟล์ไม่ได้ในมุมมองนี้'); return;}
+  const b=$('mAct2'); b.disabled=true;
+  try{ const r=await dlCap.save({filename:filename.replace(/\.(html|pdf)$/,'')+'_print.html',data:new Blob([letterDoc(groups,true)],{type:'text/html;charset=utf-8'})}); if(r&&r.status==='saved') toast('บันทึกแล้ว เปิดไฟล์ หน้าต่างพิมพ์จะขึ้นเอง'); }
+  catch(e){ if(e&&e.code==='unavailable'){dlCap=null; toast('บันทึกไฟล์ไม่ได้ในมุมมองนี้');} }
+  finally{ b.disabled=false; }
+}
+function missingTickets(list){return list.filter(([,s])=>!s.ticketNo).length;}
+let pickSel=new Set(), pickBase=null;
+function pickGroup(){
+  const keys=[...pickSel].filter(k=>seats.has(k)).sort((a,b)=>a===pickBase?-1:b===pickBase?1:seatLabel(a).localeCompare(seatLabel(b),undefined,{numeric:true}));
+  return keys.length?{main:keys[0],list:keys.map(k=>[k,seats.get(k)])}:null;
+}
+function refreshPick(){
+  const q=$('mPickQ').value.trim().toLowerCase(), L=$('mPickList'); L.textContent='';
+  const base=seats.get(pickBase); const tid=base&&base.tableId;
+  const list=validEntries().filter(([k,s])=>pickSel.has(k)||!q||match(s,q)||(s.ticketNo||'').toLowerCase().includes(q))
+    .sort((a,b)=>(pickSel.has(b[0])-pickSel.has(a[0]))||((b[1].tableId===tid)-(a[1].tableId===tid))||seatLabel(a[0]).localeCompare(seatLabel(b[0]),undefined,{numeric:true}));
+  for(const [k,s] of list){
+    const lb=mk('label'); const cb=mk('input'); cb.type='checkbox'; cb.checked=pickSel.has(k);
+    cb.onchange=()=>{ if(cb.checked) pickSel.add(k); else pickSel.delete(k); refreshPick(); };
+    const sp=mk('span',null,`${seatLabel(k)} · ${s.name} `); sp.appendChild(mk('small','',s.ticketNo||'ยังไม่มี Ticket'));
+    lb.append(cb,sp); L.appendChild(lb);
+  }
+  const g=pickGroup(); const n=pickSel.size;
+  $('mPickCount').textContent=`เลือกแล้ว ${n} ที่นั่ง`;
+  $('mFrame').srcdoc=g?letterDoc([g],false):'<p style="font-family:sans-serif;color:#666;padding:20px">เลือกอย่างน้อย 1 ที่นั่งเพื่อดูตัวอย่าง</p>';
+  const miss=g?missingTickets(g.list):0;
+  $('mDesc').textContent=(miss?`มี ${miss} ที่นั่งที่ยังไม่มี Ticket No. (กดบันทึกที่นั่งนั้นก่อน) · `:'')+`ติ๊กเลือกที่นั่งของครอบครัวเดียวกัน (เลือกได้ไม่จำกัด ข้ามโต๊ะได้) ได้ Confirmation Letter 1 หน้า + Ticket ท่านละ 1 หน้า`;
+  $('mAct').disabled=!g; $('mAct2').disabled=!g;
+}
+$('mPickQ').addEventListener('input',refreshPick);
+$('letterBtn').onclick=()=>{
+  const t=tableById(selT); if(!t||!selS) return; const k=seatKey(t.id,selS); if(!seats.has(k)) return;
+  pickBase=k; pickSel=new Set(groupFor(k).list.map(([kk])=>kk)); $('mPickQ').value='';
+  openModal('Confirmation Letter · เลือกที่นั่ง','',{pick:true,html:' ',action:dlCap?()=>{const g=pickGroup(); if(!g) return; return saveLetter([g],`Confirmation_${(g.list[0][1].ticketNo||seatLabel(g.main)).replace(/[^A-Za-z0-9-]/g,'')}.html`);}:null,actLabel:'พิมพ์ PDF',action2:dlCap?()=>{const g=pickGroup(); if(!g) return; return printLetter([g],`Confirmation_${(g.list[0][1].ticketNo||seatLabel(g.main)).replace(/[^A-Za-z0-9-]/g,'')}`);}:null});
+  refreshPick();
+};
+$('rLetters').onclick=()=>{
+  const mains=validEntries().filter(([k,s])=>!mainOf(s)).map(([k])=>k).sort((a,b)=>seatLabel(a).localeCompare(seatLabel(b),undefined,{numeric:true}));
+  if(!mains.length){toast('ยังไม่มีการจอง'); return;}
+  const groups=mains.map(k=>groupFor(k));
+  openModal('Confirmation Letter ทั้งหมด',`${groups.length} ฉบับ (1 ฉบับต่อ Main booking) รวมไว้ในไฟล์เดียว หน้าละ 1 ฉบับ`,
+    {html:letterDoc(groups,false),action:dlCap?()=>saveLetter(groups,'Confirmation_All_NYE2027.html'):null,actLabel:'พิมพ์ PDF',action2:dlCap?()=>printLetter(groups,'Confirmation_All_NYE2027'):null});
+};
+
+// ================= LUCKY DRAW =================
+let prizes=[], winners=[], curPrize=null, drawing=false, editPrize=null;
+function rnd(n){ const a=new Uint32Array(1); const lim=Math.floor(0x100000000/n)*n; let x; do{ crypto.getRandomValues(a); x=a[0]; }while(x>=lim); return x%n; }
+function drawPool(){
+  const mode=document.querySelector('input[name=dPool]:checked').value, excl=$('dExcl').checked;
+  const won=new Set(winners.map(w=>w.seatKey));
+  if(mode==='seats'){ const out=[]; for(const t of tablesOf()) for(let i=1;i<=(t.seats||10);i++){ const k=seatKey(t.id,i); if(!excl||!won.has(k)) out.push({k,s:seats.get(k)||null,t,n:i}); } return out; }
+  return validEntries().filter(([k,s])=>s.ticketNo&&(mode!=='paid'||isPaid(s))&&(!excl||!won.has(k))).map(([k,s])=>({k,s,t:tableById(s.tableId),n:s.seat}));
+}
+const GENERAL={id:'general',name:'Lucky Draw',qty:9999};
+const prizeLeft=p=>p.id==='general'?9999:Math.max(0,(+p.qty||1)-winners.filter(w=>w.prizeId===p.id).length);
+const activePrize=()=>prizes.find(x=>x.id===curPrize)||(prizes.length?null:GENERAL);
+function renderDraw(){
+  const pool=drawPool();
+  $('stPool').textContent=`ที่นั่งที่มีสิทธิ์ลุ้น ${pool.length} ที่ · จับไปแล้ว ${winners.length} รางวัล`;
+  $('dPoolInfo').textContent=`ตอนนี้มี ${pool.length} ที่นั่งในกล่องจับรางวัล (ทั้งงาน ${tablesOf().reduce((a,t)=>a+(t.seats||10),0)} ที่ · จองแล้ว ${validEntries().length} ที่)`;
+  if(curPrize&&!prizes.some(p=>p.id===curPrize)) curPrize=null;
+  if(!curPrize){ const nx=prizes.find(p=>prizeLeft(p)>0); curPrize=nx?nx.id:null; }
+  const L=$('prizeList'); L.textContent='';
+  if(!prizes.length) L.appendChild(mk('div','dnone','ยังไม่มีรางวัล เพิ่มรางวัลด้านล่าง'));
+  for(const p of prizes){
+    const left=prizeLeft(p), used=(+p.qty||1)-left;
+    if(editPrize&&editPrize.id===p.id){
+      const r=mk('div','pedit');
+      const n=mk('input'); n.value=editPrize.name; n.maxLength=160; n.setAttribute('aria-label','ชื่อรางวัล'); n.oninput=()=>editPrize.name=n.value;
+      const q=mk('input'); q.type='number'; q.min=Math.max(1,used); q.max=450; q.value=editPrize.qty; q.setAttribute('aria-label','จำนวน'); q.oninput=()=>editPrize.qty=q.value;
+      const sv=mk('button','btn primary','บันทึก'); sv.type='button';
+      sv.onclick=async()=>{ const name=editPrize.name.trim(), qty=Math.max(1,used,Math.min(450,+editPrize.qty||1)); if(!name){n.focus(); return;}
+        sv.disabled=true; try{ await db.doc('prizes/'+p.id).update({name,qty}); editPrize=null; toast('แก้ไขรางวัลแล้ว'); renderDraw(); }catch(err){ sv.disabled=false; writeError(err);} };
+      const cc=mk('button','btn','ยกเลิก'); cc.type='button'; cc.onclick=()=>{editPrize=null; renderDraw();};
+      n.onkeydown=q.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault(); sv.click();} if(e.key==='Escape'){cc.click();} };
+      const row2=mk('div','pedit-row'); row2.append(mk('span','dtag','จำนวน'),q,cc,sv);
+      r.append(n,row2); if(used) r.appendChild(mk('div','dtag',`จับไปแล้ว ${used} รางวัล · ลดจำนวนต่ำกว่านี้ไม่ได้`)); L.appendChild(r);
+      if(!editPrize.focused){ editPrize.focused=true; setTimeout(()=>n.focus(),0); }
+      continue;
+    }
+    const r=mk('label','prow'); if(p.id===curPrize) r.setAttribute('aria-current','true');
+    const rb=mk('input'); rb.type='radio'; rb.name='dPrize'; rb.checked=p.id===curPrize; rb.onchange=()=>{curPrize=p.id; renderDraw();};
+    const ed=mk('button','ebtn','แก้ไข'); ed.type='button'; ed.title='แก้ไขชื่อและจำนวน'; ed.disabled=!canWrite;
+    ed.onclick=e=>{e.preventDefault(); editPrize={id:p.id,name:p.name,qty:p.qty||1}; renderDraw();};
+    const x=mk('button','xbtn','✕'); x.type='button'; x.title='ลบรางวัล'; x.setAttribute('aria-label','ลบรางวัล '+p.name); x.disabled=!canWrite;
+    x.onclick=async e=>{ e.preventDefault();
+      if(x.dataset.arm!=='1'){ x.dataset.arm='1'; x.textContent='ลบ?'; x.classList.add('arm'); toast(used?`ลบ "${p.name}" ? (รายชื่อผู้โชคดีที่ได้รางวัลนี้ยังอยู่) กดอีกครั้งเพื่อยืนยัน`:`กดอีกครั้งเพื่อลบ "${p.name}"`); setTimeout(()=>{x.dataset.arm=''; x.textContent='✕'; x.classList.remove('arm');},3500); return; }
+      try{await db.doc('prizes/'+p.id).delete(); toast('ลบรางวัลแล้ว');}catch(err){writeError(err);} };
+    r.append(rb,mk('span','',p.name),mk('span','left',`เหลือ ${left}/${p.qty||1}`),ed,x); L.appendChild(r);
+  }
+  $('prizeAdd').hidden=!canWrite||!db;
+  const p=activePrize();
+  if(!drawing){ $('stPrize').firstChild.textContent=p?p.name:'รางวัลครบทุกรายการแล้ว'; $('stPrizeSub').textContent=p?(p.id==='general'?'ยังไม่ได้ตั้งรางวัล · จับแบบทั่วไป':`รางวัลที่ ${p.qty-prizeLeft(p)+1} จาก ${p.qty}`):'เพิ่มรางวัลใหม่ทางขวาเพื่อจับต่อ'; }
+  $('drawBtn').disabled=drawing;
+  $('drawBtn').dataset.why=!db?'ยังเชื่อมต่อฐานข้อมูลไม่ได้ ลองรีเฟรชหน้า':!canWrite?'บัญชีนี้ดูได้อย่างเดียว ขอสิทธิ์ Contributor':!p?'รางวัลครบแล้ว เพิ่มรางวัลใหม่ก่อน':!pool.length?'ไม่มีที่นั่งเหลือให้จับ ลองเปลี่ยนเงื่อนไขผู้มีสิทธิ์':'';
+  const W=$('winList'); W.textContent='';
+  if(!winners.length) W.appendChild(mk('div','dnone','ยังไม่มีผู้โชคดี'));
+  for(const w of winners.slice().reverse()){
+    const r=mk('div','wrow'); const a=mk('div'); const cur=seats.get(w.seatKey); const tk=(cur&&cur.ticketNo)||w.ticketNo||''; const rm=(cur&&roomOf(cur))||w.roomNo||'';
+    a.appendChild(mk('b','',tk||'ไม่มี Ticket')); a.append(` · Room ${rm||'—'} · Seat ${w.seatLabel}`); a.appendChild(mk('small','',[w.prizeName,(cur&&cur.name)||w.name].filter(Boolean).join(' · ')));
+    const x=mk('button','btn danger','สละสิทธิ์'); x.title='ยกเลิกผู้โชคดีคนนี้ แล้วจับรางวัลนี้ใหม่ได้'; x.disabled=!canWrite;
+    x.onclick=async()=>{ if(x.dataset.arm!=='1'){x.dataset.arm='1'; x.textContent='ยืนยัน?'; setTimeout(()=>{x.dataset.arm=''; x.textContent='สละสิทธิ์';},3000); return;} try{await db.doc('winners/'+w.id).delete(); toast(`ยกเลิก ${w.seatLabel} แล้ว จับรางวัลนี้ใหม่ได้`);}catch(err){writeError(err);} };
+    r.append(a,x); W.appendChild(r);
+  }
+  $('wCount').textContent=winners.length?`${winners.length} ท่าน`:'';
+}
+document.querySelectorAll('input[name=dPool]').forEach(r=>r.onchange=renderDraw); $('dExcl').onchange=renderDraw;
+$('pAddBtn').onclick=async()=>{
+  const name=$('pName').value.trim(), qty=Math.max(1,Math.min(450,+$('pQty').value||1)); if(!name){$('pName').focus(); return;}
+  try{ await db.collection('prizes').add({name,qty,order:Date.now()}); $('pName').value=''; $('pQty').value=1; toast('เพิ่มรางวัลแล้ว'); }catch(err){writeError(err);}
+};
+$('pName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(); $('pAddBtn').click();}});
+$('fsBtn').onclick=()=>{ const st=$('stage'); if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});} else if(st.requestFullscreen){ st.requestFullscreen().catch(()=>toast('เปิดเต็มจอไม่ได้ในมุมมองนี้')); } else toast('เปิดเต็มจอไม่ได้ในมุมมองนี้'); };
+document.addEventListener('fullscreenchange',()=>{$('fsBtn').textContent=document.fullscreenElement?'ออกจากเต็มจอ':'เต็มจอ'; sizeConfetti();});
+$('drawBtn').onclick=async()=>{
+  if(drawing) return; if($('drawBtn').dataset.why){toast($('drawBtn').dataset.why); return;}
+  const p=activePrize(); const pool=drawPool(); if(!p||!pool.length) return;
+  drawing=true; $('drawBtn').disabled=true;
+  const win=pool[rnd(pool.length)]; const t=win.t;
+  const rec={ticketNo:(win.s&&win.s.ticketNo)||'',seatKey:win.k,seatLabel:`${t.label}-${win.n}`,table:t.label,seatNo:win.n,name:(win.s&&win.s.name)||'',roomNo:(win.s&&roomOf(win.s))||'',zone:t?zoneOf(t):'',prizeId:p.id,prizeName:p.name,at:Date.now()}; if(meId) rec.by=meId;
+  try{ await db.collection('winners').add(rec); }catch(err){ drawing=false; writeError(err); renderDraw(); return; }
+  $('stPrize').firstChild.textContent=p.name; $('stPrizeSub').textContent='กำลังจับรางวัล…'; $('stName').textContent=''; $('stSeat').textContent='';
+  const roll=$('stRoll'); roll.classList.add('spin'); sfx.start();
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const steps=reduce?1:42; let i=0;
+  await new Promise(res=>{ (function tick(){ i++; {const r=pool[rnd(pool.length)]; roll.textContent=`${r.t.label}-${r.n}`; sfx.tick();} if(i>=steps){res(); return;} setTimeout(tick,40+Math.pow(i/steps,3)*360); })(); });
+  roll.classList.remove('spin'); roll.textContent=rec.seatLabel; $('stName').textContent=rec.name||''; $('stSeat').textContent=[rec.ticketNo,rec.roomNo?'ROOM '+rec.roomNo:'','SEAT '+rec.seatLabel,rec.zone?'ZONE '+rec.zone:''].filter(Boolean).join(' · '); $('stPrizeSub').textContent='ขอแสดงความยินดี!';
+  sfx.stop(); sfx.fanfare(); confetti(); drawing=false; setTimeout(renderDraw,2500);
+};
+// ---- sound (Web Audio, no files) ----
+const sfx=(function(){
+  let ctx=null, roll=null, on=true; try{ on=localStorage.getItem('nye-draw-sound')!=='off'; }catch(e){}
+  const btn=$('sndBtn'); const paint=()=>{btn.textContent='เสียง: '+(on?'เปิด':'ปิด'); btn.setAttribute('aria-pressed',on);}; paint();
+  btn.onclick=()=>{on=!on; try{localStorage.setItem('nye-draw-sound',on?'on':'off');}catch(e){} paint(); if(!on) stop();};
+  function ac(){ if(!on) return null; try{ if(!ctx) ctx=new (window.AudioContext||window.webkitAudioContext)(); if(ctx.state==='suspended') ctx.resume(); }catch(e){ ctx=null; } return ctx; }
+  function noise(c,sec){ const b=c.createBuffer(1,c.sampleRate*sec,c.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; return b; }
+  function start(){ const c=ac(); if(!c) return; stop();
+    const src=c.createBufferSource(); src.buffer=noise(c,2); src.loop=true;
+    const bp=c.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=180; bp.Q.value=.8;
+    const g=c.createGain(); g.gain.value=0; const lfo=c.createOscillator(); lfo.frequency.value=22; const lg=c.createGain(); lg.gain.value=.18; lfo.connect(lg); lg.connect(g.gain);
+    const master=c.createGain(); master.gain.setValueAtTime(.0001,c.currentTime); master.gain.exponentialRampToValueAtTime(.9,c.currentTime+.4); master.gain.linearRampToValueAtTime(1.4,c.currentTime+5.5);
+    src.connect(bp); bp.connect(g); g.connect(master); master.connect(c.destination); src.start(); lfo.start(); roll={src,lfo,master}; }
+  function stop(){ if(!roll||!ctx) return; const {src,lfo,master}=roll; roll=null; const t=ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value,t); master.gain.exponentialRampToValueAtTime(.0001,t+.15); src.stop(t+.2); lfo.stop(t+.2); }
+  function tick(){ const c=ac(); if(!c) return; const o=c.createOscillator(), g=c.createGain(), t=c.currentTime; o.type='square'; o.frequency.value=1400; g.gain.setValueAtTime(.05,t); g.gain.exponentialRampToValueAtTime(.0001,t+.035); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+.04); }
+  function fanfare(){ const c=ac(); if(!c) return; const t0=c.currentTime+.05;
+    const notes=[[523.25,0,.14],[659.25,.14,.14],[783.99,.28,.14],[1046.5,.42,.9]];
+    for(const [f,dt,dur] of notes) for(const [type,vol,det] of [['sawtooth',.06,0],['triangle',.12,0],['sawtooth',.04,7]]){ const o=c.createOscillator(), g=c.createGain(), t=t0+dt; o.type=type; o.frequency.value=f; o.detune.value=det; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.02); g.gain.setValueAtTime(vol,t+dur*.7); g.gain.exponentialRampToValueAtTime(.0001,t+dur+.35); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+.4); }
+    for(const f of [523.25,659.25,783.99]){ const o=c.createOscillator(), g=c.createGain(), t=t0+.42; o.type='triangle'; o.frequency.value=f; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.07,t+.03); g.gain.exponentialRampToValueAtTime(.0001,t+1.6); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+1.7); }
+    const s=c.createBufferSource(); s.buffer=noise(c,1.6); const hp=c.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=5000; const g=c.createGain(), t=t0+.42; g.gain.setValueAtTime(.25,t); g.gain.exponentialRampToValueAtTime(.0001,t+1.5); s.connect(hp); hp.connect(g); g.connect(c.destination); s.start(t); }
+  return {start,stop,tick,fanfare};
+})();
+// ---- Coastal Market Carnival Night backdrop ----
+(function(){
+  const r=(a,b)=>a+Math.random()*(b-a); let h='';
+  h+='<defs><radialGradient id="bgGlow" cx="50%" cy="78%" r="60%"><stop offset="0" stop-color="#ffb347" stop-opacity=".28"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient><filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f4c63"/><stop offset="1" stop-color="#061a2b"/></linearGradient></defs>';
+  for(let i=0;i<70;i++) h+=`<circle cx="${r(0,1000).toFixed(0)}" cy="${r(0,300).toFixed(0)}" r="${r(.6,1.8).toFixed(1)}" fill="#fff" opacity="${r(.25,.8).toFixed(2)}"/>`;
+  h+='<circle cx="840" cy="95" r="34" fill="#fff4d6"/><circle cx="853" cy="86" r="31" fill="#0b2445"/><circle cx="840" cy="95" r="70" fill="#fff4d6" opacity=".06"/>';
+  h+='<rect x="0" y="0" width="1000" height="600" fill="url(#bgGlow)"/>';
+  // market stalls with striped awnings on the horizon
+  const cols=[['#e4572e','#fff3e0'],['#2ec4b6','#fff3e0'],['#f4b942','#7a2e1f'],['#e4572e','#f4b942']];
+  for(let k=0;k<9;k++){ const x=k*118-20+r(-8,8), w=96, y=392, [c1,c2]=cols[k%4];
+    h+=`<rect x="${x+8}" y="${y}" width="${w-16}" height="70" fill="#081a30"/><rect x="${x+14}" y="${y+14}" width="${w-28}" height="30" fill="#ffcf6b" opacity=".55"/>`;
+    for(let j=0;j<6;j++) h+=`<path d="M${x+j*w/6} ${y} L${x+(j+1)*w/6} ${y} L${x+(j+1)*w/6} ${y-6} L${x+j*w/6} ${y-6}Z" fill="${j%2?c2:c1}"/><path d="M${x+j*w/6} ${y} q${w/12} 14 ${w/6} 0" fill="${j%2?c2:c1}"/>`;
+    h+=`<path d="M${x-4} ${y-6} L${x+w/2} ${y-34} L${x+w+4} ${y-6}Z" fill="${c1}" opacity=".9"/>`;
+  }
+  // ferris wheel silhouette
+  h+='<g transform="translate(150 300)" opacity=".55"><circle r="78" fill="none" stroke="#2ec4b6" stroke-width="2"/>';
+  for(let a=0;a<12;a++){ const t=a*Math.PI/6, x=78*Math.cos(t), y=78*Math.sin(t); h+=`<line x1="0" y1="0" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#2ec4b6" stroke-width="1"/><circle class="bulb" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#ffcf6b" style="animation-delay:${(a*.2).toFixed(1)}s"/>`; }
+  h+='<path d="M-30 100 L0 0 L30 100" fill="none" stroke="#2ec4b6" stroke-width="3"/></g>';
+  // sea + waves + light reflections
+  h+='<rect x="0" y="462" width="1000" height="138" fill="url(#sea)"/>';
+  for(let i=0;i<4;i++){ const y=478+i*30; h+=`<path d="M0 ${y} ${Array.from({length:11},(_,k)=>`q25 ${i%2?-6:6} 50 0 t50 0`).join(' ')}" fill="none" stroke="#7fd6e8" stroke-opacity="${(.28-i*.05).toFixed(2)}" stroke-width="2"/>`; }
+  for(let i=0;i<26;i++) h+=`<rect x="${r(80,920).toFixed(0)}" y="${r(470,590).toFixed(0)}" width="${r(10,34).toFixed(0)}" height="2" rx="1" fill="#ffcf6b" opacity="${r(.15,.5).toFixed(2)}"/>`;
+  // palms
+  const palm=(x,flip)=>{ const s=flip?-1:1; let p=`<g transform="translate(${x} 600) scale(${s} 1)" fill="#03101f"><path d="M0 0 C10 -90 22 -170 40 -250 L48 -248 C32 -170 22 -90 14 0Z"/>`;
+    for(const [a,l] of [[-160,120],[-120,110],[-60,115],[-20,120],[20,100],[-95,95]]){ const t=a*Math.PI/180; p+=`<path d="M44 -250 Q${(44+Math.cos(t)*l*.6).toFixed(0)} ${(-250+Math.sin(t)*l*.6-30).toFixed(0)} ${(44+Math.cos(t)*l).toFixed(0)} ${(-250+Math.sin(t)*l+20).toFixed(0)} Q${(44+Math.cos(t)*l*.5).toFixed(0)} ${(-250+Math.sin(t)*l*.5).toFixed(0)} 44 -246Z"/>`; }
+    return p+'</g>'; };
+  h+=palm(30,false)+palm(975,true);
+  // festoon string lights + bunting
+  const cat=(y0,sag,n,bunting)=>{ let o=`<path d="M-10 ${y0} Q500 ${y0+sag*2} 1010 ${y0}" fill="none" stroke="#1d2a3a" stroke-width="2"/>`;
+    const fc=['#e4572e','#f4b942','#2ec4b6','#fff3e0'];
+    for(let i=1;i<n;i++){ const t=i/n, x=-10+1020*t, y=(1-t)*(1-t)*y0+2*(1-t)*t*(y0+sag*2)+t*t*y0;
+      if(bunting) o+=`<path d="M${(x-12).toFixed(1)} ${y.toFixed(1)} L${(x+12).toFixed(1)} ${y.toFixed(1)} L${x.toFixed(1)} ${(y+26).toFixed(1)}Z" fill="${fc[i%4]}" opacity=".92"/>`;
+      else o+=`<circle cx="${x.toFixed(1)}" cy="${(y+6).toFixed(1)}" r="9" fill="#ffcf6b" opacity=".35" filter="url(#bl)"/><circle class="bulb" cx="${x.toFixed(1)}" cy="${(y+6).toFixed(1)}" r="4.2" fill="#ffe7a3" style="animation-delay:${(i%5*.45).toFixed(2)}s"/>`; }
+    return o; };
+  h+=cat(18,40,22,true)+cat(60,55,26,false);
+  $('stageBd').innerHTML=h;
+})();
+let cfx=null;
+function sizeConfetti(){ const c=$('confetti'), r=c.getBoundingClientRect(); c.width=r.width*(devicePixelRatio||1); c.height=r.height*(devicePixelRatio||1); }
+function confetti(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c=$('confetti'); sizeConfetti(); const g=c.getContext('2d'), W=c.width, H=c.height, dpr=devicePixelRatio||1;
+  const cols=['#e0bd66','#ffe08a','#ff4fd8','#2fd0ff','#7b5cff','#ffffff'];
+  const ps=Array.from({length:180},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.45,vx:(Math.random()-.5)*14*dpr,vy:(-Math.random()*14-4)*dpr,r:(3+Math.random()*4)*dpr,c:cols[rnd(cols.length)],a:Math.random()*6,va:(Math.random()-.5)*.3}));
+  cancelAnimationFrame(cfx); const t0=performance.now();
+  (function f(t){ g.clearRect(0,0,W,H); for(const p of ps){ p.vy+=.35*dpr; p.x+=p.vx; p.y+=p.vy; p.vx*=.99; p.a+=p.va; g.save(); g.translate(p.x,p.y); g.rotate(p.a); g.fillStyle=p.c; g.fillRect(-p.r,-p.r/2,p.r*2,p.r); g.restore(); } if(t-t0<4200) cfx=requestAnimationFrame(f); else g.clearRect(0,0,W,H); })(t0);
+}
+async function exportWinners(downloads){
+  if(!window.XLSX){toast('โหลดตัวสร้าง Excel ไม่สำเร็จ'); return;}
+  const aoa=[['NYE 2027 Lucky Draw · Winners'],['Generated',new Date().toLocaleString('th-TH')],[],['#','Prize','Ticket No.','Room No.','Seat','Zone','Guest','Drawn at']];
+  winners.forEach((w,i)=>{ const cur=seats.get(w.seatKey); aoa.push([i+1,w.prizeName,(cur&&cur.ticketNo)||w.ticketNo||'',(cur&&roomOf(cur))||w.roomNo||'',w.seatLabel,w.zone||'',(cur&&cur.name)||w.name||'',new Date(w.at).toLocaleString('th-TH')]); });
+  const ws=XLSX.utils.aoa_to_sheet(aoa); ws['!cols']=[4,40,14,10,8,6,24,20].map(w=>({wch:w})); const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'Winners');
+  try{ const r=await downloads.save({filename:'NYE2027-LuckyDraw-Winners.xlsx',data:new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}); if(r&&r.status==='saved') toast('บันทึก Excel แล้ว'); }catch(e){}
+}
+
+// ================= tabs =================
+function showTab(which){
+  const plan=which==='plan';
+  $('planView').hidden=!plan; $('seatView').hidden=which!=='seat'; $('availView').hidden=which!=='avail'; $('drinkView').hidden=which!=='drink'; $('tabDrink').setAttribute('aria-selected',which==='drink'); if(which==='drink') renderDrinks(); $('drawView').hidden=which!=='draw'; $('tabDraw').setAttribute('aria-selected',which==='draw'); if(which==='draw') renderDraw(); $('reportView').hidden=which!=='report'; $('tabReport').setAttribute('aria-selected',which==='report'); if(which==='report') renderReport();
+  $('tabPlan').setAttribute('aria-selected',plan); $('tabSeat').setAttribute('aria-selected',which==='seat'); $('tabAvail').setAttribute('aria-selected',which==='avail');
+  if(which==='avail') renderAvail();
+  try{localStorage.setItem('nye2027-tab',which);}catch(e){}
+  if(plan) requestAnimationFrame(resize);
+}
+$('tabPlan').onclick=()=>showTab('plan'); $('tabSeat').onclick=()=>showTab('seat'); $('tabAvail').onclick=()=>showTab('avail'); $('tabDrink').onclick=()=>showTab('drink'); $('tabReport').onclick=()=>showTab('report'); $('tabDraw').onclick=()=>showTab('draw');
+let startTab='plan'; try{startTab=localStorage.getItem('nye2027-tab')||'plan';}catch(e){}
+if(location.hash==='#seats') startTab='seat'; if(location.hash==='#remaining') startTab='avail'; if(location.hash==='#drinks') startTab='drink'; if(location.hash==='#report') startTab='report'; if(location.hash==='#draw') startTab='draw'; if(location.hash==='#plan') startTab='plan';
+
+// ================= boot =================
+async function fontsReady(){
+  if(!document.fonts) return;
+  await Promise.race([Promise.all([document.fonts.load('600 40px "Chakra Petch"'),document.fonts.load('500 20px "IBM Plex Sans Thai"')]).catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);
+}
+function localBoot(msg){
+  mode='local'; canWrite=true; canLayout=true; setLive('',msg);
+  let a=null; try{a=JSON.parse(localStorage.getItem(LOCAL)||'null');}catch(e){}
+  items=Array.isArray(a)&&a.length?a:defaults(); rebuildAll(); renderSeatAll();
+  $('tEmpty').textContent='การจองที่นั่งต้องใช้ข้อมูลสด ซึ่งไม่พร้อมใช้งานในมุมมองนี้';
+}
+async function boot(){
+  showTab(startTab); resize(); requestAnimationFrame(loop);
+  await fontsReady();
+  if(!window.claude||!window.claude.use){localBoot('โหมดออฟไลน์ · บันทึกในเครื่องนี้'); return;}
+  const [d,u,dl]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('downloads')]);
+  db=d; user=u;
+  if(dl){$('csvBtn').hidden=false; $('csvBtn').onclick=()=>exportCsv(dl); $('rCsv').hidden=false; $('rCsv').onclick=()=>exportReport(dl); $('rPdf').hidden=false; $('rPdf').onclick=openReportPdf;} dlCap=dl;
+  if(!db){localBoot('ไม่มีข้อมูลสด · บันทึกในเครื่องนี้'); return;}
+  mode='live';
+  if(user){ try{meId=await user.id();}catch(e){} let w=null; try{w=await user.can('data.write');}catch(e){} canWrite=w!==false; let ad=null; try{ad=await user.canEdit();}catch(e){} canLayout=ad!==false; }
+  setLive(canWrite?'on':'ro',canWrite?(canLayout?'ข้อมูลสด · ผู้ดูแล':'ข้อมูลสด · กรอกที่นั่งได้'):'ข้อมูลสด · ดูอย่างเดียว');
+  refreshPlanUI();
+  let firstSeats=true;
+  db.collection('seats').onSnapshot(snap=>{
+    const next=new Map(); snap.docs.forEach(doc=>{const v=doc.data(); if(v&&v.tableId) next.set(doc.id,v);});
+    const t=tableById(selT); const cur=t&&selS?seatKey(t.id,selS):null;
+    const before=cur?seats.get(cur):null, after=cur?next.get(cur):null;
+    seats=next; applySeatsTo3D(); renderSeatAll();
+    if(cur&&!firstSeats&&(before?.updatedAt||null)!==(after?.updatedAt||null)&&(after?.updatedAt||null)!==loadedStamp){
+      if(dirty&&!(after&&after.updatedBy&&after.updatedBy===meId)) $('conflict').hidden=false; else loadForm();
+    }
+    firstSeats=false;
+  },()=>setLive('','การเชื่อมต่อหลุด รีเฟรชหน้าเพื่อเชื่อมต่อใหม่'));
+  db.collection('prizes').onSnapshot(snap=>{ prizes=snap.docs.map(d=>Object.assign({id:d.id},d.data())).filter(p=>p&&p.name).sort((a,b)=>(a.order||0)-(b.order||0)); if(!$('drawView').hidden) renderDraw(); },()=>{});
+  db.collection('winners').onSnapshot(snap=>{ winners=snap.docs.map(d=>Object.assign({id:d.id},d.data())).filter(w=>w&&w.seatKey).sort((a,b)=>(a.at||0)-(b.at||0)); if(!$('drawView').hidden) renderDraw(); },()=>{});
+  if(dl){ $('wXlsx').hidden=false; $('wXlsx').onclick=()=>exportWinners(dl); }
+  db.collection('menu').onSnapshot(snap=>{
+    menu=snap.docs.map(d=>Object.assign({id:d.id},d.data())).filter(m=>m&&m.name).sort((a,b)=>(a.order||0)-(b.order||0));
+    if(!$('dPicker').hidden) renderPicker(); if(!$('drinkView').hidden) renderDrinks(); if(!$('formCard').hidden) renderPkgSelect();
+  },()=>{});
+  db.collection('items').onSnapshot(snap=>{
+    const list=[]; remote=new Map();
+    snap.docs.forEach(doc=>{const v=doc.data(); if(v&&v.type){ remote.set(doc.id,JSON.stringify(v)); list.push(Object.assign({id:doc.id},v)); }});
+    if(!list.length){ $('tEmpty').textContent='ยังไม่มีผังในระบบ ใช้ปุ่ม "นำเข้า" หรือ "รีเซ็ตผัง" ในแท็บผัง 3D เพื่อสร้างผัง'; }
+    applyItems(list);
+  },()=>setLive('','การเชื่อมต่อหลุด รีเฟรชหน้าเพื่อเชื่อมต่อใหม่'));
+}
+boot();
+})();
+</script>
+</body>
+</html>
