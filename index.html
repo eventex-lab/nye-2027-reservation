@@ -1298,7 +1298,7 @@ function renderTable(){
     const s=seats.get(seatKey(t.id,i)); const b=document.createElement('button');
     const nEl=document.createElement('span'); nEl.className='n'; nEl.textContent=i;
     const who=document.createElement('span'); who.className='who'; const sm=document.createElement('small');
-    if(s){who.textContent=s.name+' '; const k=seatKey(t.id,i), mo=mainOf(s), mc=membersOf(k).length; sm.textContent=[typeOf(s),roomOf(s)?'Room '+roomOf(s):'',s.drinkPkg?'Pkg: '+(s.drinkPkg.name.split(' · ')[0]):'',(s.drinks&&s.drinks.length)?`Wine ${fmt(drinkTotal(s.drinks))} ฿`:'',mo?`รวมบิล → ${seatLabel(mo)}`:'',mc?`Main · บิลรวม ${mc+1} ที่ ${fmt(billOf(k))} ฿`:''].filter(Boolean).join(' · ');} else sm.textContent='ว่าง';
+    if(s){who.textContent=s.name+(s.nationality?' ('+s.nationality+')':'')+' '; const k=seatKey(t.id,i), mo=mainOf(s), mc=membersOf(k).length; sm.textContent=[typeOf(s),roomOf(s)?'Room '+roomOf(s):'',s.drinkPkg?'Pkg: '+(s.drinkPkg.name.split(' · ')[0]):'',(s.drinks&&s.drinks.length)?`Wine ${fmt(drinkTotal(s.drinks))} ฿`:'',mo?`รวมบิล → ${seatLabel(mo)}`:'',mc?`Main · บิลรวม ${mc+1} ที่ ${fmt(billOf(k))} ฿`:''].filter(Boolean).join(' · ');} else sm.textContent='ว่าง';
     who.appendChild(sm);
     const p=document.createElement('span'); if(s){p.className='pill'; p.style.background=stOf(s).c; p.textContent=stOf(s).t;}
     b.append(nEl,who,p); b.onclick=()=>{selS=i; loadForm(); renderTable(); $('formCard').scrollIntoView({behavior:'smooth',block:'nearest'});};
