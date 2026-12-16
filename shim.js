@@ -63,7 +63,7 @@
           +'<div style="display:flex;margin-bottom:14px;border-bottom:1px solid #e3e8ee"><button type="button" id="tabIn" style="'+T+'">เข้าสู่ระบบ</button><button type="button" id="tabUp" style="'+T+'">สมัครใช้งาน</button></div>'
           +'<label style="'+L+'" for="nyeEm">อีเมลโรงแรม (@thavornbeachvillage.com)</label><input id="nyeEm" type="email" autocomplete="username" style="'+I+'">'
           +'<label style="'+L+'" for="nyePw" id="lblPw">รหัสผ่าน</label><input id="nyePw" type="password" autocomplete="current-password" style="'+I+'">'
-          +'<div id="upOnly" style="display:none"><label style="'+L+'" for="nyePw2">ยืนยันรหัสผ่าน (อย่างน้อย 8 ตัวอักษร)</label><input id="nyePw2" type="password" autocomplete="new-password" style="'+I+'"><label style="'+L+'" for="nyeInv">รหัสเชิญ (เฉพาะ FB Rsvn / Event ที่ได้รับจากผู้ดูแล)</label><input id="nyeInv" type="password" autocomplete="off" style="'+I+'"></div>'
+          +'<div id="upOnly" style="display:none"><label style="'+L+'" for="nyePw2">ยืนยันรหัสผ่าน (อย่างน้อย 8 ตัวอักษร)</label><input id="nyePw2" type="password" autocomplete="new-password" style="'+I+'"></div>'
           +'<button id="nyeGo" style="width:100%;padding:12px;border:0;border-radius:8px;background:#b8892c;color:#fff;font:600 16px \'IBM Plex Sans Thai\',sans-serif;cursor:pointer">เข้าสู่ระบบ</button><div id="nyeMsg" style="color:#c0392b;font-size:14px;min-height:20px;margin-top:10px" role="alert"></div></form>';
         document.body.appendChild(g);
         var $=function(i){return g.querySelector('#'+i);}; var mode='in';
@@ -75,7 +75,7 @@
           try{
             if(mode==='up'){
               if(pw!==$('nyePw2').value){ msg.textContent='รหัสผ่านทั้งสองช่องไม่ตรงกัน'; return; }
-              try{ await rpc('nye_signup',{p_email:em,p_password:pw,p_invite:$('nyeInv').value}); }catch(x){ var k=String(x&&x.message||x); var hit=Object.keys(ERR).filter(function(c){return k.indexOf(c)>-1;})[0]; msg.textContent=hit?ERR[hit]:'สมัครไม่สำเร็จ ลองใหม่อีกครั้ง'; return; }
+              try{ await rpc('nye_signup',{p_email:em,p_password:pw,p_invite:''}); }catch(x){ var k=String(x&&x.message||x); var hit=Object.keys(ERR).filter(function(c){return k.indexOf(c)>-1;})[0]; msg.textContent=hit?ERR[hit]:'สมัครไม่สำเร็จ ลองใหม่อีกครั้ง'; return; }
             }
             var cred=em?(em+'\n'+pw):pw; var r=await tryLogin(cred);
             if(r){ who=em||''; try{sessionStorage.setItem('nye_who',who);}catch(_){} ok(cred,r); } else { msg.textContent='อีเมลหรือรหัสผ่านไม่ถูกต้อง'; }
