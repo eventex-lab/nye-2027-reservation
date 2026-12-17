@@ -1751,7 +1751,7 @@ function letterBody(main,list){
   ${m.note?`<p class="note"><b>Remarks:</b> ${esc(m.note)}</p>`:''}
   <div class="policy"><b>Booking Policy</b><ul><li>100% advanced payment is required.</li><li>No cancellation. Non-refundable.</li><li>Upon confirmation of payment, all purchases are final and non-refundable, regardless of weather conditions, including rain.</li></ul></div>
   <ul class="terms"><li>Please present this confirmation or your ticket at the event entrance.</li><li>Drink Package prices are net per person. Shots are not permitted under the house spirit package.</li><li>Seating is as assigned above. Please contact our Events team for any changes.</li></ul>
-  <div class="sign"><div>Events Team<br><span>Thavorn Beach Village Resort &amp; Spa</span></div></div>
+  <div class="sign"><div>Guest Signature</div></div>
 </section>
 ${(function(){ const per=5, out=[]; for(let p=0;p<list.length;p+=per) out.push(list.slice(p,p+per)); const nPg=out.length;
   return out.map((chunk,pi)=>`<section class="page tpage">
@@ -1783,7 +1783,7 @@ table{width:100%;border-collapse:collapse}th{text-align:left;font-size:10.5px;te
 .sum{width:300px;margin:10px 0 0 auto}.sum td{border:0;padding:3px 6px}.sum .tot td{border-top:2px solid #15202c;font-weight:700;font-size:15px;padding-top:6px}
 .note{background:#f6f8fa;border-radius:6px;padding:8px 10px}.terms{color:#5b6878;font-size:11.5px;padding-left:18px;margin:10px 0 14px}
 .policy{border:1px solid #e6dcc3;background:#fbf8f1;border-left:4px solid #b8892c;border-radius:6px;padding:8px 12px;margin-top:14px;font-size:12px}.policy b{font-family:"Chakra Petch",sans-serif;letter-spacing:.08em;text-transform:uppercase;font-size:11.5px;color:#15202c}.policy ul{margin:4px 0 0;padding-left:18px}.policy li{margin:1px 0}
-.sign{display:flex;justify-content:flex-end;margin:18px 0 6px}.sign div{border-top:1px solid #9aa3ad;padding-top:6px;min-width:220px;text-align:center}.sign span{font-size:11px;color:#7a8594}
+.sign{display:flex;justify-content:flex-end;margin:40px 0 6px}.sign div{border-top:1px solid #9aa3ad;padding-top:6px;min-width:220px;text-align:center}.sign span{font-size:11px;color:#7a8594}
 .cut{margin:4px 0 12px;font-size:10.5px;color:#7a8594;text-align:center}
 .tpage{break-before:page;page-break-before:always}
 @media screen{.tpage{border-top:2px dashed #cfd6de;margin-top:24px}}
