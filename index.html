@@ -404,7 +404,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
             <option value="stage">เวที</option>
             <option value="fire">ลานโชว์ไฟ</option>
           </select>
-          <button class="btn primary" id="addBtn" style="flex:0 0 auto">+ เพิ่ม</button>
+          <button class="btn primary" id="addBtn" style="flex:0 0 auto">+ Add</button>
         </div>
       </section>
       <section>
@@ -645,33 +645,33 @@ input[type=range]{width:100%;accent-color:var(--accent)}
         <svg class="bd" id="stageBd" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
         <canvas id="confetti"></canvas>
         <div class="st-ev">THE COASTAL MARKET · CARNIVAL NIGHT · LUCKY DRAW</div>
-        <div class="st-prize" id="stPrize">เลือกรางวัลทางขวา<small id="stPrizeSub"></small></div>
+        <div class="st-prize" id="stPrize">Select a prize on the right<small id="stPrizeSub"></small></div>
         <div class="st-roll" id="stRoll">—-—</div>
         <div class="st-name" id="stName"></div>
         <div class="st-seat" id="stSeat"></div>
         <div class="st-btns">
-          <button class="btn go" id="drawBtn">จับรางวัล</button>
-          <button class="btn" id="fsBtn">เต็มจอ</button>
-          <button class="btn" id="sndBtn" aria-pressed="true">เสียง: เปิด</button>
+          <button class="btn go" id="drawBtn">DRAW</button>
+          <button class="btn" id="fsBtn">Full screen</button>
+          <button class="btn" id="sndBtn" aria-pressed="true">Sound: On</button>
         </div>
         <div class="st-pool" id="stPool"></div>
       </section>
       <div class="dpanel">
         <section class="acard">
-          <h2>ผู้มีสิทธิ์ลุ้นรางวัล</h2>
-          <label class="check"><input type="radio" name="dPool" value="seats" checked> ทุกที่นั่งตามหมายเลขโต๊ะ-ที่นั่ง (ทั้งงาน)</label>
-          <label class="check"><input type="radio" name="dPool" value="all"> เฉพาะที่นั่งที่จองและมี Ticket No.</label>
-          <label class="check"><input type="radio" name="dPool" value="paid"> เฉพาะที่ชำระแล้ว</label>
-          <label class="check"><input type="checkbox" id="dExcl" checked> ไม่ให้ผู้ที่ได้รางวัลแล้วถูกจับซ้ำ</label>
+          <h2>Eligible entries</h2>
+          <label class="check"><input type="radio" name="dPool" value="seats" checked> All seats by Table-Seat number (whole event)</label>
+          <label class="check"><input type="radio" name="dPool" value="all"> Booked seats with a Ticket No. only</label>
+          <label class="check"><input type="radio" name="dPool" value="paid"> Paid seats only</label>
+          <label class="check"><input type="checkbox" id="dExcl" checked> Exclude previous winners from re-draws</label>
           <div class="dtag" id="dPoolInfo"></div>
         </section>
         <section class="acard">
-          <h2>รางวัล</h2>
+          <h2>Prizes</h2>
           <div id="prizeList"></div>
-          <div class="padd" id="prizeAdd"><input id="pName" placeholder="ชื่อรางวัล เช่น Voucher ห้องพัก 1 คืน" maxlength="80"><input id="pQty" type="number" min="1" max="450" value="1" aria-label="จำนวน"><button class="btn" id="pAddBtn">+ เพิ่ม</button></div>
+          <div class="padd" id="prizeAdd"><input id="pName" placeholder="Prize name, e.g. 1-night room voucher" maxlength="80"><input id="pQty" type="number" min="1" max="450" value="1" aria-label="Quantity"><button class="btn" id="pAddBtn">+ Add</button></div>
         </section>
         <section class="acard">
-          <div class="rhead"><h2>ผู้โชคดี</h2><span class="dtag" id="wCount"></span><button class="btn" id="wXlsx" hidden>Excel</button></div>
+          <div class="rhead"><h2>Winners</h2><span class="dtag" id="wCount"></span><button class="btn" id="wXlsx" hidden>Excel</button></div>
           <div class="wlist" id="winList"></div>
         </section>
       </div>
@@ -1681,13 +1681,13 @@ async function exportReport(downloads){
   const {sheets}=reportSheets(); const wb=XLSX.utils.book_new();
   for(const sh of sheets){ const ws=XLSX.utils.aoa_to_sheet(sh.aoa); ws['!cols']=sh.cols.map(w=>({wch:w})); XLSX.utils.book_append_sheet(wb,ws,sh.name.slice(0,31)); }
   const buf=XLSX.write(wb,{bookType:'xlsx',type:'array'});
-  try{ const r=await downloads.save({filename:'NYE2027-Report.xlsx',data:new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}); if(r&&r.status==='saved') toast('บันทึก Excel แล้ว'); }
+  try{ const r=await downloads.save({filename:'NYE2027-Report.xlsx',data:new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}); if(r&&r.status==='saved') toast('Excel saved'); }
   catch(e){ if(e&&e.code==='unavailable') $('rCsv').hidden=true; }
 }
 function reportDoc(){
   const {sheets,stamp}=reportSheets();
   const num=v=>typeof v==='number';
-  const tbl=(rows,head)=>`<table><thead><tr>${head.map((h,i)=>`<th${i&&num(rows[0]&&rows[0][i])?' class="n"':''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr${r[0]==='Total'?' class="tot"':''}>${r.map(v=>`<td${num(v)?' class="n"':String(v).length>22?' class="w"':''}>${num(v)?fmt(v):esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const tbl=(rows,head)=>`<table><thead><tr>${head.map((h,i)=>`<th${i&&num(rows[0]&&rows[0][i])?' class="n"':''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr${r[0]==='Total'?' class="tot"':''}>${r.map((v,j)=>`<td${head[j]==='Note'?' class="note"':num(v)?' class="n"':String(v).length>22?' class="w"':''}>${num(v)?fmt(v):esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const sec=(aoa)=>{ // split an aoa into titled blocks separated by blank rows
     const out=[]; let cur=null;
     for(const r of aoa.slice(3)){ if(!r.length){cur=null; continue;} if(r.length===1&&!cur){out.push({title:r[0],head:null,rows:[]}); cur=out[out.length-1]; continue;} if(!cur){cur={title:'',head:r,rows:[]}; out.push(cur); continue;} if(!cur.head){cur.head=r; continue;} cur.rows.push(r); }
@@ -1695,12 +1695,12 @@ function reportDoc(){
   };
   const pages=sheets.map((sh,i)=>`<section class="page"><header><div class="brand">THAVORN BEACH VILLAGE<br><span>RESORT &amp; SPA · PHUKET</span></div><div class="doc">NYE 2027 BOOKING REPORT<br><span>${esc(sh.aoa[0][0])} · ${esc(stamp)}</span></div></header>${i===0?sec(sh.aoa):`<h3>Bookings</h3>`+sec(sh.aoa)}</section>`).join('');
   const css=`*{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Thai",system-ui,sans-serif;color:#1a2230;font-size:11px;background:#fff}
-.page{padding:20px 14px;width:1120px}.page+.page{border-top:2px dashed #cfd6de;margin-top:20px}
+.page{padding:20px 14px;width:1260px}.page+.page{border-top:2px dashed #cfd6de;margin-top:20px}
 header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double #b8892c;padding-bottom:8px;margin-bottom:10px}
 .brand{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:17px;letter-spacing:.06em;line-height:1.1}.brand span{font-size:10px;letter-spacing:.2em;color:#b8892c}
 .doc{text-align:right;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em}.doc span{font-family:"IBM Plex Sans Thai";font-weight:400;font-size:11px;letter-spacing:0;color:#5b6878}
 h3{font-family:"Chakra Petch",sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:14px 0 5px}
-table{width:100%;border-collapse:collapse}th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:#5b6878;border-bottom:1px solid #9aa3ad;padding:4px 5px;background:#f7f3ea}td{border-bottom:1px solid #e6e9ee;padding:4px 5px;vertical-align:top;white-space:nowrap}td.w{white-space:normal;min-width:140px}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tr.tot td{font-weight:700;border-top:1.5px solid #15202c}`;
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:#5b6878;border-bottom:1px solid #9aa3ad;padding:4px 5px;background:#f7f3ea}td{border-bottom:1px solid #e6e9ee;padding:4px 5px;vertical-align:top;white-space:nowrap}td.w{white-space:normal;min-width:120px;max-width:190px}td.note{white-space:normal;overflow-wrap:anywhere;min-width:230px;max-width:320px;color:#33404f;font-size:10.5px;line-height:1.35}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tr.tot td{font-weight:700;border-top:1.5px solid #15202c}`;
   return `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap"><style>${css}</style></head><body>${pages}</body></html>`;
 }
 function openReportPdf(){
@@ -1825,10 +1825,11 @@ async function framePdf(filename,opt){
       const ratio=c.height/c.width;
       if(opt.slice&&PW*ratio>PH){
         const slicePx=Math.floor(c.width*PH/PW);
-        for(let y=0;y<c.height;y+=slicePx){
-          const hpx=Math.min(slicePx,c.height-y); const part=document.createElement('canvas'); part.width=c.width; part.height=hpx;
+        const k=c.width/el.getBoundingClientRect().width, top0=el.getBoundingClientRect().top; const cuts=[...el.querySelectorAll('tr')].map(r=>Math.round((r.getBoundingClientRect().bottom-top0)*k)).filter(v=>v>0).sort((a,b)=>a-b);
+        for(let y=0;y<c.height;){
+          let hpx=Math.min(slicePx,c.height-y); if(y+hpx<c.height){ let best=0; for(const v of cuts){ if(v>y+40&&v<=y+slicePx) best=v; } if(best) hpx=best-y; } const part=document.createElement('canvas'); part.width=c.width; part.height=hpx;
           const g=part.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,part.width,hpx); g.drawImage(c,0,y,c.width,hpx,0,0,c.width,hpx);
-          add(part,PW,PW*hpx/c.width);
+          add(part,PW,PW*hpx/c.width); y+=hpx;
         }
       } else { let w=PW, h=PW*ratio; if(h>PH){h=PH; w=PH/ratio;} add(c,w,h); }
     }
@@ -1900,62 +1901,62 @@ const prizeLeft=p=>p.id==='general'?9999:Math.max(0,(+p.qty||1)-winners.filter(w
 const activePrize=()=>prizes.find(x=>x.id===curPrize)||(prizes.length?null:GENERAL);
 function renderDraw(){
   const pool=drawPool();
-  $('stPool').textContent=`ที่นั่งที่มีสิทธิ์ลุ้น ${pool.length} ที่ · จับไปแล้ว ${winners.length} รางวัล`;
-  $('dPoolInfo').textContent=`ตอนนี้มี ${pool.length} ที่นั่งในกล่องจับรางวัล (ทั้งงาน ${tablesOf().reduce((a,t)=>a+(t.seats||10),0)} ที่ · จองแล้ว ${validEntries().length} ที่)`;
+  $('stPool').textContent=`${pool.length} eligible seats · ${winners.length} prizes drawn`;
+  $('dPoolInfo').textContent=`${pool.length} seats in the draw box (whole event ${tablesOf().reduce((a,t)=>a+(t.seats||10),0)} seats · ${validEntries().length} booked)`;
   if(curPrize&&!prizes.some(p=>p.id===curPrize)) curPrize=null;
   if(!curPrize){ const nx=prizes.find(p=>prizeLeft(p)>0); curPrize=nx?nx.id:null; }
   const L=$('prizeList'); L.textContent='';
-  if(!prizes.length) L.appendChild(mk('div','dnone','ยังไม่มีรางวัล เพิ่มรางวัลด้านล่าง'));
+  if(!prizes.length) L.appendChild(mk('div','dnone','No prizes yet. Add one below.'));
   for(const p of prizes){
     const left=prizeLeft(p), used=(+p.qty||1)-left;
     if(editPrize&&editPrize.id===p.id){
       const r=mk('div','pedit');
-      const n=mk('input'); n.value=editPrize.name; n.maxLength=160; n.setAttribute('aria-label','ชื่อรางวัล'); n.oninput=()=>editPrize.name=n.value;
-      const q=mk('input'); q.type='number'; q.min=Math.max(1,used); q.max=450; q.value=editPrize.qty; q.setAttribute('aria-label','จำนวน'); q.oninput=()=>editPrize.qty=q.value;
-      const sv=mk('button','btn primary','บันทึก'); sv.type='button';
+      const n=mk('input'); n.value=editPrize.name; n.maxLength=160; n.setAttribute('aria-label','Prize name'); n.oninput=()=>editPrize.name=n.value;
+      const q=mk('input'); q.type='number'; q.min=Math.max(1,used); q.max=450; q.value=editPrize.qty; q.setAttribute('aria-label','Quantity'); q.oninput=()=>editPrize.qty=q.value;
+      const sv=mk('button','btn primary','Save'); sv.type='button';
       sv.onclick=async()=>{ const name=editPrize.name.trim(), qty=Math.max(1,used,Math.min(450,+editPrize.qty||1)); if(!name){n.focus(); return;}
-        sv.disabled=true; try{ await db.doc('prizes/'+p.id).update({name,qty}); editPrize=null; toast('แก้ไขรางวัลแล้ว'); renderDraw(); }catch(err){ sv.disabled=false; writeError(err);} };
-      const cc=mk('button','btn','ยกเลิก'); cc.type='button'; cc.onclick=()=>{editPrize=null; renderDraw();};
+        sv.disabled=true; try{ await db.doc('prizes/'+p.id).update({name,qty}); editPrize=null; toast('Prize updated'); renderDraw(); }catch(err){ sv.disabled=false; writeError(err);} };
+      const cc=mk('button','btn','Cancel'); cc.type='button'; cc.onclick=()=>{editPrize=null; renderDraw();};
       n.onkeydown=q.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault(); sv.click();} if(e.key==='Escape'){cc.click();} };
-      const row2=mk('div','pedit-row'); row2.append(mk('span','dtag','จำนวน'),q,cc,sv);
-      r.append(n,row2); if(used) r.appendChild(mk('div','dtag',`จับไปแล้ว ${used} รางวัล · ลดจำนวนต่ำกว่านี้ไม่ได้`)); L.appendChild(r);
+      const row2=mk('div','pedit-row'); row2.append(mk('span','dtag','Qty'),q,cc,sv);
+      r.append(n,row2); if(used) r.appendChild(mk('div','dtag',`${used} already drawn · quantity cannot go lower`)); L.appendChild(r);
       if(!editPrize.focused){ editPrize.focused=true; setTimeout(()=>n.focus(),0); }
       continue;
     }
     const r=mk('label','prow'); if(p.id===curPrize) r.setAttribute('aria-current','true');
     const rb=mk('input'); rb.type='radio'; rb.name='dPrize'; rb.checked=p.id===curPrize; rb.onchange=()=>{curPrize=p.id; renderDraw();};
-    const ed=mk('button','ebtn','แก้ไข'); ed.type='button'; ed.title='แก้ไขชื่อและจำนวน'; ed.disabled=!canWrite;
+    const ed=mk('button','ebtn','Edit'); ed.type='button'; ed.title='Edit name and quantity'; ed.disabled=!canWrite;
     ed.onclick=e=>{e.preventDefault(); editPrize={id:p.id,name:p.name,qty:p.qty||1}; renderDraw();};
-    const x=mk('button','xbtn','✕'); x.type='button'; x.title='ลบรางวัล'; x.setAttribute('aria-label','ลบรางวัล '+p.name); x.disabled=!canWrite;
+    const x=mk('button','xbtn','✕'); x.type='button'; x.title='Delete prize'; x.setAttribute('aria-label','Delete prize '+p.name); x.disabled=!canWrite;
     x.onclick=async e=>{ e.preventDefault();
-      if(x.dataset.arm!=='1'){ x.dataset.arm='1'; x.textContent='ลบ?'; x.classList.add('arm'); toast(used?`ลบ "${p.name}" ? (รายชื่อผู้โชคดีที่ได้รางวัลนี้ยังอยู่) กดอีกครั้งเพื่อยืนยัน`:`กดอีกครั้งเพื่อลบ "${p.name}"`); setTimeout(()=>{x.dataset.arm=''; x.textContent='✕'; x.classList.remove('arm');},3500); return; }
-      try{await db.doc('prizes/'+p.id).delete(); toast('ลบรางวัลแล้ว');}catch(err){writeError(err);} };
-    r.append(rb,mk('span','',p.name),mk('span','left',`เหลือ ${left}/${p.qty||1}`),ed,x); L.appendChild(r);
+      if(x.dataset.arm!=='1'){ x.dataset.arm='1'; x.textContent='Delete?'; x.classList.add('arm'); toast(used?`Delete "${p.name}"? (its winners stay in the list) Tap again to confirm`:`Tap again to delete "${p.name}"`); setTimeout(()=>{x.dataset.arm=''; x.textContent='✕'; x.classList.remove('arm');},3500); return; }
+      try{await db.doc('prizes/'+p.id).delete(); toast('Prize deleted');}catch(err){writeError(err);} };
+    r.append(rb,mk('span','',p.name),mk('span','left',`${left}/${p.qty||1} left`),ed,x); L.appendChild(r);
   }
   $('prizeAdd').hidden=!canWrite||!db;
   const p=activePrize();
-  if(!drawing){ $('stPrize').firstChild.textContent=p?p.name:'รางวัลครบทุกรายการแล้ว'; $('stPrizeSub').textContent=p?(p.id==='general'?'ยังไม่ได้ตั้งรางวัล · จับแบบทั่วไป':`รางวัลที่ ${p.qty-prizeLeft(p)+1} จาก ${p.qty}`):'เพิ่มรางวัลใหม่ทางขวาเพื่อจับต่อ'; }
+  if(!drawing){ $('stPrize').firstChild.textContent=p?p.name:'All prizes have been drawn'; $('stPrizeSub').textContent=p?(p.id==='general'?'No prize set · general draw':`Prize ${p.qty-prizeLeft(p)+1} of ${p.qty}`):'Add a new prize on the right to continue'; }
   $('drawBtn').disabled=drawing;
-  $('drawBtn').dataset.why=!db?'ยังเชื่อมต่อฐานข้อมูลไม่ได้ ลองรีเฟรชหน้า':!canWrite?'บัญชีนี้ดูได้อย่างเดียว ขอสิทธิ์ Contributor':!p?'รางวัลครบแล้ว เพิ่มรางวัลใหม่ก่อน':!pool.length?'ไม่มีที่นั่งเหลือให้จับ ลองเปลี่ยนเงื่อนไขผู้มีสิทธิ์':'';
+  $('drawBtn').dataset.why=!db?'Database not connected yet. Please refresh.':!canWrite?'This account is view-only.':!p?'All prizes drawn. Add a new prize first.':!pool.length?'No seats left to draw. Try changing the eligibility rule.':'';
   const W=$('winList'); W.textContent='';
-  if(!winners.length) W.appendChild(mk('div','dnone','ยังไม่มีผู้โชคดี'));
+  if(!winners.length) W.appendChild(mk('div','dnone','No winners yet'));
   for(const w of winners.slice().reverse()){
     const r=mk('div','wrow'); const a=mk('div'); const cur=seats.get(w.seatKey); const tk=(cur&&cur.ticketNo)||w.ticketNo||''; const rm=(cur&&roomOf(cur))||w.roomNo||'';
-    a.appendChild(mk('b','',tk||'ไม่มี Ticket')); a.append(` · Room ${rm||'—'} · Seat ${w.seatLabel}`); a.appendChild(mk('small','',[w.prizeName,(cur&&cur.name)||w.name].filter(Boolean).join(' · ')));
-    const x=mk('button','btn danger','สละสิทธิ์'); x.title='ยกเลิกผู้โชคดีคนนี้ แล้วจับรางวัลนี้ใหม่ได้'; x.disabled=!canWrite;
-    x.onclick=async()=>{ if(x.dataset.arm!=='1'){x.dataset.arm='1'; x.textContent='ยืนยัน?'; setTimeout(()=>{x.dataset.arm=''; x.textContent='สละสิทธิ์';},3000); return;} try{await db.doc('winners/'+w.id).delete(); toast(`ยกเลิก ${w.seatLabel} แล้ว จับรางวัลนี้ใหม่ได้`);}catch(err){writeError(err);} };
+    a.appendChild(mk('b','',tk||'No ticket')); a.append(` · Room ${rm||'—'} · Seat ${w.seatLabel}`); a.appendChild(mk('small','',[w.prizeName,(cur&&cur.name)||w.name].filter(Boolean).join(' · ')));
+    const x=mk('button','btn danger','Forfeit'); x.title='Remove this winner and draw this prize again'; x.disabled=!canWrite;
+    x.onclick=async()=>{ if(x.dataset.arm!=='1'){x.dataset.arm='1'; x.textContent='Confirm?'; setTimeout(()=>{x.dataset.arm=''; x.textContent='Forfeit';},3000); return;} try{await db.doc('winners/'+w.id).delete(); toast(`${w.seatLabel} removed. You can draw this prize again.`);}catch(err){writeError(err);} };
     r.append(a,x); W.appendChild(r);
   }
-  $('wCount').textContent=winners.length?`${winners.length} ท่าน`:'';
+  $('wCount').textContent=winners.length?`${winners.length} winners`:'';
 }
 document.querySelectorAll('input[name=dPool]').forEach(r=>r.onchange=renderDraw); $('dExcl').onchange=renderDraw;
 $('pAddBtn').onclick=async()=>{
   const name=$('pName').value.trim(), qty=Math.max(1,Math.min(450,+$('pQty').value||1)); if(!name){$('pName').focus(); return;}
-  try{ await db.collection('prizes').add({name,qty,order:Date.now()}); $('pName').value=''; $('pQty').value=1; toast('เพิ่มรางวัลแล้ว'); }catch(err){writeError(err);}
+  try{ await db.collection('prizes').add({name,qty,order:Date.now()}); $('pName').value=''; $('pQty').value=1; toast('Prize added'); }catch(err){writeError(err);}
 };
 $('pName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(); $('pAddBtn').click();}});
-$('fsBtn').onclick=()=>{ const st=$('stage'); if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});} else if(st.requestFullscreen){ st.requestFullscreen().catch(()=>toast('เปิดเต็มจอไม่ได้ในมุมมองนี้')); } else toast('เปิดเต็มจอไม่ได้ในมุมมองนี้'); };
-document.addEventListener('fullscreenchange',()=>{$('fsBtn').textContent=document.fullscreenElement?'ออกจากเต็มจอ':'เต็มจอ'; sizeConfetti();});
+$('fsBtn').onclick=()=>{ const st=$('stage'); if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});} else if(st.requestFullscreen){ st.requestFullscreen().catch(()=>toast('Full screen is not available in this view')); } else toast('Full screen is not available in this view'); };
+document.addEventListener('fullscreenchange',()=>{$('fsBtn').textContent=document.fullscreenElement?'Exit full screen':'Full screen'; sizeConfetti();});
 $('drawBtn').onclick=async()=>{
   if(drawing) return; if($('drawBtn').dataset.why){toast($('drawBtn').dataset.why); return;}
   const p=activePrize(); const pool=drawPool(); if(!p||!pool.length) return;
@@ -1963,18 +1964,18 @@ $('drawBtn').onclick=async()=>{
   const win=pool[rnd(pool.length)]; const t=win.t;
   const rec={ticketNo:(win.s&&win.s.ticketNo)||'',seatKey:win.k,seatLabel:`${t.label}-${win.n}`,table:t.label,seatNo:win.n,name:(win.s&&win.s.name)||'',roomNo:(win.s&&roomOf(win.s))||'',zone:t?zoneOf(t):'',prizeId:p.id,prizeName:p.name,at:Date.now()}; if(meId) rec.by=meId;
   try{ await db.collection('winners').add(rec); }catch(err){ drawing=false; writeError(err); renderDraw(); return; }
-  $('stPrize').firstChild.textContent=p.name; $('stPrizeSub').textContent='กำลังจับรางวัล…'; $('stName').textContent=''; $('stSeat').textContent='';
+  $('stPrize').firstChild.textContent=p.name; $('stPrizeSub').textContent='Drawing…'; $('stName').textContent=''; $('stSeat').textContent='';
   const roll=$('stRoll'); roll.classList.add('spin'); sfx.start();
   const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   const steps=reduce?1:42; let i=0;
   await new Promise(res=>{ (function tick(){ i++; {const r=pool[rnd(pool.length)]; roll.textContent=`${r.t.label}-${r.n}`; sfx.tick();} if(i>=steps){res(); return;} setTimeout(tick,40+Math.pow(i/steps,3)*360); })(); });
-  roll.classList.remove('spin'); roll.textContent=rec.seatLabel; $('stName').textContent=rec.name||''; $('stSeat').textContent=[rec.ticketNo,rec.roomNo?'ROOM '+rec.roomNo:'','SEAT '+rec.seatLabel,rec.zone?'ZONE '+rec.zone:''].filter(Boolean).join(' · '); $('stPrizeSub').textContent='ขอแสดงความยินดี!';
+  roll.classList.remove('spin'); roll.textContent=rec.seatLabel; $('stName').textContent=rec.name||''; $('stSeat').textContent=[rec.ticketNo,rec.roomNo?'ROOM '+rec.roomNo:'','SEAT '+rec.seatLabel,rec.zone?'ZONE '+rec.zone:''].filter(Boolean).join(' · '); $('stPrizeSub').textContent='Congratulations!';
   sfx.stop(); sfx.fanfare(); confetti(); drawing=false; setTimeout(renderDraw,2500);
 };
 // ---- sound (Web Audio, no files) ----
 const sfx=(function(){
   let ctx=null, roll=null, on=true; try{ on=localStorage.getItem('nye-draw-sound')!=='off'; }catch(e){}
-  const btn=$('sndBtn'); const paint=()=>{btn.textContent='เสียง: '+(on?'เปิด':'ปิด'); btn.setAttribute('aria-pressed',on);}; paint();
+  const btn=$('sndBtn'); const paint=()=>{btn.textContent='Sound: '+(on?'On':'Off'); btn.setAttribute('aria-pressed',on);}; paint();
   btn.onclick=()=>{on=!on; try{localStorage.setItem('nye-draw-sound',on?'on':'off');}catch(e){} paint(); if(!on) stop();};
   function ac(){ if(!on) return null; try{ if(!ctx) ctx=new (window.AudioContext||window.webkitAudioContext)(); if(ctx.state==='suspended') ctx.resume(); }catch(e){ ctx=null; } return ctx; }
   function noise(c,sec){ const b=c.createBuffer(1,c.sampleRate*sec,c.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; return b; }
@@ -2045,7 +2046,7 @@ async function exportWinners(downloads){
   const aoa=[['NYE 2027 Lucky Draw · Winners'],['Generated',new Date().toLocaleString('th-TH')],[],['#','Prize','Ticket No.','Room No.','Seat','Zone','Guest','Drawn at']];
   winners.forEach((w,i)=>{ const cur=seats.get(w.seatKey); aoa.push([i+1,w.prizeName,(cur&&cur.ticketNo)||w.ticketNo||'',(cur&&roomOf(cur))||w.roomNo||'',w.seatLabel,w.zone||'',(cur&&cur.name)||w.name||'',new Date(w.at).toLocaleString('th-TH')]); });
   const ws=XLSX.utils.aoa_to_sheet(aoa); ws['!cols']=[4,40,14,10,8,6,24,20].map(w=>({wch:w})); const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'Winners');
-  try{ const r=await downloads.save({filename:'NYE2027-LuckyDraw-Winners.xlsx',data:new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}); if(r&&r.status==='saved') toast('บันทึก Excel แล้ว'); }catch(e){}
+  try{ const r=await downloads.save({filename:'NYE2027-LuckyDraw-Winners.xlsx',data:new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}); if(r&&r.status==='saved') toast('Excel saved'); }catch(e){}
 }
 
 // ================= tabs =================
