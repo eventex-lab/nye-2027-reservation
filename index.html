@@ -354,6 +354,13 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .pillx{font-size:11px;border-radius:999px;padding:1px 8px;white-space:nowrap;border:1px solid}
 .pillx.paid{border-color:var(--paid);color:var(--paid)}
 .pillx.unpaid{border-color:var(--res);color:var(--res)}
+.vipstar{color:#e0a82e;font-weight:700}
+.vipbox{margin-top:6px;padding:8px 10px;border:1px solid #e0a82e;border-radius:10px;background:rgba(224,168,46,.12);font-size:12.5px;line-height:1.45}
+.vipbox b{color:#e0a82e}.vipbox .vk{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.vipbox button{font-size:11px;padding:2px 8px}
+.pillx.vipno{border-color:#c0392b;color:#c0392b}.pillx.vipyes{border-color:var(--paid);color:var(--paid)}
+.viptools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}.viptools input{min-width:220px}
+
 .tbl2 td.wrap{white-space:normal;min-width:160px}
 .tbl2 td,.tbl2 th{white-space:nowrap}
 @media (max-width:760px){.ahero{grid-template-columns:repeat(2,minmax(0,1fr))} #availView,#drinkView,#reportView,#drawView{overflow:visible}}
@@ -533,12 +540,13 @@ input[type=range]{width:100%;accent-color:var(--accent)}
               <div class="field"><label for="fTicket">Ticket No. (อัตโนมัติ)</label><input id="fTicket" readonly placeholder="สร้างเมื่อกดบันทึก" style="font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.04em"></div>
             </div>
             <div class="row">
-              <div class="field"><label for="fRoom">Room No.</label><input id="fRoom" maxlength="20"></div>
+              <div class="field"><label for="fRoom">Room No.</label><input id="fRoom" maxlength="20" list="vipRoomList"><datalist id="vipRoomList"></datalist></div>
               <div class="field"><label for="fBookBy">Book by</label><input id="fBookBy" maxlength="60"></div>
             </div>
             <div class="row">
               <div class="field"><label for="fNat">Nationality (สัญชาติ)</label><input id="fNat" maxlength="40" placeholder="เช่น Thai, Russian, Chinese"></div>
             </div>
+            <div class="vipbox" id="fVip" hidden></div>
             <div class="field"><label>Status</label>
               <div class="sseg" id="fStatus">
                 <button type="button" data-s="reserved"><i style="background:var(--res)"></i>ยังไม่ชำระ</button>
@@ -629,6 +637,11 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       <section class="acard">
         <h2>สรุปทุกโซน</h2>
         <div class="scroll"><table class="tbl2"><thead><tr><th>โซน</th><th class="n">โต๊ะ</th><th class="n">ที่นั่ง</th><th class="n">จองแล้ว</th><th class="n">Adult</th><th class="n">Child</th><th class="n">Infant</th><th class="n">ชำระแล้ว</th><th class="n">ยังไม่ชำระ</th><th class="n">Drink Package (ท่าน)</th><th class="n">Drink Package (฿)</th><th class="n">Wine (ขวด)</th><th class="n">Wine (฿)</th></tr></thead><tbody id="rZoneSum"></tbody><tfoot id="rZoneFoot"></tfoot></table></div>
+      </section>
+      <section class="acard" id="rVip">
+        <h2>★ VIP In-House วันนี้ · เทียบกับการจอง</h2>
+        <div class="viptools"><input id="rVipQ" placeholder="ค้นหา ห้อง / ชื่อ / VIP Level"><select id="rVipOnly"><option value="">ทั้งหมด</option><option value="yes">จองแล้ว</option><option value="no">ยังไม่จอง</option></select><span class="dtag" id="rVipSum"></span></div>
+        <div class="scroll"><table class="tbl2"><thead><tr><th>Room No.</th><th>VIP Guest(s)</th><th>VIP Level</th><th>Nationality</th><th>Stay period</th><th>Status</th><th>ที่นั่งที่จอง</th></tr></thead><tbody id="rVipBody"></tbody></table></div>
       </section>
       <div id="rZones" class="awrap" style="max-width:none;margin:0"></div>
     </div>
@@ -1328,7 +1341,7 @@ function renderTable(){
     const s=seats.get(seatKey(t.id,i)); const b=document.createElement('button');
     const nEl=document.createElement('span'); nEl.className='n'; nEl.textContent=i;
     const who=document.createElement('span'); who.className='who'; const sm=document.createElement('small');
-    if(s){who.textContent=s.name+(s.nationality?' ('+s.nationality+')':'')+' '; const k=seatKey(t.id,i), mo=mainOf(s), mc=membersOf(k).length; sm.textContent=[typeOf(s),roomOf(s)?'Room '+roomOf(s):'',s.drinkPkg?'Pkg: '+(s.drinkPkg.name.split(' · ')[0]):'',(s.drinks&&s.drinks.length)?`Wine ${fmt(drinkTotal(s.drinks))} ฿`:'',mo?`รวมบิล → ${seatLabel(mo)}`:'',mc?`Main · บิลรวม ${mc+1} ที่ ${fmt(billOf(k))} ฿`:''].filter(Boolean).join(' · ');} else sm.textContent='ว่าง';
+    if(s){who.textContent=''; if(vipOf(s).length) who.appendChild(mk('span','vipstar','\u2605 ')); who.appendChild(document.createTextNode(s.name+(s.nationality?' ('+s.nationality+')':'')+' ')); const k=seatKey(t.id,i), mo=mainOf(s), mc=membersOf(k).length; sm.textContent=[typeOf(s),roomOf(s)?'Room '+roomOf(s):'',vipLevel(s)?'VIP: '+vipLevel(s):'',s.drinkPkg?'Pkg: '+(s.drinkPkg.name.split(' · ')[0]):'',(s.drinks&&s.drinks.length)?`Wine ${fmt(drinkTotal(s.drinks))} ฿`:'',mo?`รวมบิล → ${seatLabel(mo)}`:'',mc?`Main · บิลรวม ${mc+1} ที่ ${fmt(billOf(k))} ฿`:''].filter(Boolean).join(' · ');} else sm.textContent='ว่าง';
     who.appendChild(sm);
     const p=document.createElement('span'); if(s){p.className='pill'; p.style.background=stOf(s).c; p.textContent=stOf(s).t;}
     b.append(nEl,who,p); b.onclick=()=>{selS=i; loadForm(); renderTable(); $('formCard').scrollIntoView({behavior:'smooth',block:'nearest'});};
@@ -1345,7 +1358,7 @@ async function loadForm(){
   $('formCard').hidden=false;
   const s=seats.get(seatKey(t.id,selS));
   $('fTitle').textContent=`โต๊ะ ${t.label} · ที่นั่ง ${selS}`;
-  $('fName').value=s?.name||''; $('fType').value=s?typeOf(s):'Adult'; $('fTicket').value=s?.ticketNo||''; $('fRoom').value=roomOf(s); $('fBookBy').value=s?.bookBy||''; $('fNat').value=s?.nationality||''; $('fNote').value=s?.note||'';
+  $('fName').value=s?.name||''; $('fType').value=s?typeOf(s):'Adult'; $('fTicket').value=s?.ticketNo||''; $('fRoom').value=roomOf(s); $('fBookBy').value=s?.bookBy||''; $('fNat').value=s?.nationality||''; $('fNote').value=s?.note||''; renderVipHint();
   setStatus(isPaid(s)?'paid':'reserved'); $('billPicker').hidden=true; $('billQ').value=''; loadedStamp=s?.updatedAt||null; $('clearBtn').hidden=!s;
   formDrinks=(s?.drinks||[]).map(d=>({id:d.id,name:d.name,price:+d.price||0,qty:+d.qty||1})); formPkg=s&&s.drinkPkg?{id:s.drinkPkg.id,name:s.drinkPkg.name,price:+s.drinkPkg.price||0}:null; renderPkgSelect(); $('fPkgD').disabled=!canWrite; $('dPicker').hidden=true; renderDrinkLines(); $('dAddBtn').disabled=!canWrite;
   ['fName','fType','fTicket','fRoom','fBookBy','fNat','fNote','saveBtn','clearBtn'].forEach(id=>$(id).disabled=!canWrite);
@@ -1357,6 +1370,7 @@ async function loadForm(){
   $('fMeta').textContent=`แก้ไขล่าสุด ${when}${who?' โดย '+who:''}`;
 }
 ['fName','fType','fRoom','fBookBy','fNat','fNote'].forEach(id=>$(id).addEventListener('input',()=>dirty=true));
+$('fRoom').addEventListener('input',renderVipHint);
 $('reloadSeat').onclick=()=>loadForm();
 let saving=false;
 $('form').addEventListener('submit',async e=>{
@@ -1397,6 +1411,41 @@ function renderStats(){
 $('q').addEventListener('input',()=>{renderMap(); renderResults();});
 $('q').addEventListener('focus',renderResults);
 document.addEventListener('click',e=>{if(!e.target.closest('.search')) $('results').hidden=true;});
+
+// ================= VIP (from VIP REPORT, live) =================
+let vips=[];
+const vipRooms=s=>(String(roomOf(s)||'').match(/\d{3,4}/g)||[]);
+function vipOf(s){ if(!s||!vips.length) return []; const rs=vipRooms(s); if(!rs.length) return []; return vips.filter(v=>v.room&&rs.includes(String(v.room))); }
+const vipLevel=s=>[...new Set(vipOf(s).map(v=>v.level))].join(' / ');
+const vipName=s=>(vipOf(s).length?'\u2605 ':'')+(s&&s.name||'');
+const vipGuests=v=>[v.guest1,v.guest2].filter(Boolean).join(' & ');
+function vipBooked(v){ const out=[]; for(const [k,s] of seats){ if(v.room&&vipRooms(s).includes(String(v.room))) out.push({k,s}); } return out.sort((a,b)=>seatLabel(a.k).localeCompare(seatLabel(b.k),undefined,{numeric:true})); }
+function renderVipHint(){
+  const box=$('fVip'); if(!box) return; const fake={roomNo:$('fRoom').value}; const m=vipOf(fake);
+  if(!m.length){ box.hidden=true; box.textContent=''; return; }
+  box.hidden=false; box.textContent='';
+  for(const v of m){ const d=mk('div','vk'); const a=mk('div'); a.append(mk('b','','\u2605 VIP · '+v.level),document.createElement('br'),document.createTextNode(`Room ${v.room} · ${vipGuests(v)} · ${v.nationality||''} · ${v.stay||''}${v.arrival?' · Arrival today':''}`)); d.appendChild(a);
+    if(!$('fNat').disabled){ const bt=mk('button','btn','ใช้ข้อมูลนี้'); bt.type='button'; bt.onclick=()=>{ if(!$('fName').value.trim()) $('fName').value=v.guest1.replace(/^(Mr|Ms|Mrs|Miss|Dr)\.?\s+/,''); if(!$('fNat').value.trim()) $('fNat').value=v.nationality||''; dirty=true; }; d.appendChild(bt); }
+    box.appendChild(d); }
+}
+function renderVipList(){
+  const T=$('rVipBody'); if(!T) return; T.textContent=''; const q=($('rVipQ').value||'').trim().toLowerCase(); const only=$('rVipOnly').value;
+  let nB=0; const rows=vips.map(v=>({v,b:vipBooked(v)}));
+  rows.forEach(r=>{ if(r.b.length) nB++; });
+  $('rVipSum').textContent=`VIP ทั้งหมด ${vips.length} ห้อง · จองแล้ว ${nB} · ยังไม่จอง ${vips.length-nB}`;
+  for(const {v,b} of rows){
+    if(only==='yes'&&!b.length) continue; if(only==='no'&&b.length) continue;
+    if(q&&![v.room,v.guest1,v.guest2,v.level,v.nationality].some(x=>(x||'').toLowerCase().includes(q))) continue;
+    const tr=mk('tr'); const st=mk('td'); st.appendChild(mk('span','pillx '+(b.length?'vipyes':'vipno'),b.length?'Booked':'Not booked'));
+    const seatsTd=mk('td','wrap'); b.forEach(({k,s},i)=>{ const bl=mk('button','lnk',seatLabel(k)); bl.title=s.name||''; bl.onclick=()=>{showTab('seat'); selectTable(s.tableId,s.seat);}; if(i) seatsTd.append(', '); seatsTd.appendChild(bl); });
+    tr.append(td(v.room||'—'),td('\u2605 '+vipGuests(v),'wrap'),td(v.level),td(v.nationality||''),td(v.stay||'','wrap'),st,seatsTd); T.appendChild(tr);
+  }
+}
+function vipSheet(){
+  const a=[['VIP In-House · '+(vips[0]&&vips[0].date||'')],['Generated',new Date().toLocaleString('th-TH')],[],['Room No.','VIP Guest(s)','VIP Level','Nationality','Stay period','Status','Seats booked']];
+  for(const v of vips){ const b=vipBooked(v); a.push([v.room||'',vipGuests(v),v.level,v.nationality||'',v.stay||'',b.length?'Booked':'Not booked',b.map(x=>seatLabel(x.k)+' '+(x.s.name||'')).join('; ')]); }
+  return {name:'VIP',aoa:a,cols:[10,46,22,14,30,12,50]};
+}
 function renderResults(){
   const q=$('q').value.trim().toLowerCase(), R=$('results'); R.textContent='';
   if(!q){R.hidden=true; return;}
@@ -1406,8 +1455,8 @@ function renderResults(){
   R.hidden=false;
 }
 async function exportCsv(downloads){
-  const rows=[['Zone','Table','Seat','Guest','Type','Ticket No.','Room No.','Nationality','Book by','Status','Bill to (main booking)','Drink Package','Drink Package (THB)','Wine','Wine (THB)','Total Bill (main, THB)','Note']];
-  for(const t of tablesOf().sort((a,b)=>a.label.localeCompare(b.label,undefined,{numeric:true}))) for(let i=1;i<=(t.seats||10);i++){const k=seatKey(t.id,i), s=seats.get(k); if(!s){rows.push([zoneOf(t),t.label,i,'','','','','','','ว่าง','','','','','','','']); continue;} const mo=mainOf(s); rows.push([zoneOf(t),t.label,i,s.name||'',typeOf(s),s.ticketNo||'',roomOf(s),s.nationality||'',s.bookBy||'',stOf(s).t,mo?seatLabel(mo):'',s.drinkPkg?s.drinkPkg.name:'',pkgPrice(s)||'',(s.drinks||[]).map(d=>`${d.name} x${d.qty}`).join('; '),drinkTotal(s.drinks)||'',mo?'':billOf(k),s.note||'']);}
+  const rows=[['Zone','Table','Seat','Guest','Type','Ticket No.','Room No.','VIP Level','Nationality','Book by','Status','Bill to (main booking)','Drink Package','Drink Package (THB)','Wine','Wine (THB)','Total Bill (main, THB)','Note']];
+  for(const t of tablesOf().sort((a,b)=>a.label.localeCompare(b.label,undefined,{numeric:true}))) for(let i=1;i<=(t.seats||10);i++){const k=seatKey(t.id,i), s=seats.get(k); if(!s){rows.push([zoneOf(t),t.label,i,'','','','','','','','ว่าง','','','','','','','']); continue;} const mo=mainOf(s); rows.push([zoneOf(t),t.label,i,vipName(s),typeOf(s),s.ticketNo||'',roomOf(s),vipLevel(s),s.nationality||'',s.bookBy||'',stOf(s).t,mo?seatLabel(mo):'',s.drinkPkg?s.drinkPkg.name:'',pkgPrice(s)||'',(s.drinks||[]).map(d=>`${d.name} x${d.qty}`).join('; '),drinkTotal(s.drinks)||'',mo?'':billOf(k),s.note||'']);}
   const csv='﻿'+rows.map(r=>r.map(v=>{v=String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',')).join('\r\n');
   try{await downloads.save({filename:'NYE2027-seating.csv',data:new Blob([csv],{type:'text/csv;charset=utf-8'})});}
   catch(e){ if(e&&e.code==='unavailable') $('csvBtn').hidden=true; }
@@ -1650,6 +1699,7 @@ function zoneData(){
 function drinkRowsSorted(map){const idx=new Map(menu.map(m=>[m.id,m])); return [...map.values()].sort((a,b)=>((idx.get(a.id)||{order:999}).order-(idx.get(b.id)||{order:999}).order)||a.name.localeCompare(b.name));}
 function td(v,cls){const e=mk('td',cls||'',v===undefined?'':String(v)); return e;}
 function renderReport(){
+  renderVipList();
   const Z=zoneData(); $('rStamp').textContent='ข้อมูล ณ '+new Date().toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'});
   const S=$('rZoneSum'); S.textContent=''; const tot={tables:0,seats:0,b:0,Adult:0,Child:0,Infant:0,paid:0,unpaid:0,pkgN:0,pkgAmt:0,wQty:0,wAmt:0};
   const sumRow=(label,z,b)=>{const tr=mk('tr'); tr.append(td(label),td(z.tables,'n'),td(z.seats,'n'),td(b,'n'),td(z.Adult,'n'),td(z.Child,'n'),td(z.Infant,'n'),td(z.paid,'n'),td(z.unpaid,'n'),td(z.pkgN,'n'),td(fmt(z.pkgAmt),'n'),td(z.wQty,'n'),td(fmt(z.wAmt),'n')); return tr;};
@@ -1669,14 +1719,14 @@ function renderReport(){
     const sec=mk('section','acard zsec'); const h=mk('h3','','โซน '+z.zone); h.appendChild(mk('small','',`${z.tables} โต๊ะ · จองแล้ว ${z.rows.length}/${z.seats} ที่ · Adult ${z.Adult} · Child ${z.Child} · Infant ${z.Infant} · ชำระแล้ว ${z.paid} · ยังไม่ชำระ ${z.unpaid} · Drink Package ${fmt(z.pkgAmt)} ฿ · Wine ${fmt(z.wAmt)} ฿`)); sec.appendChild(h);
     sec.appendChild(mk('h2','','รายชื่อการจอง'));
     const w1=mk('div','scroll'); const t1=mk('table','tbl2'); const th=mk('thead'); const hr=mk('tr');
-    ['โต๊ะ-ที่นั่ง','ชื่อแขก','Type','Ticket No.','Room No.','Nationality','Book by','Status','Drink Package','Wine','ยอด (฿)','Group billing'].forEach((x,i)=>hr.appendChild(mk('th',i===10?'n':'',x))); th.appendChild(hr); t1.appendChild(th);
+    ['โต๊ะ-ที่นั่ง','ชื่อแขก','Type','Ticket No.','Room No.','VIP Level','Nationality','Book by','Status','Drink Package','Wine','ยอด (฿)','Group billing'].forEach((x,i)=>hr.appendChild(mk('th',i===11?'n':'',x))); th.appendChild(hr); t1.appendChild(th);
     const tb=mk('tbody');
-    if(!z.rows.length){const r=mk('tr'); const c=td('ยังไม่มีการจองในโซนนี้','dnone'); c.colSpan=12; r.appendChild(c); tb.appendChild(r);}
+    if(!z.rows.length){const r=mk('tr'); const c=td('ยังไม่มีการจองในโซนนี้','dnone'); c.colSpan=13; r.appendChild(c); tb.appendChild(r);}
     for(const {k,t,s} of z.rows){
       const r=mk('tr'); const st=mk('td'); st.appendChild(mk('span','pillx '+(isPaid(s)?'paid':'unpaid'),stOf(s).t));
       const mo=mainOf(s), mc=membersOf(k).length;
       const c0=mk('td'); const bl=mk('button','lnk',seatLabel(k)); bl.onclick=()=>{showTab('seat'); selectTable(t.id,s.seat);}; c0.appendChild(bl);
-      r.append(c0,td(s.name),td(typeOf(s)),td(s.ticketNo||''),td(roomOf(s)),td(s.nationality||''),td(s.bookBy||''),st,td(s.drinkPkg?s.drinkPkg.name:'','wrap'),td(wineText(s),'wrap'),td(spendOf(s)?fmt(spendOf(s)):'','n'),td(mo?`→ ${seatLabel(mo)}`:mc?`Main · ${mc+1} ที่ · Total ${fmt(billOf(k))} ฿`:''));
+      r.append(c0,td(vipName(s)),td(typeOf(s)),td(s.ticketNo||''),td(roomOf(s)),td(vipLevel(s)),td(s.nationality||''),td(s.bookBy||''),st,td(s.drinkPkg?s.drinkPkg.name:'','wrap'),td(wineText(s),'wrap'),td(spendOf(s)?fmt(spendOf(s)):'','n'),td(mo?`→ ${seatLabel(mo)}`:mc?`Main · ${mc+1} ที่ · Total ${fmt(billOf(k))} ฿`:''));
       tb.appendChild(r);
     }
     t1.appendChild(tb); w1.appendChild(t1); sec.appendChild(w1);
@@ -1693,8 +1743,8 @@ function reportSheets(){
   sum.push(['Total',...tot]);
   const sheets=[{name:'Summary',aoa:sum,cols:[14,8,8,8,10,8,8,8,8,8,14,14,12,12,12]}];
   for(const z of Z){
-    const a=[['Zone '+z.zone+' · Bookings'],['Generated',stamp],[],['Table-Seat','Guest','Type','Ticket No.','Room No.','Nationality','Book by','Status','Drink Package','Drink Package (THB)','Wine','Wine (THB)','Bill to','Total Bill (main, THB)','Note']];
-    for(const {k,s} of z.rows){const mo=mainOf(s); a.push([seatLabel(k),s.name,typeOf(s),s.ticketNo||'',roomOf(s),s.nationality||'',s.bookBy||'',stOf(s).t,s.drinkPkg?s.drinkPkg.name:'',pkgPrice(s)||'',(s.drinks||[]).map(d=>`${d.name} x${d.qty}`).join('; '),drinkTotal(s.drinks)||'',mo?seatLabel(mo):'',mo?'':billOf(k),s.note||'']);}
+    const a=[['Zone '+z.zone+' · Bookings'],['Generated',stamp],[],['Table-Seat','Guest','Type','Ticket No.','Room No.','VIP Level','Nationality','Book by','Status','Drink Package','Drink Package (THB)','Wine','Wine (THB)','Bill to','Total Bill (main, THB)','Note']];
+    for(const {k,s} of z.rows){const mo=mainOf(s); a.push([seatLabel(k),vipName(s),typeOf(s),s.ticketNo||'',roomOf(s),vipLevel(s),s.nationality||'',s.bookBy||'',stOf(s).t,s.drinkPkg?s.drinkPkg.name:'',pkgPrice(s)||'',(s.drinks||[]).map(d=>`${d.name} x${d.qty}`).join('; '),drinkTotal(s.drinks)||'',mo?seatLabel(mo):'',mo?'':billOf(k),s.note||'']);}
     if(!z.rows.length) a.push(['ยังไม่มีการจอง']);
     a.push([],['Drink Package summary'],['Package','Price (THB/person)','Persons','Amount (THB)']);
     for(const d of drinkRowsSorted(z.pkgs)) a.push([d.name,d.price,d.qty,d.qty*d.price]);
@@ -1702,8 +1752,9 @@ function reportSheets(){
     a.push([],['Wine List summary'],['Wine','Price (THB/bottle)','Bottles','Amount (THB)']);
     for(const d of drinkRowsSorted(z.wines)) a.push([d.name,d.price,d.qty,d.qty*d.price]);
     a.push(['Total','',z.wQty,z.wAmt]);
-    sheets.push({name:'Zone '+z.zone,aoa:a,cols:[12,24,8,14,10,14,16,12,40,12,40,10,10,14,30]});
+    sheets.push({name:'Zone '+z.zone,aoa:a,cols:[12,26,8,14,10,18,14,16,12,40,12,40,10,10,14,30]});
   }
+  if(vips.length) sheets.splice(1,0,vipSheet());
   return {Z,sheets,stamp};
 }
 async function exportReport(downloads){
@@ -2166,6 +2217,7 @@ async function boot(){
     }
     firstSeats=false;
   },()=>setLive('','การเชื่อมต่อหลุด รีเฟรชหน้าเพื่อเชื่อมต่อใหม่'));
+  db.collection('vip').onSnapshot(snap=>{ vips=snap.docs.map(d=>Object.assign({id:d.id},d.data())).filter(v=>v&&v.guest1).sort((a,b)=>(a.order||0)-(b.order||0)); const dl=$('vipRoomList'); dl.textContent=''; for(const v of vips) if(v.room){ const o=document.createElement('option'); o.value=v.room; o.label='\u2605 '+v.guest1+' · '+v.level; dl.appendChild(o);} renderVipHint(); renderTable(); if(!$('reportView').hidden) renderReport(); },()=>{});
   db.collection('prizes').onSnapshot(snap=>{ prizes=snap.docs.map(d=>Object.assign({id:d.id},d.data())).filter(p=>p&&p.name).sort((a,b)=>(a.order||0)-(b.order||0)); if(!$('drawView').hidden) renderDraw(); },()=>{});
   db.collection('winners').onSnapshot(snap=>{ winners=snap.docs.map(d=>Object.assign({id:d.id},d.data())).filter(w=>w&&w.seatKey).sort((a,b)=>(a.at||0)-(b.at||0)); if(!$('drawView').hidden) renderDraw(); },()=>{});
   if(dl){ $('wXlsx').hidden=false; $('wXlsx').onclick=()=>exportWinners(dl); }
