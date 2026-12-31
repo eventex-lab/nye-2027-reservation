@@ -238,7 +238,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .stage:fullscreen{border-radius:0;min-height:100vh}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .st-ev{font-family:"Chakra Petch",sans-serif;letter-spacing:.32em;font-size:13px;color:#e0bd66;z-index:1}
-.st-prize{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(22px,3.4vw,44px);letter-spacing:.04em;z-index:1;text-wrap:balance}
+.st-prize{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(22px,3.4vw,44px);letter-spacing:.04em;z-index:1;text-wrap:balance;line-height:1.15;max-width:96%;margin-left:auto;margin-right:auto}
 .st-prize small{display:block;font-size:14px;font-weight:500;color:#b9b1d8;letter-spacing:.12em;margin-top:4px}
 .st-roll{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(46px,9vw,120px);letter-spacing:.06em;line-height:1;color:#ffe08a;text-shadow:0 0 28px rgba(255,200,80,.45);z-index:1;font-variant-numeric:tabular-nums;min-height:1.05em}
 .st-roll.spin{filter:blur(.6px);opacity:.85}
@@ -2017,7 +2017,7 @@ function renderDraw(){
   }
   $('prizeAdd').hidden=!canWrite||!db;
   const p=activePrize();
-  if(!drawing&&Date.now()>holdUntil){ $('stage').classList.toggle('grand',isGrand(p)); $('stPrize').firstChild.textContent=p?p.name:'All prizes have been drawn'; $('stPrizeSub').textContent=p?(p.id==='general'?'No prize set · general draw':`Prize ${p.qty-prizeLeft(p)+1} of ${p.qty}`):'Add a new prize on the right to continue'; }
+  if(!drawing&&Date.now()>holdUntil){ $('stage').classList.toggle('grand',isGrand(p)); $('stPrize').firstChild.textContent=p?p.name:'All prizes have been drawn'; $('stPrizeSub').textContent=p?(p.id==='general'?'No prize set · general draw':`Prize ${p.qty-prizeLeft(p)+1} of ${p.qty}`):'Add a new prize on the right to continue'; fitPrize(); }
   $('drawBtn').disabled=drawing;
   $('drawBtn').dataset.why=!db?'Database not connected yet. Please refresh.':!canWrite?'This account is view-only.':!p?'All prizes drawn. Add a new prize first.':!pool.length?'No seats left to draw. Try changing the eligibility rule.':'';
   const W=$('winList'); W.textContent='';
@@ -2046,7 +2046,7 @@ $('drawBtn').onclick=async()=>{
   const win=pool[rnd(pool.length)]; const t=win.t;
   const rec={ticketNo:(win.s&&win.s.ticketNo)||'',seatKey:win.k,seatLabel:`${t.label}-${win.n}`,table:t.label,seatNo:win.n,name:(win.s&&win.s.name)||'',roomNo:(win.s&&roomOf(win.s))||'',zone:t?zoneOf(t):'',prizeId:p.id,prizeName:p.name,at:Date.now()}; if(meId) rec.by=meId;
   try{ await db.collection('winners').add(rec); }catch(err){ drawing=false; writeError(err); renderDraw(); return; }
-  $('stPrize').firstChild.textContent=p.name; $('stPrizeSub').textContent='Drawing…'; $('stName').textContent=''; $('stSeat').textContent='';
+  $('stPrize').firstChild.textContent=p.name; fitPrize(); $('stPrizeSub').textContent='Drawing…'; $('stName').textContent=''; $('stSeat').textContent='';
   const roll=$('stRoll'); roll.classList.add('spin'); sfx.start();
   const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   const grand=isGrand(p)&&!reduce; if(grand) await grandCountdown();
@@ -2057,6 +2057,11 @@ $('drawBtn').onclick=async()=>{
   if(grand){ const st=$('stage'); holdUntil=Date.now()+15000; st.classList.add('reveal','shake'); gfxGo('gFlash'); gfxGo('gRing'); sfx.grand(); grandShow(); setTimeout(()=>st.classList.remove('shake'),700); setTimeout(()=>{ st.classList.remove('reveal'); renderDraw(); },15000); drawing=false; setTimeout(renderDraw,2500); }
   else { sfx.fanfare(); confetti(); drawing=false; setTimeout(renderDraw,2500); }
 };
+function fitPrize(){ const el=$('stPrize'); if(!el||!el.firstChild) return; const tn=el.firstChild; el.style.fontSize=''; if(!el.offsetParent) return;
+  let fs=parseFloat(getComputedStyle(el).fontSize); const r=document.createRange(); r.selectNodeContents(tn);
+  const lines=()=>new Set([...r.getClientRects()].filter(x=>x.width>1).map(x=>Math.round(x.top))).size;
+  while(lines()>2&&fs>14){ fs-=1; el.style.fontSize=fs+'px'; } }
+window.addEventListener('resize',()=>fitPrize()); document.addEventListener('fullscreenchange',()=>setTimeout(fitPrize,120));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let holdUntil=0;
 const isGrand=p=>!!(p&&p.id!=='general'&&prizes.length>1&&prizes[0].id===p.id);
