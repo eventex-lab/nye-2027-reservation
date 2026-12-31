@@ -265,7 +265,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .wrow b{font-family:"Chakra Petch",sans-serif;letter-spacing:.04em}
 .wrow small{display:block;color:var(--muted);font-size:11.5px}
 
-.stage:fullscreen .st-prize{max-width:min(74%,1450px)}
+.stage:fullscreen .st-prize{max-width:min(55%,1100px)}
 /* ===== GRAND PRIZE SHOW ===== */
 .stage>.gfx{position:absolute !important;inset:0;pointer-events:none;z-index:3 !important;overflow:hidden;border-radius:inherit}
 .gfx>*{position:absolute}
@@ -2061,7 +2061,7 @@ $('drawBtn').onclick=async()=>{
 function fitPrize(){ const el=$('stPrize'); if(!el||!el.firstChild) return; const tn=el.firstChild; el.style.fontSize=''; if(!el.offsetParent) return;
   let fs=parseFloat(getComputedStyle(el).fontSize); const r=document.createRange(); r.selectNodeContents(tn);
   const lines=()=>new Set([...r.getClientRects()].filter(x=>x.width>1).map(x=>Math.round(x.top))).size;
-  const maxL=document.fullscreenElement?2:3; while(lines()>maxL&&fs>16){ fs-=1; el.style.fontSize=fs+'px'; } }
+  const maxL=3; while(lines()>maxL&&fs>16){ fs-=1; el.style.fontSize=fs+'px'; } }
 window.addEventListener('resize',()=>fitPrize()); document.addEventListener('fullscreenchange',()=>setTimeout(fitPrize,120));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let holdUntil=0;
