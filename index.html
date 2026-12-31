@@ -238,7 +238,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .stage:fullscreen{border-radius:0;min-height:100vh}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .st-ev{font-family:"Chakra Petch",sans-serif;letter-spacing:.32em;font-size:13px;color:#e0bd66;z-index:1}
-.st-prize{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(22px,3.4vw,44px);letter-spacing:.04em;z-index:1;text-wrap:balance;line-height:1.15;max-width:min(62%,980px);margin-left:auto;margin-right:auto}
+.st-prize{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(22px,3.4vw,44px);letter-spacing:.04em;z-index:1;text-wrap:balance;line-height:1.15;max-width:min(50%,760px);margin-left:auto;margin-right:auto}
 .st-prize small{display:block;font-size:14px;font-weight:500;color:#b9b1d8;letter-spacing:.12em;margin-top:4px}
 .st-roll{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(46px,9vw,120px);letter-spacing:.06em;line-height:1;color:#ffe08a;text-shadow:0 0 28px rgba(255,200,80,.45);z-index:1;font-variant-numeric:tabular-nums;min-height:1.05em}
 .st-roll.spin{filter:blur(.6px);opacity:.85}
@@ -265,7 +265,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .wrow b{font-family:"Chakra Petch",sans-serif;letter-spacing:.04em}
 .wrow small{display:block;color:var(--muted);font-size:11.5px}
 
-.stage:fullscreen .st-prize{max-width:min(55%,1100px)}
+.stage:fullscreen .st-prize{max-width:min(40%,820px)}
 /* ===== GRAND PRIZE SHOW ===== */
 .stage>.gfx{position:absolute !important;inset:0;pointer-events:none;z-index:3 !important;overflow:hidden;border-radius:inherit}
 .gfx>*{position:absolute}
@@ -2061,7 +2061,7 @@ $('drawBtn').onclick=async()=>{
 function fitPrize(){ const el=$('stPrize'); if(!el||!el.firstChild) return; const tn=el.firstChild; el.style.fontSize=''; if(!el.offsetParent) return;
   let fs=parseFloat(getComputedStyle(el).fontSize); const r=document.createRange(); r.selectNodeContents(tn);
   const lines=()=>new Set([...r.getClientRects()].filter(x=>x.width>1).map(x=>Math.round(x.top))).size;
-  const maxL=3; while(lines()>maxL&&fs>16){ fs-=1; el.style.fontSize=fs+'px'; } }
+  const maxL=4; while(lines()>maxL&&fs>16){ fs-=1; el.style.fontSize=fs+'px'; } }
 window.addEventListener('resize',()=>fitPrize()); document.addEventListener('fullscreenchange',()=>setTimeout(fitPrize,120));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let holdUntil=0;
